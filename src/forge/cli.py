@@ -22,7 +22,7 @@ import sys
 from forge import __version__
 
 REGISTRARS: list[str] = [
-    # "forge.datasets.cli",
+    "forge.contracts.cli",
 ]
 
 

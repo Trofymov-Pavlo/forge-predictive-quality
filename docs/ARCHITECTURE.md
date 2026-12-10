@@ -101,6 +101,8 @@ Le simulateur expose deux modes : génération batch d'un scénario complet et `
 
 Horodatages : `timestamp[us, UTC]`. Identifiants : chaînes. Unités dans le nom de colonne.
 
+Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.md](DATA_CONTRACT.md), généré depuis `src/forge/contracts/schema.py` par `forge contracts doc`. Précisions fixées par C02 : clé de `signals` = (`cycle_id`, `channel`) ; `coolant_temp_c` et `ambient_temp_c` sont nullables (capteur absent, jamais de valeur inventée) ; `truth.fault` vaut `none` hors défaut ; les colonnes de valeur de `truth` n'existent dans aucune autre table (testé).
+
 **cycles**
 
 | Colonne | Type | Description |
@@ -162,7 +164,7 @@ Horodatages : `timestamp[us, UTC]`. Identifiants : chaînes. Unités dans le nom
 
 **Une seule implémentation des features.** `features.state.MachineState` est mis à jour événement par événement ; la construction batch (entraînement) et le service en ligne utilisent la même classe. Un test de parité batch ↔ en ligne est obligatoire.
 
-**Splits.** SIM : blocs de jours consécutifs `train / validation / calibration / test`, définis dans le manifeste du scénario. Choix des modèles, hyperparamètres et seuils sur validation ; quantiles conformes sur calibration ; test évalué une fois. Un split aléatoire n'est autorisé que comme analyse montrant l'optimisme qu'il produit.
+**Splits.** SIM : blocs de jours calendaires consécutifs `train / validation / calibration / test`, dans cet ordre, définis dans le scénario (`splits`, somme = `calendar.days`) et recopiés dans le manifeste. Choix des modèles, hyperparamètres et seuils sur validation ; quantiles conformes sur calibration ; test évalué une fois. Un split aléatoire n'est autorisé que comme analyse montrant l'optimisme qu'il produit.
 
 **Étiquettes.** Les modèles s'entraînent sur les pièces mesurées seulement. La vérité SIM sert à évaluer aussi les pièces non mesurées, avec un libellé explicite « évaluation sur vérité simulée ».
 
