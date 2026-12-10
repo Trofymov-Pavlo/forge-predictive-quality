@@ -1,0 +1,73 @@
+# Scénario drift : structure fixée par C02, valeurs physiques affinables par C03.
+# Les heures sont entre guillemets : sans guillemets, YAML lit 14:00 comme l'entier 840.
+name: drift
+seed: 43
+calendar:
+  timezone: Europe/Paris
+  start_date: 2026-03-02
+  days: 40
+  working_weekdays: [0, 1, 2, 3, 4]
+  shifts:
+    - {name: matin, start: "06:00", end: "14:00"}
+    - {name: apres-midi, start: "14:00", end: "22:00"}
+  pauses:
+    - {start: "10:00", end: "10:20"}
+    - {start: "18:00", end: "18:20"}
+machines:
+  - {machine_id: M1, program_id: BAGUE-A, spindle_speed_rpm: 2000.0, feed_mm_rev: 0.10, cycle_time_s: 45.0}
+  - {machine_id: M2, program_id: BAGUE-A, spindle_speed_rpm: 2000.0, feed_mm_rev: 0.10, cycle_time_s: 45.0}
+  - {machine_id: M3, program_id: BAGUE-B, spindle_speed_rpm: 1800.0, feed_mm_rev: 0.12, cycle_time_s: 50.0}
+quality:
+  bore_tolerance_um: 8.0       # conforme si |écart de cote| <= 8 µm
+  roundness_max_um: 4.0
+  ra_max_um: 0.8
+physics:
+  wear:
+    rate_mm_per_cycle: 0.00075 # VB d'environ 0,3 mm après 400 pièces
+    rate_cv: 0.2               # dispersion de la vitesse d'usure entre plaquettes
+    hardness_sensitivity: 0.05 # +5 % de vitesse d'usure par HRC au-dessus de la moyenne
+    bore_um_per_mm: -20.0      # l'usure réduit le diamètre d'alésage
+    vb_limit_mm: 0.3
+  thermal:
+    amplitude_um: 5.0
+    warmup_tau_min: 30.0
+    cooldown_tau_min: 60.0
+  material:
+    hrc_mean: 60.0
+    hrc_sd: 1.0
+    cert_noise_sd: 0.5
+    lot_size_parts: 200
+  insert_change:
+    position_sd_um: 2.0
+  chatter:
+    vb_threshold_mm: 0.25
+    hrc_threshold: 62.5
+    frequency_hz: 300.0
+    roundness_gain_um: 3.0
+  chipping:
+    probability_per_cycle: 0.0005
+    wear_jump_mm: 0.15
+  sensors:
+    power_rate_hz: 250.0
+    vibration_rate_hz: 1000.0
+    dropout_probability: 0.002
+    frozen_probability: 0.001
+    spike_probability: 0.003
+  operator:
+    window_parts: 3
+    correction_threshold_um: 4.0
+    tool_life_parts: 350
+faults:
+  # Dérives injectées après la période d'entraînement (jours 0 à 23).
+  - {type: hardness_shift, machine_id: M2, start_day: 30, intensity: 2.0}     # +2 HRC
+  - {type: accelerated_wear, machine_id: M1, start_day: 34, intensity: 1.5}   # usure x1,5
+  - {type: thermal_drift, machine_id: M3, start_day: 36, intensity: 1.0}
+  - {type: sensor_frozen, machine_id: M1, start_day: 31, end_day: 32, intensity: 1.0}
+control:
+  station_id: G1
+  sample_every_n: 10
+  delay_min_mean: 20.0
+  delay_min_sd: 5.0
+  gauge_noise_um: 0.8
+splits:
+  {train_days: 24, validation_days: 6, calibration_days: 4, test_days: 6}
