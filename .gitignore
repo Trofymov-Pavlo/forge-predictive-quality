@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+.env
+.DS_Store
+artifacts/*
+!artifacts/.gitkeep
+data/*
+!data/README.md
+
+# Local application documents, never published
+docs/candidature/
+
+# Local development backlog (task cards), never published
+docs/cards/
