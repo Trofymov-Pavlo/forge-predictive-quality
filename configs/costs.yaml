@@ -1,0 +1,10 @@
+# Coûts de décision HYPOTHÉTIQUES : ordres de grandeur choisis pour la démonstration,
+# aucun n'est relevé dans une usine. Les gains de décision sont « simulés sous ces hypothèses ».
+label: "Coûts hypothétiques de démonstration"
+currency: EUR
+escaped_nonconforming: 500.0   # pièce non conforme livrée au client
+scrap: 40.0                    # pièce mise au rebut
+inspection: 5.0                # contrôle supplémentaire d'une pièce
+tool_change: 30.0              # plaquette + temps de changement
+stop_per_min: 10.0             # arrêt machine, par minute
+offset_correction: 2.0         # correction d'offset par l'opérateur
