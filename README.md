@@ -6,7 +6,20 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 
 ## État
 
-**En développement.** La conception est terminée ; le code est construit carte par carte. Rien n'est encore exécutable hormis les utilitaires d'évaluation et les contrôles du tableau de cartes. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+**En développement.** La conception est terminée ; le code est construit carte par carte. Le socle (C01) est en place : package `forge`, dépendances verrouillées, CI. Aucune fonctionnalité métier n'est encore exécutable. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+
+## Démarrage
+
+Prérequis : [uv](https://docs.astral.sh/uv/) ; Python 3.12 ou 3.13 (uv l'installe au besoin).
+
+```sh
+uv sync --locked --extra dev        # environnement exact de uv.lock (torch CPU sur Linux)
+uv run forge --version
+uv run python scripts/doctor.py     # dépendances ; --external vérifie aussi BOSCH et NASA
+uv run pytest -q -m "not slow and not external"
+```
+
+Extras optionnels : `--extra tf` (Keras/TensorFlow, C26), `--extra industrial` (OPC UA, C27). Marqueurs de tests : `slow` (entraînement long), `external` (données téléchargées ; échoue si elles manquent, jamais sauté).
 
 ## Ce que le projet démontre
 

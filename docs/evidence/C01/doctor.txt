@@ -1,0 +1,25 @@
+Python 3.12.13 · Darwin arm64
+OK numpy 2.5.5
+OK pandas 3.1.2
+OK pyarrow 26.0.1
+OK duckdb 2.0.1
+OK scipy 1.18.1
+OK scikit-learn 1.9.1
+OK torch 2.15.0
+OK h5py 3.16.0
+OK pydantic 2.14.4
+OK pyyaml 6.0.4
+OK fastapi 0.166.0
+OK uvicorn 0.56.0
+OK httpx 0.29.0
+OK streamlit 1.68.0
+OK plotly 7.2.0
+OK onnx 1.23.2
+OK onnxruntime 1.32.0
+OK pytest 9.2.0
+OK hypothesis 6.170.35
+OK forge 0.3.0
+   torch CUDA compilé : non (CPU)
+--- uv run python scripts/doctor.py --external (rc=1 attendu sans données)
+OK forge 0.3.0
+   torch CUDA compilé : non (CPU)
