@@ -1,5 +1,11 @@
-"""Curated table contracts, Parquet I/O and fingerprint."""
+"""Curated table contracts, Parquet I/O, fingerprint and report envelope."""
 
+from forge.contracts.report import (
+    ReportEnvelope,
+    Source,
+    collect_versions,
+    current_git_commit,
+)
 from forge.contracts.schema import SCHEMA_VERSION, TABLES, Column, Table, get_table
 from forge.contracts.tables import (
     ContractError,
@@ -15,7 +21,11 @@ __all__ = [
     "TABLES",
     "Column",
     "ContractError",
+    "ReportEnvelope",
+    "Source",
     "Table",
+    "collect_versions",
+    "current_git_commit",
     "fingerprint",
     "get_table",
     "read_table",
