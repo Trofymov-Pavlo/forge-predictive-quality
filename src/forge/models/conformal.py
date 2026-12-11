@@ -506,6 +506,27 @@ def evaluate(
                 }
             )
 
+    machine_drift = []
+    for name, result in intervals.items():
+        lo, hi = result["lo_um"].to_numpy(float), result["hi_um"].to_numpy(float)
+        for machine in sorted(np.unique(context.machine)):
+            for label, flag in (("avant dérive", False), ("après dérive", True)):
+                select = (context.machine == machine) & (context.after == flag)
+                if not (select & context.measured).any():
+                    continue
+                part = context.summary(lo, hi, select)
+                machine_drift.append(
+                    {
+                        "méthode": name,
+                        "machine": machine,
+                        "groupe": label,
+                        "pièces mesurées": part["measured_parts"],
+                        "couverture mesurées": part["coverage_measured"],
+                        "IC 95 % couverture": _interval_text(part),
+                        "largeur moyenne (µm)": part["mean_width_um"],
+                    }
+                )
+
     sensitivity = []
     for g in (gamma, *gamma_sensitivity):
         lo, hi, _ = adaptive[g]
@@ -580,6 +601,7 @@ def evaluate(
             "table": table,
             "drift_table": by_drift,
             "machine_table": by_machine,
+            "machine_drift_table": machine_drift,
             "states_table": states,
             "gamma_table": sensitivity,
             "aci_minus_split_coverage_ci": delta,
@@ -639,6 +661,7 @@ def plot_rolling_coverage(context: _Eval, path: str | Path):
     starts = {}
     for drift in context.manifest.get("drifts", []):
         starts.setdefault(drift["machine_id"], []).append(drift)
+    window = (context.frame["end_ts"].min(), context.frame["end_ts"].max())
     for axis, machine in zip(axes, machines, strict=True):
         select = (context.machine == machine) & context.measured
         times = context.frame["end_ts"][select]
@@ -651,17 +674,32 @@ def plot_rolling_coverage(context: _Eval, path: str | Path):
                 label=name,
             )
         axis.axhline(context.coverage, color=muted, lw=0.8, ls="--")
+        earlier = []
         for drift in starts.get(machine, []):
-            axis.axvline(pd.Timestamp(drift["start_utc"]), color=ink, lw=0.8, ls=":")
+            start = pd.Timestamp(drift["start_utc"])
+            if start < window[0]:
+                earlier.append(drift["type"])
+                continue
+            axis.axvline(start, color=ink, lw=0.8, ls=":")
             axis.annotate(
                 drift["type"],
-                (pd.Timestamp(drift["start_utc"]), 0.52),
+                (start, 0.52),
                 fontsize=7,
                 color=muted,
                 rotation=90,
                 va="bottom",
                 ha="right",
             )
+        if earlier:
+            axis.text(
+                0.01,
+                0.06,
+                "dérive déjà en cours au début du test : " + ", ".join(earlier),
+                transform=axis.transAxes,
+                fontsize=7,
+                color=muted,
+            )
+        axis.set_xlim(*window)
         axis.set_ylim(0.5, 1.02)
         axis.set_ylabel(f"{machine}\ncouverture", fontsize=8, color=muted)
         axis.grid(axis="y", color="#e6e6e6", lw=0.6)
@@ -669,7 +707,15 @@ def plot_rolling_coverage(context: _Eval, path: str | Path):
         for side in ("top", "right"):
             axis.spines[side].set_visible(False)
     handles, labels = axes[0].get_legend_handles_labels()
-    figure.legend(handles, labels, loc="upper right", ncols=3, frameon=False, fontsize=9)
+    figure.legend(
+        handles,
+        labels,
+        loc="upper right",
+        bbox_to_anchor=(1, 0.955),
+        ncols=3,
+        frameon=False,
+        fontsize=9,
+    )
     figure.suptitle(
         f"Source SIM · couverture glissante ({context.window} pièces mesurées) sur le test ; "
         f"tirets : cible {context.coverage:.0%}, pointillés : début de dérive",
@@ -678,7 +724,7 @@ def plot_rolling_coverage(context: _Eval, path: str | Path):
         fontsize=9,
         color=ink,
     )
-    figure.tight_layout(rect=(0, 0, 1, 0.94))
+    figure.tight_layout(rect=(0, 0, 1, 0.91))
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=110)

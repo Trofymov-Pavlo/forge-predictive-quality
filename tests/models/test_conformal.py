@@ -254,6 +254,7 @@ def test_report_end_to_end(small_pipeline):
     for row in metrics["table"]:
         assert 0.0 <= row["couverture mesurées"] <= 1.0 and row["largeur moyenne (µm)"] > 0
     assert {row["groupe"] for row in metrics["drift_table"]} == {"avant dérive"}  # no drift here
+    assert {row["groupe"] for row in metrics["machine_drift_table"]} == {"avant dérive"}
     assert {row["état"] for row in metrics["states_table"]} == {
         "conforme_sur",
         "incertain",
