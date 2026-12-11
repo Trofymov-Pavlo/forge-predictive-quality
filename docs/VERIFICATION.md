@@ -23,12 +23,20 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 |---|---|---|---|---|
 | C01 | 2026-12-09, macOS 26.6.2 arm64, uv 0.11.21 | `uv sync --locked --extra dev` ; `forge --version` ; doctor ; ruff check/format ; check_cards ; pytest `not slow and not external` + garde JUnit | 0 partout (23 tests passés, 0 saut) ; `doctor --external` = 1 attendu (données absentes) | `docs/evidence/C01/` |
 | C02 | 2026-12-10, macOS 26.6.2 arm64 | `pytest tests/contracts tests/test_config.py` ; `forge contracts doc --check` ; suite rapide + garde JUnit ; ruff | 0 partout (80 tests C02, 103 au total, 0 saut) | `docs/evidence/C02/junit.xml`, `docs/DATA_CONTRACT.md` |
+| C03 | 2026-12-11, macOS arm64 | `pytest tests/sim` (dont le test `slow` demo) ; `forge sim generate` test et demo ; `scripts/plot_simulator.py` ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (36 tests C03 dont 1 `slow`, 138 tests rapides au total, 0 saut) | `docs/evidence/C03/` |
 
 ### C01 — détails
 
 - Clone vierge de `card/C01` : `uv sync --locked --extra dev` réussi sous Python 3.12.13 et 3.13.14 ; imports torch, onnxruntime, duckdb, h5py réussis ; 23 tests passés sous chaque version.
 - `uv.lock` : torch `2.15.0+cpu` depuis l'index CPU PyTorch pour Linux, aucun paquet `nvidia-*` ; torch PyPI `2.15.0` sur macOS/Windows. Extras `tf` (tensorflow 2.20.0, keras 3.16.0) et `industrial` (asyncua 2.2.0) résolus, **non installés ni testés**.
 - Installation sous Linux : vérifiée par la CI distante (ci-dessous), pas en local (Docker indisponible).
+
+### C03 — détails
+
+- `demo` (3 machines, 10 jours dont 9 ouvrés, passage à l'heure d'hiver) : 24 071 cycles, 64,0 Mo sur disque, 4,7 s de génération et 5,2 s de commande sur ce portable (Apple Silicon), 0,99 Go de mémoire résidente maximale ; limites de la carte : ≤ 150 Mo et < 3 min. `test` : 304 cycles, 0,9 Mo, 0,12 s (limites < 2 Mo, < 10 s). Source : `docs/evidence/C03/generation_timing.txt`, `docs/evidence/C03/manifest_demo.json`.
+- Déterminisme : deux générations de `demo` donnent les mêmes empreintes de tables et les mêmes SHA-256 de fichiers bruts (vérifié à la main, et par test sur `test`, avec une graine différente qui change toutes les empreintes).
+- Taux de non-conformité de `demo` (évaluation sur vérité simulée) : lu dans `manifest_demo.json` (`quality`), non ajusté.
+- Figures générées depuis `data/sim/demo` : `docs/evidence/C03/sim_*.png`.
 
 ### CI distante
 

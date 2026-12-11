@@ -1,0 +1,399 @@
+{
+  "source": "SIM",
+  "scenario": "demo",
+  "seed": 42,
+  "simulator_version": "1.0.0",
+  "git_commit": "ac4d760576aa41ba8ee68c27f128f2849f366743",
+  "config_sha256": "b0c4c9451c4d73e04b3428dae0a0ad823312523fb4145ef4d48fa5f6291a0c87",
+  "config": {
+    "name": "demo",
+    "seed": 42,
+    "calendar": {
+      "timezone": "Europe/Paris",
+      "start_date": "2026-10-19",
+      "days": 10,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shifts": [
+        {
+          "name": "matin",
+          "start": "06:00:00",
+          "end": "14:00:00"
+        },
+        {
+          "name": "apres-midi",
+          "start": "14:00:00",
+          "end": "22:00:00"
+        }
+      ],
+      "pauses": [
+        {
+          "start": "10:00:00",
+          "end": "10:20:00"
+        },
+        {
+          "start": "18:00:00",
+          "end": "18:20:00"
+        }
+      ]
+    },
+    "machines": [
+      {
+        "machine_id": "M1",
+        "program_id": "BAGUE-A",
+        "spindle_speed_rpm": 2000.0,
+        "feed_mm_rev": 0.1,
+        "cycle_time_s": 45.0
+      },
+      {
+        "machine_id": "M2",
+        "program_id": "BAGUE-A",
+        "spindle_speed_rpm": 2000.0,
+        "feed_mm_rev": 0.1,
+        "cycle_time_s": 45.0
+      },
+      {
+        "machine_id": "M3",
+        "program_id": "BAGUE-B",
+        "spindle_speed_rpm": 1800.0,
+        "feed_mm_rev": 0.12,
+        "cycle_time_s": 50.0
+      }
+    ],
+    "quality": {
+      "bore_tolerance_um": 8.0,
+      "roundness_max_um": 4.0,
+      "ra_max_um": 0.8
+    },
+    "physics": {
+      "wear": {
+        "rate_mm_per_cycle": 0.00075,
+        "rate_cv": 0.2,
+        "hardness_sensitivity": 0.05,
+        "bore_um_per_mm": -20.0,
+        "vb_limit_mm": 0.3
+      },
+      "thermal": {
+        "amplitude_um": 5.0,
+        "warmup_tau_min": 30.0,
+        "cooldown_tau_min": 60.0
+      },
+      "material": {
+        "hrc_mean": 60.0,
+        "hrc_sd": 1.0,
+        "cert_noise_sd": 0.5,
+        "lot_size_parts": 200
+      },
+      "insert_change": {
+        "position_sd_um": 2.0
+      },
+      "chatter": {
+        "vb_threshold_mm": 0.25,
+        "hrc_threshold": 62.5,
+        "frequency_hz": 300.0,
+        "roundness_gain_um": 3.0
+      },
+      "chipping": {
+        "probability_per_cycle": 0.0001,
+        "wear_jump_mm": 0.15
+      },
+      "sensors": {
+        "power_rate_hz": 250.0,
+        "vibration_rate_hz": 1000.0,
+        "dropout_probability": 0.002,
+        "frozen_probability": 0.001,
+        "spike_probability": 0.003
+      },
+      "operator": {
+        "window_parts": 3,
+        "correction_threshold_um": 4.0,
+        "tool_life_parts": 350
+      }
+    },
+    "faults": [],
+    "control": {
+      "station_id": "G1",
+      "sample_every_n": 10,
+      "delay_min_mean": 20.0,
+      "delay_min_sd": 5.0,
+      "gauge_noise_um": 0.8
+    },
+    "splits": {
+      "train_days": 5,
+      "validation_days": 2,
+      "calibration_days": 1,
+      "test_days": 2
+    }
+  },
+  "calendar": {
+    "timezone": "Europe/Paris",
+    "first_cycle_utc": "2026-10-19T04:00:00+00:00",
+    "last_cycle_utc": "2026-10-28T20:59:47.222000+00:00",
+    "working_days": [
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28"
+    ]
+  },
+  "splits": {
+    "train": {
+      "first_day": 0,
+      "days": 5,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-23T22:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 5,
+      "days": 2,
+      "start_local": "2026-10-24",
+      "start_utc": "2026-10-23T22:00:00+00:00",
+      "end_utc": "2026-10-25T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 7,
+      "days": 1,
+      "start_local": "2026-10-26",
+      "start_utc": "2026-10-25T23:00:00+00:00",
+      "end_utc": "2026-10-26T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 8,
+      "days": 2,
+      "start_local": "2026-10-27",
+      "start_utc": "2026-10-26T23:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    }
+  },
+  "drifts": [],
+  "counts": {
+    "cycles": 24071,
+    "cycles_by_machine": {
+      "M1": 8234,
+      "M2": 8232,
+      "M3": 7605
+    },
+    "signal_rows": 48042,
+    "measurements": 2406,
+    "events": 383,
+    "events_by_type": {
+      "offset_correction": 153,
+      "restart": 54,
+      "stop": 81,
+      "tool_change": 68,
+      "warmup_start": 27
+    }
+  },
+  "injected": {
+    "fault_cycles": {
+      "chatter": 501,
+      "chipping": 96,
+      "sensor_dropout": 50,
+      "sensor_frozen": 21,
+      "sensor_spikes": 65
+    },
+    "signal_status": {
+      "degraded": 86,
+      "missing": 50,
+      "ok": 23935
+    }
+  },
+  "quality": {
+    "label": "évaluation sur vérité simulée",
+    "nonconforming_rate": 0.0189855012255411,
+    "by_machine": {
+      "M1": 0.013480689822686465,
+      "M2": 0.02356656948493685,
+      "M3": 0.01998685075608153
+    },
+    "by_split": {
+      "train": {
+        "cycles": 13372,
+        "nonconforming_rate": 0.011292252467843267
+      },
+      "validation": {
+        "cycles": 2675,
+        "nonconforming_rate": 0.010841121495327122
+      },
+      "calibration": {
+        "cycles": 2674,
+        "nonconforming_rate": 0.04225878833208674
+      },
+      "test": {
+        "cycles": 5350,
+        "nonconforming_rate": 0.03065420560747667
+      }
+    },
+    "measured_fraction": 0.09995430185700635
+  },
+  "fingerprints": {
+    "cycles": "43df7aeb1def10d7893f2f285f84f39509c1193da831191ab86ac44ce90e3b3e",
+    "measurements": "898db8e8319ddc6b40019cc2ed463256f433c762d2f8c3c361bb91e02f70483a",
+    "events": "02d7ae31c97bbcea410b0b3bcc1f38270c6829dba5cce701016c4ab3feffc515",
+    "signals": "03742176ce50c0e92c5a7b6386f08adda74ff9f86d278c2ebba8ed1e0b06f7d4",
+    "truth": "de9c0f0a2b2b25abb8754dab16fed26cb8a7716f241af37cd2ae6967a69e8471"
+  },
+  "raw_files": {
+    "raw/machines/M1_cycles.csv": "8da4379df0f8ea44bedd292c7c3f73b0d6a55096781ef355698c0589afb17716",
+    "raw/machines/M2_cycles.csv": "3a51f070e3f364eaff58223453cd859425172d076daf5768cf25d940db29313e",
+    "raw/machines/M3_cycles.csv": "8daac916fd27217d19b3ec29faa388a929c0144f866078194a4ef2ad5431887e",
+    "raw/mes/events.jsonl": "2286c2dfd7bd0e6277733345d277197e7a4bb55f005187fd608ddb742f08095e",
+    "raw/signals/M1/2026-10-19.npz": "f84b9323bd81d9ff48b9c1240c44d3fe33d16a5cc28d4e3e714b464133de077d",
+    "raw/signals/M1/2026-10-20.npz": "ee3ca9826306dc1f3de43b3cfbbd6c25b1303f8090842009d4839b1b0641dbaf",
+    "raw/signals/M1/2026-10-21.npz": "8f4f8bb470a01340e3e66f912bf3a90e0c4aed917e71766d938b54acaba189d8",
+    "raw/signals/M1/2026-10-22.npz": "6d83446a4f631da4e41a607a1d6f9502b1daee9a321dce5adc76fefdeb281dfc",
+    "raw/signals/M1/2026-10-23.npz": "362f9e0a1930f539347327d6879d650038aa9d8cb4f6feb8a314bad2019f74da",
+    "raw/signals/M1/2026-10-24.npz": "a2f06da1d5c299a2dc91006d6345f3d4ac913ae55733e5cfd7b61db6306be90b",
+    "raw/signals/M1/2026-10-26.npz": "2122dc24c806d7e2f17ef4e3aaa8e22283909cc950013e042d136807d374c45e",
+    "raw/signals/M1/2026-10-27.npz": "272232671677e37e3f9287022664e913a96b4c46dc075a99cc451f6bdbf48ddc",
+    "raw/signals/M1/2026-10-28.npz": "577045d4ea2dd1686f0cf9166534be1245410cbcf2c9735615546de9740741b7",
+    "raw/signals/M2/2026-10-19.npz": "7c46e1a86267bf5975f7a6b3c16ff1e55d2fdf8c3ea35750a931f19d10fa40c5",
+    "raw/signals/M2/2026-10-20.npz": "0bfe6edbb007508626fbd56e1b24d51b7534c01295c80378fce1d775509c0540",
+    "raw/signals/M2/2026-10-21.npz": "aa962893e3ec8b1fed3794a64e6208d8b163cc2e2fd2656d552d058b3957646c",
+    "raw/signals/M2/2026-10-22.npz": "84c2551e1704c7a8113f665b2c7bdd34c594ffc1b714d158b940fabb8200e71c",
+    "raw/signals/M2/2026-10-23.npz": "71a7236710657fb858d6df22665ab48e7a0ddfeb7e41f530c073e04462656e0a",
+    "raw/signals/M2/2026-10-24.npz": "f26e5b894c6639eda4cd9494f5c12d4665e85f71b0ba37ffd44ab810aad36c58",
+    "raw/signals/M2/2026-10-26.npz": "08cd7ac88ee6e7913ecd7f8cdac7d2c923f82bf08ad246609f29fb097f58b7fa",
+    "raw/signals/M2/2026-10-27.npz": "ef6c7db26c1eee7bcf16ae71b9b90083b8711d72ba963f01839101deb5aa0eb4",
+    "raw/signals/M2/2026-10-28.npz": "d69faea83e52fa281023c4e5995f51dd648bb6cc09658fa47bb070356f852371",
+    "raw/signals/M3/2026-10-19.npz": "5482dec7eb82ae636bf442c527d010fe6c0c24203b392c4e279aaba25e6a4811",
+    "raw/signals/M3/2026-10-20.npz": "890335352f1b269e82ff38c162141426395ab49a5e10e29f9dfedce36580c9f3",
+    "raw/signals/M3/2026-10-21.npz": "2c2882855b53ce1adfa857115052e2d2fa7c1fd5ccd590d4d4034e57f3eb80ef",
+    "raw/signals/M3/2026-10-22.npz": "0f51f42e71fc231e24a41bd6ddbca4473aa001956f706a9b855182bc444a9c5f",
+    "raw/signals/M3/2026-10-23.npz": "95b15d20b2df627b28518c6684c284e979fc6c22e95a91091faf34c4250de62c",
+    "raw/signals/M3/2026-10-24.npz": "2c2ae6bc023fa550b763a03764be414a4ecdd8bc94096118a6d98d21368764ab",
+    "raw/signals/M3/2026-10-26.npz": "9e9718be129ba385c3f8ef7e597928b67088fb92ab7130bbdda12dd79b0d48d3",
+    "raw/signals/M3/2026-10-27.npz": "2e0f409b52aee3e8acc208734b823808fa1d8702c54091ded6b1f1f6274efd2a",
+    "raw/signals/M3/2026-10-28.npz": "7afc70f75bdcec55d57d890c13268441b1ce10511ad3e4f159489f52bc178f7a",
+    "raw/station/G1_measurements.csv": "34baff9fe7c16f8ac87f71c2ed6e80107085f05e469a557121cc833588c9bdb2"
+  },
+  "raw_defects": {
+    "machines": {
+      "M1": {
+        "dialect": "csv-en",
+        "rows_written": 8232,
+        "duplicated_rows": 16,
+        "truncated_cycle_ids": [
+          "M1-0001494",
+          "M1-0001954",
+          "M1-0003445",
+          "M1-0004268",
+          "M1-0004667",
+          "M1-0005382",
+          "M1-0005653",
+          "M1-0007513",
+          "M1-0007571"
+        ],
+        "hole_cycle_ids": [
+          "M1-0002642",
+          "M1-0002643",
+          "M1-0002644",
+          "M1-0002645",
+          "M1-0002646",
+          "M1-0002647",
+          "M1-0002648",
+          "M1-0002649",
+          "M1-0002650",
+          "M1-0002651",
+          "M1-0002652",
+          "M1-0002653",
+          "M1-0002654",
+          "M1-0002655",
+          "M1-0002656",
+          "M1-0002657",
+          "M1-0002658",
+          "M1-0002659"
+        ]
+      },
+      "M2": {
+        "dialect": "csv-fr",
+        "rows_written": 8239,
+        "duplicated_rows": 18,
+        "truncated_cycle_ids": [
+          "M2-0001527",
+          "M2-0001764",
+          "M2-0001855",
+          "M2-0002832",
+          "M2-0002926",
+          "M2-0003371",
+          "M2-0004270",
+          "M2-0004514",
+          "M2-0004707",
+          "M2-0005916",
+          "M2-0006480",
+          "M2-0006504",
+          "M2-0007053",
+          "M2-0007904"
+        ],
+        "hole_cycle_ids": [
+          "M2-0005435",
+          "M2-0005436",
+          "M2-0005437",
+          "M2-0005438",
+          "M2-0005439",
+          "M2-0005440",
+          "M2-0005441",
+          "M2-0005442",
+          "M2-0005443",
+          "M2-0005444",
+          "M2-0005445"
+        ]
+      },
+      "M3": {
+        "dialect": "csv-iso-offset",
+        "rows_written": 7620,
+        "duplicated_rows": 22,
+        "truncated_cycle_ids": [
+          "M3-0001549",
+          "M3-0002404",
+          "M3-0003360",
+          "M3-0004289",
+          "M3-0006516",
+          "M3-0006964",
+          "M3-0007233"
+        ],
+        "hole_cycle_ids": [
+          "M3-0000166",
+          "M3-0000167",
+          "M3-0000168",
+          "M3-0000169",
+          "M3-0000170",
+          "M3-0000171",
+          "M3-0000172"
+        ]
+      }
+    },
+    "station": {
+      "rows_written": 2410,
+      "duplicated_rows": 4
+    },
+    "mes": {
+      "lines_written": 384,
+      "duplicated_lines": 1
+    }
+  },
+  "sizes_bytes": {
+    "raw": 30566170,
+    "reference": 32096600,
+    "truth": 1342484,
+    "total": 64005254
+  },
+  "timings_s": {
+    "simulate": 1.384,
+    "reference_and_truth": 1.399,
+    "raw": 1.697,
+    "total": 4.48
+  }
+}
