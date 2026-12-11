@@ -183,6 +183,12 @@ def test_cli_report_end_to_end(tmp_path):
     assert {"mean", "persistence", "wear_trend", "ridge", "hgb", "tabular (retenu)"} <= set(names)
     assert [row["variables"] for row in metrics["ablation_table"]][0] == "signal seul"
     assert len(metrics["ablation_table"]) == 4 and len(metrics["optimism_table"]) == 2
+    reference = metrics["ablation_table"][2]
+    assert reference["Δ MAE vs contexte + mesures (µm)"] is None
+    assert [row["défaut réel"] for row in metrics["errors_cause_table"]] == [
+        "hors tolérance de cote",
+        "circularité ou Ra seulement",
+    ]
     assert metrics["timings"]["fit_seconds_all_features"] > 0
     assert "passed" in metrics["label_shuffle"] and report.limitations
     for key in ("table", "ablation_table", "optimism_table"):

@@ -364,6 +364,10 @@ def _mae_delta(y, a, b) -> float:
     return _mae(y, a) - _mae(y, b)
 
 
+def _ap_delta(y, a, b) -> float:
+    return average_precision(y, a) - average_precision(y, b)
+
+
 def _interval(ci: Mapping, digits: int = 2) -> str:
     return f"[{ci['low']:.{digits}f} ; {ci['high']:.{digits}f}]"
 
@@ -508,13 +512,20 @@ def _ablation(frame, test, config, quality, full_model):
             else _new_model(config, quality, groups).fit(train, validation)
         )
         threshold = _threshold(validation, model.scores(validation))
-        point = model.predict_point(test.frame)
-        fitted[name] = (model, point, test.evaluate(point, model.scores(test.frame), threshold))
-    reference = fitted["contexte + mesures retardées"][1]
+        point, score = model.predict_point(test.frame), model.scores(test.frame)
+        fitted[name] = (model, point, score, test.evaluate(point, score, threshold))
+    reference_name = "contexte + mesures retardées"
+    _, reference_point, reference_score, _ = fitted[reference_name]
     rows, details = [], {}
-    for name, (model, point, result) in fitted.items():
+    for name, (model, point, score, result) in fitted.items():
         base = test.row(name, result)
-        delta = test.ci(_mae_delta, y=test.y_true, a=point, b=reference)
+        delta = pr_delta = None
+        if name != reference_name:
+            delta = test.ci(_mae_delta, y=test.y_true, a=point, b=reference_point)
+            if test.y_nonconforming.sum():
+                pr_delta = test.ci(
+                    _safe(_ap_delta), y=test.y_nonconforming, a=score, b=reference_score
+                )
         rows.append(
             {
                 "variables": name,
@@ -524,12 +535,18 @@ def _ablation(frame, test, config, quality, full_model):
                 "MAE mesurées (µm)": base["MAE mesurées (µm)"],
                 "MAE vérité (µm)": base["MAE vérité (µm)"],
                 "IC 95 % MAE": base["IC 95 % MAE"],
-                "Δ MAE vs contexte + mesures (µm)": delta["estimate"],
-                "IC 95 % Δ": _interval(delta),
+                "Δ MAE vs contexte + mesures (µm)": delta and delta["estimate"],
+                "IC 95 % Δ MAE": delta and _interval(delta),
                 "PR-AUC vérité": base["PR-AUC vérité"],
+                "Δ PR-AUC vs contexte + mesures": pr_delta and pr_delta["estimate"],
+                "IC 95 % Δ PR-AUC": pr_delta and _interval(pr_delta, 3),
             }
         )
-        details[name] = {**result, "mae_delta_vs_context_lagged_ci": delta}
+        details[name] = {
+            **result,
+            "mae_delta_vs_context_lagged_ci": delta,
+            "pr_auc_delta_vs_context_lagged_ci": pr_delta,
+        }
     return rows, details
 
 
@@ -649,6 +666,29 @@ def _error_analysis(frame, truth, manifest, model):
     }
 
 
+def _recall_by_cause(frame, truth, quality, model, threshold) -> list[dict]:
+    """Test non-conforming parts flagged at the validation threshold, by true criterion."""
+    data = frame[frame["partition"] == "test"].merge(truth, on="cycle_id", validate="1:1")
+    flagged = model.scores(data) >= threshold
+    bad = ~data["conforming"].to_numpy(bool)
+    bore = data["true_bore_dev_um"].abs().to_numpy() > quality["bore_tolerance_um"]
+    rows = []
+    for name, mask in (
+        ("hors tolérance de cote", bad & bore),
+        ("circularité ou Ra seulement", bad & ~bore),
+    ):
+        count = int(mask.sum())
+        rows.append(
+            {
+                "défaut réel": name,
+                "non conformes": count,
+                "signalés": int(flagged[mask].sum()),
+                "rappel": float(flagged[mask].mean()) if count else None,
+            }
+        )
+    return rows
+
+
 def _importance(frame, model, top: int = 12) -> list[dict]:
     validation = frame[(frame["partition"] == "validation") & frame[TARGET].notna()]
     x = model.design(validation)
@@ -689,6 +729,9 @@ def evaluate(config: TrainConfig, data_dir: str | Path | None = None):
     optimism_rows, optimism_details = _optimism(frame, config, model)
     shuffle = _label_shuffle(frame, config, model)
     errors = _error_analysis(frame, truth, manifest, model)
+    causes = _recall_by_cause(
+        frame, truth, quality, model, details["tabular (retenu)"]["threshold_validation"]
+    )
     importance = _importance(frame, model)
     begin = time.perf_counter()
     model.predict(frame)
@@ -727,6 +770,7 @@ def evaluate(config: TrainConfig, data_dir: str | Path | None = None):
             "ablation_table": ablation_rows,
             "optimism_table": optimism_rows,
             "importance_table": importance,
+            "errors_cause_table": causes,
             "errors_machine_table": errors["by_machine"],
             "errors_wear_table": errors["by_wear_phase"],
             "errors_insert_table": errors["by_parts_since_tool_change"],
@@ -767,6 +811,8 @@ def evaluate(config: TrainConfig, data_dir: str | Path | None = None):
             f"Intervalles bootstrap sur {int(np.unique(test.blocks).size)} blocs machine x poste : "
             "peu de blocs, intervalles indicatifs ; ils n'incluent pas la variance d'apprentissage.",
             "Importances par permutation sur validation : descriptives, non causales.",
+            "Le broutage simulé a une signature nette en vibration : repérer les défauts de "
+            "circularité et de Ra est probablement plus facile ici qu'en atelier.",
             "L'optimisme du split aléatoire est une analyse sur les pièces antérieures au test.",
         ],
     )
