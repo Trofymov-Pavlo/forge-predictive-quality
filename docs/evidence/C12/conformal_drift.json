@@ -1,0 +1,696 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "d6fdde43de1a18061ddca63de2e3e8bd3dac188f6ebaec3a96d9622e42f7914c",
+  "seed": 0,
+  "git_commit": "e4887889da177dc8f375ae3ad0f60d36b571d3de",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "drift",
+    "quality": {
+      "bore_tolerance_um": 8.0,
+      "roundness_max_um": 4.0,
+      "ra_max_um": 0.8
+    },
+    "base_report": "tabular_drift.json",
+    "base_git_commit": "b5409e6b52c55975059b6121c093df724cfc3151",
+    "coverage": 0.9,
+    "gamma": 0.01,
+    "gamma_sensitivity": [
+      0.005,
+      0.02,
+      0.05
+    ],
+    "gamma_note": "γ fixé a priori, jamais ajusté sur le test ; la sensibilité est descriptive",
+    "n_boot": 1000,
+    "bootstrap_blocks": "machine x poste (jour local, matin/après-midi)",
+    "drift_flag": "après le début de la première dérive de procédé de la machine (manifeste)"
+  },
+  "partitions": {
+    "train": {
+      "first_day": 0,
+      "days": 10,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 10,
+      "days": 4,
+      "start_local": "2026-10-29",
+      "start_utc": "2026-10-28T23:00:00+00:00",
+      "end_utc": "2026-11-01T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 14,
+      "days": 2,
+      "start_local": "2026-11-02",
+      "start_utc": "2026-11-01T23:00:00+00:00",
+      "end_utc": "2026-11-03T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 16,
+      "days": 4,
+      "start_local": "2026-11-04",
+      "start_utc": "2026-11-03T23:00:00+00:00",
+      "end_utc": "2026-11-07T23:00:00+00:00"
+    }
+  },
+  "metrics": {
+    "table": [
+      {
+        "méthode": "split",
+        "pièces mesurées": 1061,
+        "couverture mesurées": 0.8850141376060321,
+        "IC 95 % couverture": "[0.865 ; 0.906]",
+        "couverture vérité": 0.9014625914119633,
+        "largeur moyenne (µm)": 5.36547701093254,
+        "intervalles infinis": 0
+      },
+      {
+        "méthode": "mondrian",
+        "pièces mesurées": 1061,
+        "couverture mesurées": 0.8774740810556079,
+        "IC 95 % couverture": "[0.850 ; 0.903]",
+        "couverture vérité": 0.8919932495780987,
+        "largeur moyenne (µm)": 5.254004299371035,
+        "intervalles infinis": 0
+      },
+      {
+        "méthode": "cqr",
+        "pièces mesurées": 1061,
+        "couverture mesurées": 0.883129123468426,
+        "IC 95 % couverture": "[0.859 ; 0.908]",
+        "couverture vérité": 0.9113069566847928,
+        "largeur moyenne (µm)": 5.5764437646197,
+        "intervalles infinis": 0
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "pièces mesurées": 1061,
+        "couverture mesurées": 0.8953817153628653,
+        "IC 95 % couverture": "[0.880 ; 0.912]",
+        "couverture vérité": 0.911400712544534,
+        "largeur moyenne (µm)": 5.562207173557298,
+        "intervalles infinis": 0
+      }
+    ],
+    "drift_table": [
+      {
+        "méthode": "split",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9156626506024096,
+        "IC 95 % couverture": "[0.905 ; 0.927]",
+        "couverture vérité": 0.9443127962085308,
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "groupe": "après dérive",
+        "pièces mesurées": 978,
+        "couverture mesurées": 0.8824130879345603,
+        "IC 95 % couverture": "[0.861 ; 0.903]",
+        "couverture vérité": 0.8977804927713297,
+        "largeur moyenne (µm)": 5.36547701093254
+      },
+      {
+        "méthode": "mondrian",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.891566265060241,
+        "IC 95 % couverture": "[0.878 ; 0.905]",
+        "couverture vérité": 0.9182464454976303,
+        "largeur moyenne (µm)": 4.803172851009436
+      },
+      {
+        "méthode": "mondrian",
+        "groupe": "après dérive",
+        "pièces mesurées": 978,
+        "couverture mesurées": 0.876278118609407,
+        "IC 95 % couverture": "[0.849 ; 0.902]",
+        "couverture vérité": 0.8897373243738547,
+        "largeur moyenne (µm)": 5.292744041013998
+      },
+      {
+        "méthode": "cqr",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9397590361445783,
+        "IC 95 % couverture": "[0.927 ; 0.952]",
+        "couverture vérité": 0.9644549763033176,
+        "largeur moyenne (µm)": 5.746382952811078
+      },
+      {
+        "méthode": "cqr",
+        "groupe": "après dérive",
+        "pièces mesurées": 978,
+        "couverture mesurées": 0.878323108384458,
+        "IC 95 % couverture": "[0.853 ; 0.902]",
+        "couverture vérité": 0.9067399714925677,
+        "largeur moyenne (µm)": 5.561840967344856
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9156626506024096,
+        "IC 95 % couverture": "[0.905 ; 0.927]",
+        "couverture vérité": 0.9348341232227488,
+        "largeur moyenne (µm)": 5.193814165427057
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "groupe": "après dérive",
+        "pièces mesurées": 978,
+        "couverture mesurées": 0.8936605316973415,
+        "IC 95 % couverture": "[0.876 ; 0.911]",
+        "couverture vérité": 0.9093870902056608,
+        "largeur moyenne (µm)": 5.593863017465049
+      }
+    ],
+    "machine_table": [
+      {
+        "méthode": "split",
+        "machine": "M1",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9030470914127424,
+        "IC 95 % couverture": "[0.876 ; 0.926]",
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "machine": "M2",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8928571428571429,
+        "IC 95 % couverture": "[0.857 ; 0.923]",
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "machine": "M3",
+        "pièces mesurées": 336,
+        "couverture mesurées": 0.8571428571428571,
+        "IC 95 % couverture": "[0.817 ; 0.892]",
+        "largeur moyenne (µm)": 5.36547701093254
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M1",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9058171745152355,
+        "IC 95 % couverture": "[0.883 ; 0.926]",
+        "largeur moyenne (µm)": 5.418343207776776
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M2",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.9038461538461539,
+        "IC 95 % couverture": "[0.871 ; 0.934]",
+        "largeur moyenne (µm)": 5.506838324644354
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M3",
+        "pièces mesurées": 336,
+        "couverture mesurées": 0.8184523809523809,
+        "IC 95 % couverture": "[0.770 ; 0.865]",
+        "largeur moyenne (µm)": 4.803172851009436
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M1",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9030470914127424,
+        "IC 95 % couverture": "[0.867 ; 0.934]",
+        "largeur moyenne (µm)": 5.694206649593637
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M2",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8873626373626373,
+        "IC 95 % couverture": "[0.855 ; 0.921]",
+        "largeur moyenne (µm)": 5.591424076900723
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M3",
+        "pièces mesurées": 336,
+        "couverture mesurées": 0.8571428571428571,
+        "IC 95 % couverture": "[0.805 ; 0.904]",
+        "largeur moyenne (µm)": 5.433320305738201
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M1",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.8947368421052632,
+        "IC 95 % couverture": "[0.868 ; 0.923]",
+        "largeur moyenne (µm)": 5.358248117160125
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M2",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8983516483516484,
+        "IC 95 % couverture": "[0.866 ; 0.929]",
+        "largeur moyenne (µm)": 5.502949387374458
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M3",
+        "pièces mesurées": 336,
+        "couverture mesurées": 0.8928571428571429,
+        "IC 95 % couverture": "[0.868 ; 0.916]",
+        "largeur moyenne (µm)": 5.846155925802815
+      }
+    ],
+    "machine_drift_table": [
+      {
+        "méthode": "split",
+        "machine": "M1",
+        "groupe": "après dérive",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9030470914127424,
+        "IC 95 % couverture": "[0.876 ; 0.926]",
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "machine": "M2",
+        "groupe": "après dérive",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8928571428571429,
+        "IC 95 % couverture": "[0.857 ; 0.923]",
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "machine": "M3",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9156626506024096,
+        "IC 95 % couverture": "[0.905 ; 0.927]",
+        "largeur moyenne (µm)": 5.365477010932539
+      },
+      {
+        "méthode": "split",
+        "machine": "M3",
+        "groupe": "après dérive",
+        "pièces mesurées": 253,
+        "couverture mesurées": 0.8379446640316206,
+        "IC 95 % couverture": "[0.792 ; 0.873]",
+        "largeur moyenne (µm)": 5.3654770109325405
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M1",
+        "groupe": "après dérive",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9058171745152355,
+        "IC 95 % couverture": "[0.883 ; 0.926]",
+        "largeur moyenne (µm)": 5.418343207776776
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M2",
+        "groupe": "après dérive",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.9038461538461539,
+        "IC 95 % couverture": "[0.871 ; 0.934]",
+        "largeur moyenne (µm)": 5.506838324644354
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M3",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.891566265060241,
+        "IC 95 % couverture": "[0.878 ; 0.905]",
+        "largeur moyenne (µm)": 4.803172851009436
+      },
+      {
+        "méthode": "mondrian",
+        "machine": "M3",
+        "groupe": "après dérive",
+        "pièces mesurées": 253,
+        "couverture mesurées": 0.7944664031620553,
+        "IC 95 % couverture": "[0.743 ; 0.844]",
+        "largeur moyenne (µm)": 4.803172851009436
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M1",
+        "groupe": "après dérive",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.9030470914127424,
+        "IC 95 % couverture": "[0.867 ; 0.934]",
+        "largeur moyenne (µm)": 5.694206649593637
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M2",
+        "groupe": "après dérive",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8873626373626373,
+        "IC 95 % couverture": "[0.855 ; 0.921]",
+        "largeur moyenne (µm)": 5.591424076900723
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M3",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9397590361445783,
+        "IC 95 % couverture": "[0.927 ; 0.952]",
+        "largeur moyenne (µm)": 5.746382952811078
+      },
+      {
+        "méthode": "cqr",
+        "machine": "M3",
+        "groupe": "après dérive",
+        "pièces mesurées": 253,
+        "couverture mesurées": 0.8300395256916996,
+        "IC 95 % couverture": "[0.776 ; 0.877]",
+        "largeur moyenne (µm)": 5.328924859618283
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M1",
+        "groupe": "après dérive",
+        "pièces mesurées": 361,
+        "couverture mesurées": 0.8947368421052632,
+        "IC 95 % couverture": "[0.868 ; 0.923]",
+        "largeur moyenne (µm)": 5.358248117160125
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M2",
+        "groupe": "après dérive",
+        "pièces mesurées": 364,
+        "couverture mesurées": 0.8983516483516484,
+        "IC 95 % couverture": "[0.866 ; 0.929]",
+        "largeur moyenne (µm)": 5.502949387374458
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M3",
+        "groupe": "avant dérive",
+        "pièces mesurées": 83,
+        "couverture mesurées": 0.9156626506024096,
+        "IC 95 % couverture": "[0.905 ; 0.927]",
+        "largeur moyenne (µm)": 5.193814165427057
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "machine": "M3",
+        "groupe": "après dérive",
+        "pièces mesurées": 253,
+        "couverture mesurées": 0.8853754940711462,
+        "IC 95 % couverture": "[0.857 ; 0.913]",
+        "largeur moyenne (µm)": 6.063689092834479
+      }
+    ],
+    "states_table": [
+      {
+        "méthode": "split",
+        "état": "conforme_sur",
+        "pièces": 10399,
+        "part des pièces": 0.9749671854490906,
+        "hors tolérance de cote (vérité)": 0.005481296278488316
+      },
+      {
+        "méthode": "split",
+        "état": "incertain",
+        "pièces": 267,
+        "part des pièces": 0.025032814550909433,
+        "hors tolérance de cote (vérité)": 0.22846441947565543
+      },
+      {
+        "méthode": "split",
+        "état": "non_conforme_probable",
+        "pièces": 0,
+        "part des pièces": 0.0,
+        "hors tolérance de cote (vérité)": null
+      },
+      {
+        "méthode": "mondrian",
+        "état": "conforme_sur",
+        "pièces": 10391,
+        "part des pièces": 0.9742171385711607,
+        "hors tolérance de cote (vérité)": 0.0054855163121932445
+      },
+      {
+        "méthode": "mondrian",
+        "état": "incertain",
+        "pièces": 275,
+        "part des pièces": 0.0257828614288393,
+        "hors tolérance de cote (vérité)": 0.22181818181818183
+      },
+      {
+        "méthode": "mondrian",
+        "état": "non_conforme_probable",
+        "pièces": 0,
+        "part des pièces": 0.0,
+        "hors tolérance de cote (vérité)": null
+      },
+      {
+        "méthode": "cqr",
+        "état": "conforme_sur",
+        "pièces": 10375,
+        "part des pièces": 0.972717044815301,
+        "hors tolérance de cote (vérité)": 0.005590361445783133
+      },
+      {
+        "méthode": "cqr",
+        "état": "incertain",
+        "pièces": 291,
+        "part des pièces": 0.027282955184699045,
+        "hors tolérance de cote (vérité)": 0.20618556701030927
+      },
+      {
+        "méthode": "cqr",
+        "état": "non_conforme_probable",
+        "pièces": 0,
+        "part des pièces": 0.0,
+        "hors tolérance de cote (vérité)": null
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "état": "conforme_sur",
+        "pièces": 10399,
+        "part des pièces": 0.9749671854490906,
+        "hors tolérance de cote (vérité)": 0.005481296278488316
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "état": "incertain",
+        "pièces": 267,
+        "part des pièces": 0.025032814550909433,
+        "hors tolérance de cote (vérité)": 0.22846441947565543
+      },
+      {
+        "méthode": "aci (γ=0.01)",
+        "état": "non_conforme_probable",
+        "pièces": 0,
+        "part des pièces": 0.0,
+        "hors tolérance de cote (vérité)": null
+      }
+    ],
+    "gamma_table": [
+      {
+        "γ": 0.01,
+        "rôle": "a priori (résultat)",
+        "groupe": "tout le test",
+        "couverture mesurées": 0.8953817153628653,
+        "largeur moyenne (µm)": 5.562207173557298,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.01,
+        "rôle": "a priori (résultat)",
+        "groupe": "après dérive",
+        "couverture mesurées": 0.8936605316973415,
+        "largeur moyenne (µm)": 5.593863017465049,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.005,
+        "rôle": "sensibilité",
+        "groupe": "tout le test",
+        "couverture mesurées": 0.8925541941564562,
+        "largeur moyenne (µm)": 5.445139463528193,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.005,
+        "rôle": "sensibilité",
+        "groupe": "après dérive",
+        "couverture mesurées": 0.8905930470347648,
+        "largeur moyenne (µm)": 5.460374894929792,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.02,
+        "rôle": "sensibilité",
+        "groupe": "tout le test",
+        "couverture mesurées": 0.8972667295004713,
+        "largeur moyenne (µm)": 5.7865146573418125,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.02,
+        "rôle": "sensibilité",
+        "groupe": "après dérive",
+        "couverture mesurées": 0.8967280163599182,
+        "largeur moyenne (µm)": 5.845576437638885,
+        "intervalles infinis": 0
+      },
+      {
+        "γ": 0.05,
+        "rôle": "sensibilité",
+        "groupe": "tout le test",
+        "couverture mesurées": 0.8991517436380773,
+        "largeur moyenne (µm)": 5.789689971359385,
+        "intervalles infinis": 561
+      },
+      {
+        "γ": 0.05,
+        "rôle": "sensibilité",
+        "groupe": "après dérive",
+        "couverture mesurées": 0.8997955010224948,
+        "largeur moyenne (µm)": 5.813452339540303,
+        "intervalles infinis": 546
+      }
+    ],
+    "aci_minus_split_coverage_ci": {
+      "estimate": 0.010367577756833177,
+      "low": -0.0037666560068223003,
+      "high": 0.026369093477144324,
+      "level": 0.95,
+      "n_boot": 1000,
+      "blocks": 24,
+      "seed": 0
+    },
+    "calibration": {
+      "split": {
+        "measured_parts": 526,
+        "quantile_um": 2.6827385054662702,
+        "group_quantiles_um": {},
+        "group_sizes": {},
+        "min_group_size": 30
+      },
+      "mondrian": {
+        "measured_parts": 526,
+        "quantile_um": 2.6827385054662702,
+        "group_quantiles_um": {
+          "M1": 2.709171603888388,
+          "M2": 2.7534191623221766,
+          "M3": 2.4015864255047186
+        },
+        "group_sizes": {
+          "M1": 180,
+          "M2": 177,
+          "M3": 169
+        },
+        "min_group_size": 30
+      },
+      "cqr": {
+        "measured_parts": 526,
+        "quantile_um": 0.39284460739018234,
+        "group_quantiles_um": {},
+        "group_sizes": {},
+        "min_group_size": 30
+      }
+    },
+    "notes": [],
+    "test_blocks": 24,
+    "details": {
+      "split": {
+        "overall": {
+          "parts": 10666,
+          "measured_parts": 1061,
+          "coverage_measured": 0.8850141376060321,
+          "coverage_truth": 0.9014625914119633,
+          "mean_width_um": 5.36547701093254,
+          "infinite_intervals": 0,
+          "coverage_ci": {
+            "low": 0.8648124316368007,
+            "high": 0.9058070618583923,
+            "blocks": 24
+          }
+        }
+      },
+      "mondrian": {
+        "overall": {
+          "parts": 10666,
+          "measured_parts": 1061,
+          "coverage_measured": 0.8774740810556079,
+          "coverage_truth": 0.8919932495780987,
+          "mean_width_um": 5.254004299371035,
+          "infinite_intervals": 0,
+          "coverage_ci": {
+            "low": 0.8499490395245992,
+            "high": 0.9034393742331935,
+            "blocks": 24
+          }
+        }
+      },
+      "cqr": {
+        "overall": {
+          "parts": 10666,
+          "measured_parts": 1061,
+          "coverage_measured": 0.883129123468426,
+          "coverage_truth": 0.9113069566847928,
+          "mean_width_um": 5.5764437646197,
+          "infinite_intervals": 0,
+          "coverage_ci": {
+            "low": 0.859144457825017,
+            "high": 0.9081579978660784,
+            "blocks": 24
+          }
+        }
+      },
+      "aci (γ=0.01)": {
+        "overall": {
+          "parts": 10666,
+          "measured_parts": 1061,
+          "coverage_measured": 0.8953817153628653,
+          "coverage_truth": 0.911400712544534,
+          "mean_width_um": 5.562207173557298,
+          "infinite_intervals": 0,
+          "coverage_ci": {
+            "low": 0.8796199836820587,
+            "high": 0.9117543964351078,
+            "blocks": 24
+          }
+        }
+      }
+    },
+    "elapsed_seconds": 0.9658241669967538
+  },
+  "limitations": [
+    "Évaluation sur vérité simulée (SIM) ; la couverture visée est celle de la cote mesurée (bruit de jauge compris), la couverture « vérité » est indicative.",
+    "La couverture est marginale (part de pièces sur le long terme), pas une probabilité par pièce ; elle suppose l'échangeabilité, que la dérive détruit.",
+    "Calibration sur 526 pièces mesurées de la partition calibration : couverture de chaque intervalle variable d'un tirage de calibration à l'autre.",
+    "Intervalles bootstrap sur 24 blocs machine x poste : indicatifs ; la dérive de procédé ne couvre qu'une partie du test.",
+    "ACI : mesures reçues avec retard (mise à jour avec l'intervalle émis à l'époque) ; la garantie à long terme de l'article suppose un retour immédiat.",
+    "Les états ne portent que sur la tolérance de cote, pas sur la circularité ni le Ra."
+  ],
+  "created_at": "2026-12-11T19:57:46.049262Z"
+}
