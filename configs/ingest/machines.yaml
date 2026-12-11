@@ -1,0 +1,73 @@
+# Correspondance des exports bruts vers les tables curated (C04).
+# Un bloc par machine : fichier, séparateur, décimale, format horaire, colonnes (champ du contrat ->
+# colonne du fichier ; null = colonne absente, valeur nulle dans la table) et unités à convertir.
+# Format des fichiers : docs/SIMULATOR.md, section « Format raw/ ».
+timezone: Europe/Paris          # fuseau des heures locales sans décalage
+station_file: station/G1_measurements.csv
+mes_file: mes/events.jsonl
+machines:
+  M1:
+    file: machines/M1_cycles.csv
+    sep: ","
+    decimal: "."
+    time: {kind: local, format: "%Y-%m-%d %H:%M:%S.%f"}
+    columns:
+      cycle_no: cycle_no
+      part_id: serial
+      tool_id: tool
+      program_id: program
+      material_lot: lot
+      material_hrc_cert: hrc_cert
+      start_ts: start_local
+      end_ts: end_local
+      setpoint_offset_um: offset_um
+      spindle_speed_rpm: speed_rpm
+      feed_mm_rev: feed_mm_rev
+      cycle_time_s: cycle_s
+      coolant_temp_c: coolant_c
+      ambient_temp_c: ambient_c
+    units: {}
+  M2:
+    file: machines/M2_cycles.csv
+    sep: ";"
+    decimal: ","
+    time: {kind: local, format: "%d/%m/%Y %H:%M:%S,%f"}
+    columns:
+      cycle_no: N_cycle
+      part_id: N_serie
+      tool_id: Plaquette
+      program_id: Programme
+      material_lot: Lot_matiere
+      material_hrc_cert: Durete_cert_HRC
+      start_ts: Debut
+      end_ts: Fin
+      setpoint_offset_um: Correcteur_um
+      spindle_speed_rpm: Vitesse_tr_min
+      feed_mm_rev: Avance_mm_tr
+      cycle_time_s: Duree_s
+      coolant_temp_c: T_liquide_C
+      ambient_temp_c: T_ambiante_C
+    units: {}
+  M3:
+    file: machines/M3_cycles.csv
+    sep: ","
+    decimal: "."
+    time: {kind: offset, format: "%Y-%m-%dT%H:%M:%S.%f%z"}
+    columns:
+      cycle_no: CycleNo
+      part_id: PartSN
+      tool_id: ToolID
+      program_id: Prog
+      material_lot: Lot
+      material_hrc_cert: HRC
+      start_ts: StartTime
+      end_ts: EndTime
+      setpoint_offset_um: Offset_mm
+      spindle_speed_rpm: RPM
+      feed_mm_rev: Feed
+      cycle_time_s: Duration_ms
+      coolant_temp_c: CoolantTemp
+      ambient_temp_c: null       # pas de capteur d'ambiance sur M3
+    units:
+      setpoint_offset_um: mm     # converti en µm
+      cycle_time_s: ms           # converti en s
