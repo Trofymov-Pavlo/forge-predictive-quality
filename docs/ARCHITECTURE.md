@@ -162,7 +162,7 @@ Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.m
 
 **As-of.** Une variable du cycle `c` n'utilise que des informations disponibles à `end_ts(c)` : signaux de `c`, événements de `ts ≤ end_ts(c)`, mesures de `measured_ts ≤ end_ts(c)`. Pour une mesure, la date utile est sa disponibilité, pas la date de production de la pièce.
 
-**Une seule implémentation des features.** `features.state.MachineState` est mis à jour événement par événement ; la construction batch (entraînement) et le service en ligne utilisent la même classe. Un test de parité batch ↔ en ligne est obligatoire.
+**Une seule implémentation des features.** `features.state.MachineState` est mis à jour événement par événement ; la construction batch (entraînement) et le service en ligne utilisent la même classe. Un test de parité batch ↔ en ligne est obligatoire. Variables, unités, groupes d'ablation et règles de disponibilité : [FEATURES.md](FEATURES.md).
 
 **Splits.** SIM : blocs de jours calendaires consécutifs `train / validation / calibration / test`, dans cet ordre, définis dans le scénario (`splits`, somme = `calendar.days`) et recopiés dans le manifeste. Choix des modèles, hyperparamètres et seuils sur validation ; quantiles conformes sur calibration ; test évalué une fois. Un split aléatoire n'est autorisé que comme analyse montrant l'optimisme qu'il produit.
 
