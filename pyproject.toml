@@ -29,7 +29,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "hypothesis>=6.100", "ruff>=0.11,<1"]
+dev = ["pytest>=8,<10", "hypothesis>=6.100", "ruff>=0.11,<1", "matplotlib>=3.9,<4"]
 tf = ["keras>=3.6", "tensorflow>=2.18"]
 industrial = ["asyncua>=1.1"]
 

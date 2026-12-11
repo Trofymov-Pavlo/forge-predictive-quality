@@ -1,0 +1,10 @@
+# uv run forge sim generate --scenario configs/scenarios/demo.yaml --out <tmp>  (2026-12-11T00:58Z, Darwin arm64)
+{"source": "SIM", "scenario": "demo", "seed": 42, "cycles": 24071, "nonconforming_rate": 0.019, "size_mb": 64.0, "seconds": 4.663}
+        5.17 real         4.89 user         0.18 sys
+           987856896  maximum resident set size
+# test
+{"source": "SIM", "scenario": "test", "seed": 7, "cycles": 304, "nonconforming_rate": 0.0, "size_mb": 0.9, "seconds": 0.123}
+real 0.46
+# du -sh
+ 61M	demo_t
+920K	test_t
