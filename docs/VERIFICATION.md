@@ -24,6 +24,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C01 | 2026-12-09, macOS 26.6.2 arm64, uv 0.11.21 | `uv sync --locked --extra dev` ; `forge --version` ; doctor ; ruff check/format ; check_cards ; pytest `not slow and not external` + garde JUnit | 0 partout (23 tests passés, 0 saut) ; `doctor --external` = 1 attendu (données absentes) | `docs/evidence/C01/` |
 | C02 | 2026-12-10, macOS 26.6.2 arm64 | `pytest tests/contracts tests/test_config.py` ; `forge contracts doc --check` ; suite rapide + garde JUnit ; ruff | 0 partout (80 tests C02, 103 au total, 0 saut) | `docs/evidence/C02/junit.xml`, `docs/DATA_CONTRACT.md` |
 | C03 | 2026-12-11, macOS arm64 | `pytest tests/sim` (dont le test `slow` demo) ; `forge sim generate` test et demo ; `scripts/plot_simulator.py` ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (36 tests C03 dont 1 `slow`, 138 tests rapides au total, 0 saut) | `docs/evidence/C03/` |
+| C04 | 2026-12-11, macOS arm64 | `pytest tests/ingest` (dont le test `slow` demo) ; `forge ingest` demo (deux passages) ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (17 tests C04 dont 1 `slow`, 154 tests rapides au total, 0 saut) | `docs/evidence/C04/` |
 
 ### C01 — détails
 
@@ -37,6 +38,11 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 - Déterminisme : deux générations de `demo` donnent les mêmes empreintes de tables et les mêmes SHA-256 de fichiers bruts (vérifié à la main, et par test sur `test`, avec une graine différente qui change toutes les empreintes).
 - Taux de non-conformité de `demo` (évaluation sur vérité simulée) : lu dans `manifest_demo.json` (`quality`), non ajusté.
 - Figures générées depuis `data/sim/demo` : `docs/evidence/C03/sim_*.png`.
+
+### C04 — détails
+
+- Ingestion de `demo` (24 005 cycles gardés sur 24 071 simulés) : 1,2 s au premier passage, 0,44 s à la relance (aucun fichier d'acquisition relu) ; limite de la carte : < 1 min. Source : `docs/evidence/C04/ingest_timing.txt`, `docs/evidence/C04/data_quality_demo.json`.
+- Oracle : `curated/` égale `reference/` privé des cycles perdus (trous et lignes tronquées, listés par le manifeste), à l'identique pour toutes les tables et voies, avec une tolérance relative de 1e-6 pour la puissance déclarée en kW ; rejets par raison égaux aux défauts injectés ; vérifié sur un petit scénario à trois machines (tests rapides) et sur `demo` (test `slow`).
 
 ### CI distante
 

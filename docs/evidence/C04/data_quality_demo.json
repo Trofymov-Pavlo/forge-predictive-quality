@@ -1,0 +1,723 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "0e42afcef554637715fd36d5e853c4cd36a82e7756f13f4329a0f9541b1a47a3",
+  "seed": null,
+  "git_commit": "7d5c57f9b3f12270008598cec0ede313a66ff63b-dirty",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "mapping": {
+      "timezone": "Europe/Paris",
+      "station_file": "station/G1_measurements.csv",
+      "mes_file": "mes/events.jsonl",
+      "machines": {
+        "M1": {
+          "file": "machines/M1_cycles.csv",
+          "sep": ",",
+          "decimal": ".",
+          "time": {
+            "kind": "local",
+            "format": "%Y-%m-%d %H:%M:%S.%f"
+          },
+          "columns": {
+            "cycle_no": "cycle_no",
+            "part_id": "serial",
+            "tool_id": "tool",
+            "program_id": "program",
+            "material_lot": "lot",
+            "material_hrc_cert": "hrc_cert",
+            "start_ts": "start_local",
+            "end_ts": "end_local",
+            "setpoint_offset_um": "offset_um",
+            "spindle_speed_rpm": "speed_rpm",
+            "feed_mm_rev": "feed_mm_rev",
+            "cycle_time_s": "cycle_s",
+            "coolant_temp_c": "coolant_c",
+            "ambient_temp_c": "ambient_c"
+          },
+          "units": {}
+        },
+        "M2": {
+          "file": "machines/M2_cycles.csv",
+          "sep": ";",
+          "decimal": ",",
+          "time": {
+            "kind": "local",
+            "format": "%d/%m/%Y %H:%M:%S,%f"
+          },
+          "columns": {
+            "cycle_no": "N_cycle",
+            "part_id": "N_serie",
+            "tool_id": "Plaquette",
+            "program_id": "Programme",
+            "material_lot": "Lot_matiere",
+            "material_hrc_cert": "Durete_cert_HRC",
+            "start_ts": "Debut",
+            "end_ts": "Fin",
+            "setpoint_offset_um": "Correcteur_um",
+            "spindle_speed_rpm": "Vitesse_tr_min",
+            "feed_mm_rev": "Avance_mm_tr",
+            "cycle_time_s": "Duree_s",
+            "coolant_temp_c": "T_liquide_C",
+            "ambient_temp_c": "T_ambiante_C"
+          },
+          "units": {}
+        },
+        "M3": {
+          "file": "machines/M3_cycles.csv",
+          "sep": ",",
+          "decimal": ".",
+          "time": {
+            "kind": "offset",
+            "format": "%Y-%m-%dT%H:%M:%S.%f%z"
+          },
+          "columns": {
+            "cycle_no": "CycleNo",
+            "part_id": "PartSN",
+            "tool_id": "ToolID",
+            "program_id": "Prog",
+            "material_lot": "Lot",
+            "material_hrc_cert": "HRC",
+            "start_ts": "StartTime",
+            "end_ts": "EndTime",
+            "setpoint_offset_um": "Offset_mm",
+            "spindle_speed_rpm": "RPM",
+            "feed_mm_rev": "Feed",
+            "cycle_time_s": "Duration_ms",
+            "coolant_temp_c": "CoolantTemp",
+            "ambient_temp_c": null
+          },
+          "units": {
+            "setpoint_offset_um": "mm",
+            "cycle_time_s": "ms"
+          }
+        }
+      }
+    },
+    "raw_files": {
+      "machines/M1_cycles.csv": "8da4379df0f8ea44bedd292c7c3f73b0d6a55096781ef355698c0589afb17716",
+      "machines/M2_cycles.csv": "3a51f070e3f364eaff58223453cd859425172d076daf5768cf25d940db29313e",
+      "machines/M3_cycles.csv": "8daac916fd27217d19b3ec29faa388a929c0144f866078194a4ef2ad5431887e",
+      "mes/events.jsonl": "2286c2dfd7bd0e6277733345d277197e7a4bb55f005187fd608ddb742f08095e",
+      "signals/M1/2026-10-19.npz": "f84b9323bd81d9ff48b9c1240c44d3fe33d16a5cc28d4e3e714b464133de077d",
+      "signals/M1/2026-10-20.npz": "ee3ca9826306dc1f3de43b3cfbbd6c25b1303f8090842009d4839b1b0641dbaf",
+      "signals/M1/2026-10-21.npz": "8f4f8bb470a01340e3e66f912bf3a90e0c4aed917e71766d938b54acaba189d8",
+      "signals/M1/2026-10-22.npz": "6d83446a4f631da4e41a607a1d6f9502b1daee9a321dce5adc76fefdeb281dfc",
+      "signals/M1/2026-10-23.npz": "362f9e0a1930f539347327d6879d650038aa9d8cb4f6feb8a314bad2019f74da",
+      "signals/M1/2026-10-24.npz": "a2f06da1d5c299a2dc91006d6345f3d4ac913ae55733e5cfd7b61db6306be90b",
+      "signals/M1/2026-10-26.npz": "2122dc24c806d7e2f17ef4e3aaa8e22283909cc950013e042d136807d374c45e",
+      "signals/M1/2026-10-27.npz": "272232671677e37e3f9287022664e913a96b4c46dc075a99cc451f6bdbf48ddc",
+      "signals/M1/2026-10-28.npz": "577045d4ea2dd1686f0cf9166534be1245410cbcf2c9735615546de9740741b7",
+      "signals/M2/2026-10-19.npz": "7c46e1a86267bf5975f7a6b3c16ff1e55d2fdf8c3ea35750a931f19d10fa40c5",
+      "signals/M2/2026-10-20.npz": "0bfe6edbb007508626fbd56e1b24d51b7534c01295c80378fce1d775509c0540",
+      "signals/M2/2026-10-21.npz": "aa962893e3ec8b1fed3794a64e6208d8b163cc2e2fd2656d552d058b3957646c",
+      "signals/M2/2026-10-22.npz": "84c2551e1704c7a8113f665b2c7bdd34c594ffc1b714d158b940fabb8200e71c",
+      "signals/M2/2026-10-23.npz": "71a7236710657fb858d6df22665ab48e7a0ddfeb7e41f530c073e04462656e0a",
+      "signals/M2/2026-10-24.npz": "f26e5b894c6639eda4cd9494f5c12d4665e85f71b0ba37ffd44ab810aad36c58",
+      "signals/M2/2026-10-26.npz": "08cd7ac88ee6e7913ecd7f8cdac7d2c923f82bf08ad246609f29fb097f58b7fa",
+      "signals/M2/2026-10-27.npz": "ef6c7db26c1eee7bcf16ae71b9b90083b8711d72ba963f01839101deb5aa0eb4",
+      "signals/M2/2026-10-28.npz": "d69faea83e52fa281023c4e5995f51dd648bb6cc09658fa47bb070356f852371",
+      "signals/M3/2026-10-19.npz": "5482dec7eb82ae636bf442c527d010fe6c0c24203b392c4e279aaba25e6a4811",
+      "signals/M3/2026-10-20.npz": "890335352f1b269e82ff38c162141426395ab49a5e10e29f9dfedce36580c9f3",
+      "signals/M3/2026-10-21.npz": "2c2882855b53ce1adfa857115052e2d2fa7c1fd5ccd590d4d4034e57f3eb80ef",
+      "signals/M3/2026-10-22.npz": "0f51f42e71fc231e24a41bd6ddbca4473aa001956f706a9b855182bc444a9c5f",
+      "signals/M3/2026-10-23.npz": "95b15d20b2df627b28518c6684c284e979fc6c22e95a91091faf34c4250de62c",
+      "signals/M3/2026-10-24.npz": "2c2ae6bc023fa550b763a03764be414a4ecdd8bc94096118a6d98d21368764ab",
+      "signals/M3/2026-10-26.npz": "9e9718be129ba385c3f8ef7e597928b67088fb92ab7130bbdda12dd79b0d48d3",
+      "signals/M3/2026-10-27.npz": "2e0f409b52aee3e8acc208734b823808fa1d8702c54091ded6b1f1f6274efd2a",
+      "signals/M3/2026-10-28.npz": "7afc70f75bdcec55d57d890c13268441b1ce10511ad3e4f159489f52bc178f7a",
+      "station/G1_measurements.csv": "34baff9fe7c16f8ac87f71c2ed6e80107085f05e469a557121cc833588c9bdb2"
+    }
+  },
+  "partitions": {
+    "local_days": [
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23",
+      "2026-10-24",
+      "2026-10-26",
+      "2026-10-27",
+      "2026-10-28"
+    ],
+    "first_cycle_utc": "2026-10-19T04:00:00+00:00",
+    "last_cycle_utc": "2026-10-28T20:59:47.222000+00:00"
+  },
+  "metrics": {
+    "sources": {
+      "machine:M1": {
+        "read": 8232,
+        "kept": 8207,
+        "duplicates_removed": 16,
+        "rejected": {
+          "truncated_row": 9
+        },
+        "ambiguous_local_times": 0
+      },
+      "machine:M2": {
+        "read": 8239,
+        "kept": 8207,
+        "duplicates_removed": 18,
+        "rejected": {
+          "truncated_row": 14
+        },
+        "ambiguous_local_times": 0
+      },
+      "machine:M3": {
+        "read": 7620,
+        "kept": 7591,
+        "duplicates_removed": 22,
+        "rejected": {
+          "truncated_row": 7
+        },
+        "ambiguous_local_times": 0
+      },
+      "station": {
+        "read": 2410,
+        "kept": 2400,
+        "duplicates_removed": 4,
+        "rejected": {
+          "unlinked_serial": 6
+        },
+        "ambiguous_local_times": 0
+      },
+      "mes": {
+        "read": 384,
+        "kept": 383,
+        "duplicates_removed": 1,
+        "rejected": {},
+        "ambiguous_local_times": 0
+      },
+      "signals": {
+        "read": 48042,
+        "kept": 47910,
+        "duplicates_removed": 0,
+        "rejected": {
+          "orphan_signal": 66
+        },
+        "ambiguous_local_times": 0,
+        "acquisition_files": {
+          "read": 0,
+          "unchanged": 27
+        }
+      }
+    },
+    "rejected_by_reason": {
+      "orphan_signal": 66,
+      "truncated_row": 30,
+      "unlinked_serial": 6
+    },
+    "rejected_identifiers": {
+      "station": {
+        "unlinked_serial": [
+          "SN20261019M30170",
+          "SN20261020M30705",
+          "SN20261021M10820",
+          "SN20261021M10830",
+          "SN20261024M20866",
+          "SN20261024M30066"
+        ]
+      },
+      "signals": {
+        "orphan_signal": [
+          "M1-0001494",
+          "M1-0001954",
+          "M1-0002642",
+          "M1-0002643",
+          "M1-0002644",
+          "M1-0002645",
+          "M1-0002646",
+          "M1-0002647",
+          "M1-0002648",
+          "M1-0002649",
+          "M1-0002650",
+          "M1-0002651",
+          "M1-0002652",
+          "M1-0002653",
+          "M1-0002654",
+          "M1-0002655",
+          "M1-0002656",
+          "M1-0002657",
+          "M1-0002658",
+          "M1-0002659",
+          "M1-0003445",
+          "M1-0004268",
+          "M1-0004667",
+          "M1-0005382",
+          "M1-0005653",
+          "M1-0007513",
+          "M1-0007571",
+          "M2-0001527",
+          "M2-0001764",
+          "M2-0001855",
+          "M2-0002832",
+          "M2-0002926",
+          "M2-0003371",
+          "M2-0004270",
+          "M2-0004514",
+          "M2-0004707",
+          "M2-0005435",
+          "M2-0005436",
+          "M2-0005437",
+          "M2-0005438",
+          "M2-0005439",
+          "M2-0005440",
+          "M2-0005441",
+          "M2-0005442",
+          "M2-0005443",
+          "M2-0005444",
+          "M2-0005445",
+          "M2-0005916",
+          "M2-0006480",
+          "M2-0006504",
+          "M2-0007053",
+          "M2-0007904",
+          "M3-0000166",
+          "M3-0000167",
+          "M3-0000168",
+          "M3-0000169",
+          "M3-0000170",
+          "M3-0000171",
+          "M3-0000172",
+          "M3-0001549",
+          "M3-0002404",
+          "M3-0003360",
+          "M3-0004289",
+          "M3-0006516",
+          "M3-0006964",
+          "M3-0007233"
+        ]
+      }
+    },
+    "tables": {
+      "cycles": 24005,
+      "measurements": 2400,
+      "measurements_gauge_rejected": 8,
+      "events": 383,
+      "signal_status": {
+        "degraded": 86,
+        "missing": 50,
+        "ok": 23869
+      }
+    },
+    "machines": {
+      "M1": {
+        "cycles": 8207,
+        "first_counter": 0,
+        "last_counter": 8233,
+        "missing_counters": 27,
+        "sequence_gaps": [
+          {
+            "after_cycle_id": "M1-0001493",
+            "missing_counters": 1,
+            "from_utc": "2026-10-20T14:01:33.835000+00:00",
+            "to_utc": "2026-10-20T14:02:49.064000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0001953",
+            "missing_counters": 1,
+            "from_utc": "2026-10-21T06:03:43.612000+00:00",
+            "to_utc": "2026-10-21T06:04:58.620000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0002641",
+            "missing_counters": 18,
+            "from_utc": "2026-10-21T18:15:44.881000+00:00",
+            "to_utc": "2026-10-21T18:33:58.910000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0003444",
+            "missing_counters": 1,
+            "from_utc": "2026-10-22T16:22:44.616000+00:00",
+            "to_utc": "2026-10-22T16:23:59.681000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0004267",
+            "missing_counters": 1,
+            "from_utc": "2026-10-23T14:31:25.507000+00:00",
+            "to_utc": "2026-10-23T14:32:40.307000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0004666",
+            "missing_counters": 1,
+            "from_utc": "2026-10-24T05:32:42.623000+00:00",
+            "to_utc": "2026-10-24T05:33:57.384000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0005381",
+            "missing_counters": 1,
+            "from_utc": "2026-10-24T18:11:44.808000+00:00",
+            "to_utc": "2026-10-24T18:12:59.381000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0005652",
+            "missing_counters": 1,
+            "from_utc": "2026-10-26T07:44:31.083000+00:00",
+            "to_utc": "2026-10-26T07:45:46.619000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0007512",
+            "missing_counters": 1,
+            "from_utc": "2026-10-28T08:14:53.389000+00:00",
+            "to_utc": "2026-10-28T08:16:08.206000+00:00"
+          },
+          {
+            "after_cycle_id": "M1-0007570",
+            "missing_counters": 1,
+            "from_utc": "2026-10-28T09:34:46.761000+00:00",
+            "to_utc": "2026-10-28T09:36:01.852000+00:00"
+          }
+        ],
+        "idle_gaps_over_25_min_same_day": [],
+        "clock_anomalies": {
+          "end_before_start": 0,
+          "start_not_increasing_with_counter": 0,
+          "overlap_with_previous_cycle": 0,
+          "duration_mismatch_over_1ms": 0
+        }
+      },
+      "M2": {
+        "cycles": 8207,
+        "first_counter": 0,
+        "last_counter": 8231,
+        "missing_counters": 25,
+        "sequence_gaps": [
+          {
+            "after_cycle_id": "M2-0001526",
+            "missing_counters": 1,
+            "from_utc": "2026-10-20T14:34:24.684000+00:00",
+            "to_utc": "2026-10-20T14:35:39.615000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0001763",
+            "missing_counters": 1,
+            "from_utc": "2026-10-20T18:53:23.639000+00:00",
+            "to_utc": "2026-10-20T18:54:38.062000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0001854",
+            "missing_counters": 1,
+            "from_utc": "2026-10-21T04:24:45.908000+00:00",
+            "to_utc": "2026-10-21T04:26:01.194000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0002831",
+            "missing_counters": 1,
+            "from_utc": "2026-10-22T05:27:47.433000+00:00",
+            "to_utc": "2026-10-22T05:29:02.332000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0002925",
+            "missing_counters": 1,
+            "from_utc": "2026-10-22T07:01:49.391000+00:00",
+            "to_utc": "2026-10-22T07:03:04.165000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0003370",
+            "missing_counters": 1,
+            "from_utc": "2026-10-22T14:48:34.525000+00:00",
+            "to_utc": "2026-10-22T14:49:49.191000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0004269",
+            "missing_counters": 1,
+            "from_utc": "2026-10-23T14:33:34.534000+00:00",
+            "to_utc": "2026-10-23T14:34:49.536000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0004513",
+            "missing_counters": 1,
+            "from_utc": "2026-10-23T18:59:29.345000+00:00",
+            "to_utc": "2026-10-23T19:00:44.322000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0004706",
+            "missing_counters": 1,
+            "from_utc": "2026-10-24T06:12:50.087000+00:00",
+            "to_utc": "2026-10-24T06:14:04.395000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0005434",
+            "missing_counters": 11,
+            "from_utc": "2026-10-24T19:04:46.045000+00:00",
+            "to_utc": "2026-10-24T19:16:01.515000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0005915",
+            "missing_counters": 1,
+            "from_utc": "2026-10-26T12:29:27.282000+00:00",
+            "to_utc": "2026-10-26T12:30:42.810000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0006479",
+            "missing_counters": 1,
+            "from_utc": "2026-10-27T06:17:45.200000+00:00",
+            "to_utc": "2026-10-27T06:19:00.329000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0006503",
+            "missing_counters": 1,
+            "from_utc": "2026-10-27T06:41:45.194000+00:00",
+            "to_utc": "2026-10-27T06:43:00.591000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0007052",
+            "missing_counters": 1,
+            "from_utc": "2026-10-27T16:14:13.880000+00:00",
+            "to_utc": "2026-10-27T16:15:28.633000+00:00"
+          },
+          {
+            "after_cycle_id": "M2-0007903",
+            "missing_counters": 1,
+            "from_utc": "2026-10-28T15:09:33.367000+00:00",
+            "to_utc": "2026-10-28T15:10:48.807000+00:00"
+          }
+        ],
+        "idle_gaps_over_25_min_same_day": [],
+        "clock_anomalies": {
+          "end_before_start": 0,
+          "start_not_increasing_with_counter": 0,
+          "overlap_with_previous_cycle": 0,
+          "duration_mismatch_over_1ms": 0
+        }
+      },
+      "M3": {
+        "cycles": 7591,
+        "first_counter": 0,
+        "last_counter": 7604,
+        "missing_counters": 14,
+        "sequence_gaps": [
+          {
+            "after_cycle_id": "M3-0000165",
+            "missing_counters": 7,
+            "from_utc": "2026-10-19T06:59:36.870000+00:00",
+            "to_utc": "2026-10-19T07:07:27.542000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0001548",
+            "missing_counters": 1,
+            "from_utc": "2026-10-20T17:25:48.407000+00:00",
+            "to_utc": "2026-10-20T17:27:08.638000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0002403",
+            "missing_counters": 1,
+            "from_utc": "2026-10-21T17:35:33.314000+00:00",
+            "to_utc": "2026-10-21T17:36:53.846000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0003359",
+            "missing_counters": 1,
+            "from_utc": "2026-10-22T19:37:57.445000+00:00",
+            "to_utc": "2026-10-22T19:39:17.276000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0004288",
+            "missing_counters": 1,
+            "from_utc": "2026-10-24T05:10:11.471000+00:00",
+            "to_utc": "2026-10-24T05:11:31.327000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0006515",
+            "missing_counters": 1,
+            "from_utc": "2026-10-27T16:14:08.908000+00:00",
+            "to_utc": "2026-10-27T16:15:28.695000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0006963",
+            "missing_counters": 1,
+            "from_utc": "2026-10-28T08:41:51.093000+00:00",
+            "to_utc": "2026-10-28T08:43:11.362000+00:00"
+          },
+          {
+            "after_cycle_id": "M3-0007232",
+            "missing_counters": 1,
+            "from_utc": "2026-10-28T13:54:58.020000+00:00",
+            "to_utc": "2026-10-28T13:56:17.276000+00:00"
+          }
+        ],
+        "idle_gaps_over_25_min_same_day": [],
+        "clock_anomalies": {
+          "end_before_start": 0,
+          "start_not_increasing_with_counter": 0,
+          "overlap_with_previous_cycle": 0,
+          "duration_mismatch_over_1ms": 0
+        }
+      }
+    },
+    "measurement_coverage": {
+      "M1": {
+        "2026-10-19": {
+          "cycles": 916,
+          "measured": 91,
+          "fraction": 0.0993
+        },
+        "2026-10-20": {
+          "cycles": 913,
+          "measured": 92,
+          "fraction": 0.1008
+        },
+        "2026-10-21": {
+          "cycles": 897,
+          "measured": 89,
+          "fraction": 0.0992
+        },
+        "2026-10-22": {
+          "cycles": 913,
+          "measured": 92,
+          "fraction": 0.1008
+        },
+        "2026-10-23": {
+          "cycles": 913,
+          "measured": 91,
+          "fraction": 0.0997
+        },
+        "2026-10-24": {
+          "cycles": 914,
+          "measured": 92,
+          "fraction": 0.1007
+        },
+        "2026-10-26": {
+          "cycles": 913,
+          "measured": 91,
+          "fraction": 0.0997
+        },
+        "2026-10-27": {
+          "cycles": 914,
+          "measured": 91,
+          "fraction": 0.0996
+        },
+        "2026-10-28": {
+          "cycles": 914,
+          "measured": 92,
+          "fraction": 0.1007
+        }
+      },
+      "M2": {
+        "2026-10-19": {
+          "cycles": 916,
+          "measured": 91,
+          "fraction": 0.0993
+        },
+        "2026-10-20": {
+          "cycles": 912,
+          "measured": 92,
+          "fraction": 0.1009
+        },
+        "2026-10-21": {
+          "cycles": 913,
+          "measured": 91,
+          "fraction": 0.0997
+        },
+        "2026-10-22": {
+          "cycles": 913,
+          "measured": 92,
+          "fraction": 0.1008
+        },
+        "2026-10-23": {
+          "cycles": 912,
+          "measured": 91,
+          "fraction": 0.0998
+        },
+        "2026-10-24": {
+          "cycles": 902,
+          "measured": 90,
+          "fraction": 0.0998
+        },
+        "2026-10-26": {
+          "cycles": 913,
+          "measured": 92,
+          "fraction": 0.1008
+        },
+        "2026-10-27": {
+          "cycles": 913,
+          "measured": 91,
+          "fraction": 0.0997
+        },
+        "2026-10-28": {
+          "cycles": 913,
+          "measured": 92,
+          "fraction": 0.1008
+        }
+      },
+      "M3": {
+        "2026-10-19": {
+          "cycles": 838,
+          "measured": 83,
+          "fraction": 0.099
+        },
+        "2026-10-20": {
+          "cycles": 845,
+          "measured": 84,
+          "fraction": 0.0994
+        },
+        "2026-10-21": {
+          "cycles": 843,
+          "measured": 84,
+          "fraction": 0.0996
+        },
+        "2026-10-22": {
+          "cycles": 844,
+          "measured": 85,
+          "fraction": 0.1007
+        },
+        "2026-10-23": {
+          "cycles": 844,
+          "measured": 84,
+          "fraction": 0.0995
+        },
+        "2026-10-24": {
+          "cycles": 844,
+          "measured": 83,
+          "fraction": 0.0983
+        },
+        "2026-10-26": {
+          "cycles": 846,
+          "measured": 85,
+          "fraction": 0.1005
+        },
+        "2026-10-27": {
+          "cycles": 843,
+          "measured": 84,
+          "fraction": 0.0996
+        },
+        "2026-10-28": {
+          "cycles": 844,
+          "measured": 85,
+          "fraction": 0.1007
+        }
+      }
+    },
+    "measurement_delay": {
+      "count": 2400,
+      "unit": "min",
+      "min": 5.0,
+      "p05": 11.53,
+      "median": 19.77,
+      "p95": 28.01,
+      "max": 38.71,
+      "negative": 0
+    },
+    "elapsed_s": 0.44
+  },
+  "limitations": [
+    "Données simulées (source SIM) : les défauts bruts sont injectés par le simulateur.",
+    "Un cycle absent du journal machine (trou ou ligne tronquée) n'est pas reconstruit ; ses signaux et ses mesures sont rejetés avec un code raison.",
+    "Seule une saturation ou un signal figé est détecté ; un capteur dérivant ne l'est pas ici."
+  ],
+  "created_at": "2026-12-11T01:08:27.065433Z"
+}

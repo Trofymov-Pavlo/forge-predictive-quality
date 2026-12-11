@@ -1,0 +1,7 @@
+# uv run forge ingest --raw data/sim/demo/raw --out data/sim/demo/curated  (2026-12-11T01:08Z, Darwin arm64)
+## premier passage
+{"source": "SIM", "cycles": 24005, "measurements": 2400, "events": 383, "rejected_by_reason": {"orphan_signal": 66, "truncated_row": 30, "unlinked_serial": 6}, "seconds": 1.207}
+real 2.01
+## relance (idempotente, signaux inchangés)
+{"source": "SIM", "cycles": 24005, "measurements": 2400, "events": 383, "rejected_by_reason": {"orphan_signal": 66, "truncated_row": 30, "unlinked_serial": 6}, "seconds": 0.44}
+real 0.77
