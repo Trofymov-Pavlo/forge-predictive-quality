@@ -6,7 +6,14 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 
 ## État
 
-**En développement.** La conception est terminée ; le code est construit carte par carte. Le socle (C01) est en place : package `forge`, dépendances verrouillées, CI. Aucune fonctionnalité métier n'est encore exécutable. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+**En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui, sur données **simulées** :
+
+- simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité ;
+- variables physiques « as-of » (signal, état machine, mesures retardées) ;
+- protocole d'évaluation (splits temporels, bootstrap par blocs, garde-fous anti-fuite) ;
+- baselines métier (SPC, pratique actuelle) et modèles Scikit-learn de métrologie virtuelle, comparés avec leurs intervalles.
+
+Pas encore là : 1D-CNN, intervalles conformes, détection d'anomalies sur données réelles, décision, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
 
 ## Démarrage
 
@@ -17,6 +24,16 @@ uv sync --locked --extra dev        # environnement exact de uv.lock (torch CPU 
 uv run forge --version
 uv run python scripts/doctor.py     # dépendances ; --external vérifie aussi BOSCH et NASA
 uv run pytest -q -m "not slow and not external"
+```
+
+Essayer le pipeline de bout en bout (scénario `demo`, quelques minutes) :
+
+```sh
+uv run forge sim generate --scenario configs/scenarios/demo.yaml --out data/sim/demo
+uv run forge ingest --raw data/sim/demo/raw --out data/sim/demo/curated
+uv run forge baselines evaluate --data data/sim/demo --out artifacts/reports/baselines_demo.json
+uv run forge train tabular --config configs/train/tabular.yaml --out artifacts/reports/tabular_demo.json --figures artifacts/figures
+uv run forge report table artifacts/reports/tabular_demo.json   # tableau généré depuis le rapport
 ```
 
 Extras optionnels : `--extra tf` (Keras/TensorFlow, C26), `--extra industrial` (OPC UA, C27). Marqueurs de tests : `slow` (entraînement long), `external` (données téléchargées ; échoue si elles manquent, jamais sauté).
