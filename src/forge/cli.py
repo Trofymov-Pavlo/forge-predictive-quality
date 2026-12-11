@@ -26,6 +26,7 @@ REGISTRARS: list[str] = [
     "forge.sim.cli",
     "forge.ingest.cli",
     "forge.evaluation.cli",
+    "forge.features.cli",
 ]
 
 

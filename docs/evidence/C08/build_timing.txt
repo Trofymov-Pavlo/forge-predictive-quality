@@ -1,0 +1,4 @@
+# C08 — construction des variables sur demo (2026-12-11, macOS arm64)
+$ uv run forge features build --data data/sim/demo/curated --out artifacts/features_demo.parquet
+24005 cycles, 43 variables -> artifacts/features_demo.parquet (13.5 s)
+test slow tests/features/test_build.py::test_demo_build_under_60_seconds : demo: 24005 cycles en 13.4 s (génération + ingestion dans le test, construction seule chronométrée)
