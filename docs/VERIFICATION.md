@@ -25,6 +25,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C02 | 2026-12-10, macOS 26.6.2 arm64 | `pytest tests/contracts tests/test_config.py` ; `forge contracts doc --check` ; suite rapide + garde JUnit ; ruff | 0 partout (80 tests C02, 103 au total, 0 saut) | `docs/evidence/C02/junit.xml`, `docs/DATA_CONTRACT.md` |
 | C03 | 2026-12-11, macOS arm64 | `pytest tests/sim` (dont le test `slow` demo) ; `forge sim generate` test et demo ; `scripts/plot_simulator.py` ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (36 tests C03 dont 1 `slow`, 138 tests rapides au total, 0 saut) | `docs/evidence/C03/` |
 | C04 | 2026-12-11, macOS arm64 | `pytest tests/ingest` (dont le test `slow` demo) ; `forge ingest` demo (deux passages) ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (17 tests C04 dont 1 `slow`, 154 tests rapides au total, 0 saut) | `docs/evidence/C04/` |
+| C07 | 2026-12-11, macOS arm64 | `pytest tests/evaluation` ; suite rapide + garde JUnit ; ruff ; check_cards | 0 partout (51 tests dans `tests/evaluation`, dont 37 nouveaux C07 ; 191 tests rapides au total, 0 saut) | `docs/evidence/C07/junit.xml`, `docs/PROTOCOL.md` |
 
 ### C01 — détails
 
