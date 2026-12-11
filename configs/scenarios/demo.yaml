@@ -1,12 +1,14 @@
-# Scénario demo : structure fixée par C02, valeurs physiques affinables par C03.
+# Scénario demo : 3 machines, 10 jours calendaires du lundi 19 octobre 2026, production du lundi
+# au samedi. Il traverse le passage à l'heure d'hiver (dimanche 25 octobre, 03:00 -> 02:00).
+# Valeurs physiques illustratives (C03), jamais des spécifications NTN.
 # Les heures sont entre guillemets : sans guillemets, YAML lit 14:00 comme l'entier 840.
 name: demo
 seed: 42
 calendar:
   timezone: Europe/Paris
-  start_date: 2026-03-02
-  days: 40
-  working_weekdays: [0, 1, 2, 3, 4]
+  start_date: 2026-10-19
+  days: 10
+  working_weekdays: [0, 1, 2, 3, 4, 5]
   shifts:
     - {name: matin, start: "06:00", end: "14:00"}
     - {name: apres-midi, start: "14:00", end: "22:00"}
@@ -45,7 +47,7 @@ physics:
     frequency_hz: 300.0
     roundness_gain_um: 3.0
   chipping:
-    probability_per_cycle: 0.0005
+    probability_per_cycle: 0.0001
     wear_jump_mm: 0.15
   sensors:
     power_rate_hz: 250.0
@@ -64,5 +66,6 @@ control:
   delay_min_mean: 20.0
   delay_min_sd: 5.0
   gauge_noise_um: 0.8
+# 19-23 oct. train, 24-25 validation (samedi travaillé), 26 calibration, 27-28 test.
 splits:
-  {train_days: 24, validation_days: 6, calibration_days: 4, test_days: 6}
+  {train_days: 5, validation_days: 2, calibration_days: 1, test_days: 2}

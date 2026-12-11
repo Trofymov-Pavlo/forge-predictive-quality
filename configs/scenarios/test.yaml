@@ -1,4 +1,5 @@
-# Scénario test (minuscule, pour les tests) : structure fixée par C02, valeurs physiques affinables par C03.
+# Scénario test : minuscule (deux postes de 20 minutes par jour, deux machines ; < 2 Mo), pour les tests.
+# Valeurs physiques illustratives (C03), jamais des spécifications NTN.
 # Les heures sont entre guillemets : sans guillemets, YAML lit 14:00 comme l'entier 840.
 name: test
 seed: 7
@@ -8,11 +9,10 @@ calendar:
   days: 4
   working_weekdays: [0, 1, 2, 3, 4]
   shifts:
-    - {name: matin, start: "06:00", end: "14:00"}
-    - {name: apres-midi, start: "14:00", end: "22:00"}
+    - {name: matin, start: "06:00", end: "06:20"}
+    - {name: apres-midi, start: "14:00", end: "14:20"}
   pauses:
-    - {start: "10:00", end: "10:20"}
-    - {start: "18:00", end: "18:20"}
+    - {start: "06:10", end: "06:12"}
 machines:
   - {machine_id: M1, program_id: BAGUE-A, spindle_speed_rpm: 2000.0, feed_mm_rev: 0.10, cycle_time_s: 45.0}
   - {machine_id: M2, program_id: BAGUE-A, spindle_speed_rpm: 2000.0, feed_mm_rev: 0.10, cycle_time_s: 45.0}
@@ -44,7 +44,7 @@ physics:
     frequency_hz: 300.0
     roundness_gain_um: 3.0
   chipping:
-    probability_per_cycle: 0.0005
+    probability_per_cycle: 0.0001
     wear_jump_mm: 0.15
   sensors:
     power_rate_hz: 250.0

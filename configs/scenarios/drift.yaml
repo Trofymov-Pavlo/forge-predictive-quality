@@ -1,12 +1,13 @@
-# Scénario drift : structure fixée par C02, valeurs physiques affinables par C03.
+# Scénario drift : comme demo sur 20 jours, avec des dérives injectées après l'entraînement.
+# Valeurs physiques illustratives (C03), jamais des spécifications NTN.
 # Les heures sont entre guillemets : sans guillemets, YAML lit 14:00 comme l'entier 840.
 name: drift
 seed: 43
 calendar:
   timezone: Europe/Paris
-  start_date: 2026-03-02
-  days: 40
-  working_weekdays: [0, 1, 2, 3, 4]
+  start_date: 2026-10-19
+  days: 20
+  working_weekdays: [0, 1, 2, 3, 4, 5]
   shifts:
     - {name: matin, start: "06:00", end: "14:00"}
     - {name: apres-midi, start: "14:00", end: "22:00"}
@@ -45,7 +46,7 @@ physics:
     frequency_hz: 300.0
     roundness_gain_um: 3.0
   chipping:
-    probability_per_cycle: 0.0005
+    probability_per_cycle: 0.0001
     wear_jump_mm: 0.15
   sensors:
     power_rate_hz: 250.0
@@ -58,11 +59,11 @@ physics:
     correction_threshold_um: 4.0
     tool_life_parts: 350
 faults:
-  # Dérives injectées après la période d'entraînement (jours 0 à 23).
-  - {type: hardness_shift, machine_id: M2, start_day: 30, intensity: 2.0}     # +2 HRC
-  - {type: accelerated_wear, machine_id: M1, start_day: 34, intensity: 1.5}   # usure x1,5
-  - {type: thermal_drift, machine_id: M3, start_day: 36, intensity: 1.0}
-  - {type: sensor_frozen, machine_id: M1, start_day: 31, end_day: 32, intensity: 1.0}
+  # Dérives injectées après la période d'entraînement (jours 0 à 9).
+  - {type: hardness_shift, machine_id: M2, start_day: 14, intensity: 2.0}     # +2 HRC sur les lots ouverts ensuite
+  - {type: accelerated_wear, machine_id: M1, start_day: 16, intensity: 1.5}   # usure x1,5
+  - {type: thermal_drift, machine_id: M3, start_day: 17, intensity: 1.0}      # défaut de liquide de coupe
+  - {type: sensor_frozen, machine_id: M1, start_day: 15, end_day: 16, intensity: 1.0}
 control:
   station_id: G1
   sample_every_n: 10
@@ -70,4 +71,4 @@ control:
   delay_min_sd: 5.0
   gauge_noise_um: 0.8
 splits:
-  {train_days: 24, validation_days: 6, calibration_days: 4, test_days: 6}
+  {train_days: 10, validation_days: 4, calibration_days: 2, test_days: 4}
