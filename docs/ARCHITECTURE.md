@@ -95,7 +95,7 @@ Finition de l'alésage d'une bague par tournage dur, trois machines, deux équip
 | Correction d'offset | règle opérateur actuelle à partir des pièces mesurées, ou action de la politique | saut de cote voulu |
 | Contrôle | 1 pièce sur N mesurée (défaut N = 10), délai de mesure, bruit de jauge | étiquettes rares et retardées |
 
-Le simulateur expose deux modes : génération batch d'un scénario complet et `LineSimulator.step(actions)` pas à pas, déterministe à graine égale, utilisé par la boucle fermée.
+Équations, paramètres, limites et format des exports `raw/` : [SIMULATOR.md](SIMULATOR.md). Le simulateur expose deux modes : génération batch d'un scénario complet et `LineSimulator.step(actions)` pas à pas, déterministe à graine égale, utilisé par la boucle fermée.
 
 ## Contrats des tables curated (C02)
 
@@ -126,7 +126,7 @@ Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.m
 | Colonne | Type | Description |
 |---|---|---|
 | cycle_id | str | clé vers cycles |
-| channel | str | `spindle_power_w` (250 Hz), `vib_accel_g` (1 kHz) en SIM |
+| channel | str | `spindle_power_w` (250 Hz), `vib_accel_g` (1 kHz) en SIM, sur la passe de finition seulement (1 s et 0,512 s, voir [SIMULATOR.md](SIMULATOR.md)) |
 | sample_rate_hz | float | fréquence d'échantillonnage |
 | values | list<float32> | échantillons du cycle |
 
