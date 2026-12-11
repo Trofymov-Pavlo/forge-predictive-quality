@@ -1,0 +1,22 @@
+# Métrologie virtuelle tabulaire (C10). Source SIM. Les hyperparamètres sont choisis sur
+# validation (régression : MAE ; classifieur : PR-AUC) ; le test n'intervient dans aucun choix.
+data: data/sim/demo
+seed: 0
+n_boot: 1000
+time_budget_s: 120          # par modèle ; les candidats non essayés sont comptés dans le rapport
+quantiles: [0.05, 0.5, 0.95]   # quantiles GBM réutilisés par C12
+optimism_seeds: 5           # tirages du split aléatoire (analyse seulement)
+label_shuffle_tolerance_um: 0.25
+grid:
+  ridge:
+    alpha: [0.1, 1.0, 10.0, 100.0]
+  hgb:
+    learning_rate: [0.03, 0.1]
+    max_leaf_nodes: [7, 15]
+    min_samples_leaf: [20, 50]
+    max_iter: [150, 400]
+  classifier:
+    learning_rate: [0.03, 0.1]
+    max_leaf_nodes: [7, 15]
+    min_samples_leaf: [20]
+    max_iter: [100]
