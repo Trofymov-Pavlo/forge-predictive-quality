@@ -756,7 +756,7 @@ def evaluate(config: TrainConfig, data_dir: str | Path | None = None):
         config={
             "scenario": manifest["scenario"],
             "quality": quality,
-            "train": config.model_dump(),
+            "train": {**config.model_dump(), "data": sim_dir.as_posix()},
             "bootstrap_blocks": "machine x poste (jour local, matin/après-midi)",
             "threshold_costs": {
                 "false_negative": 10.0,

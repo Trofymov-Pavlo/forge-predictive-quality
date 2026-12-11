@@ -178,6 +178,7 @@ def test_cli_report_end_to_end(tmp_path):
     command = ["train", "tabular", "--config", str(config), "--data", str(sim), "--out", str(out)]
     assert cli.main([*command, "--figures", str(tmp_path / "figures")]) == 0
     report = read_report(out)
+    assert report.config["train"]["data"] == sim.as_posix()  # the data actually read
     metrics = report.metrics
     names = [row["modèle"] for row in metrics["table"]]
     assert {"mean", "persistence", "wear_trend", "ridge", "hgb", "tabular (retenu)"} <= set(names)
