@@ -27,6 +27,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C04 | 2026-12-11, macOS arm64 | `pytest tests/ingest` (dont le test `slow` demo) ; `forge ingest` demo (deux passages) ; suite rapide + garde JUnit ; ruff ; check_cards ; `forge contracts doc --check` | 0 partout (17 tests C04 dont 1 `slow`, 154 tests rapides au total, 0 saut) | `docs/evidence/C04/` |
 | C07 | 2026-12-11, macOS arm64 | `pytest tests/evaluation` ; suite rapide + garde JUnit ; ruff ; check_cards | 0 partout (51 tests dans `tests/evaluation`, dont 37 nouveaux C07 ; 191 tests rapides au total, 0 saut) | `docs/evidence/C07/junit.xml`, `docs/PROTOCOL.md` |
 | C08 | 2026-12-11, macOS arm64 | `pytest tests/features` (dont le test `slow` demo) ; `forge features build` demo ; `forge features doc --check` ; suite rapide + garde JUnit ; ruff ; check_cards | 0 partout (21 tests C08 dont 1 `slow` ; 211 tests rapides au total, 0 saut) ; demo : 24 005 cycles, 43 variables en 13,5 s | `docs/evidence/C08/`, `docs/FEATURES.md` |
+| C09 | 2026-12-11, macOS arm64 | `pytest tests/models/test_baselines.py tests/monitoring/test_spc.py` ; `forge baselines evaluate` demo et drift ; `forge report table` ; suite rapide + garde JUnit ; ruff ; check_cards | 0 partout (11 tests C09 ; 222 tests rapides au total, 0 saut) | `docs/evidence/C09/` (rapports JSON demo et drift, tableaux générés) |
 
 ### C01 — détails
 
