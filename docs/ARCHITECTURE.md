@@ -166,11 +166,11 @@ Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.m
 
 **Splits.** SIM : blocs de jours calendaires consécutifs `train / validation / calibration / test`, dans cet ordre, définis dans le scénario (`splits`, somme = `calendar.days`) et recopiés dans le manifeste. Choix des modèles, hyperparamètres et seuils sur validation ; quantiles conformes sur calibration ; test évalué une fois. Un split aléatoire n'est autorisé que comme analyse montrant l'optimisme qu'il produit.
 
-**Étiquettes.** Les modèles s'entraînent sur les pièces mesurées seulement. La vérité SIM sert à évaluer aussi les pièces non mesurées, avec un libellé explicite « évaluation sur vérité simulée ».
+**Étiquettes.** Les modèles s'entraînent sur les pièces mesurées seulement. Une pièce mesurée est non conforme dès qu'un critère mesuré est violé ; circularité ou Ra absents signifient « non contrôlé » et la pièce est acceptée sur le reste (`models.tabular.nonconforming_label`). La vérité SIM sert à évaluer aussi les pièces non mesurées, avec un libellé explicite « évaluation sur vérité simulée ».
 
 **Rapports.** Tout rapport JSON contient : `schema_version`, source (`SIM`/`BOSCH`/`NASA`), empreinte SHA-256 des données, graine, commit git, versions des bibliothèques, configuration, partitions, métriques, limites. Les tableaux de la documentation sont générés depuis ces rapports.
 
-**Interfaces de modèles.** Tout prédicteur de qualité expose `fit(train_frame, validation_frame)`, `predict(frame) -> DataFrame[cycle_id, pred_bore_dev_um, p_nonconforming]`, `save(dir)`, `load(dir)`. Tout détecteur expose `fit`, `score(frame) -> DataFrame[cycle_id, anomaly_score]`. Les cartes C10–C13 respectent ces signatures pour être interchangeables dans C16, C18 et C19.
+**Interfaces de modèles.** Tout prédicteur de qualité expose `fit(train_frame, validation_frame)`, `predict(frame) -> DataFrame[cycle_id, pred_bore_dev_um, p_nonconforming]`, `save(dir)`, `load(dir)`. Tout détecteur expose `fit`, `score(frame) -> DataFrame[cycle_id, anomaly_score]`. Les cartes C10–C13 respectent ces signatures pour être interchangeables dans C16, C18 et C19. `TabularQualityModel` ajoute `predict_quantiles(frame) -> DataFrame[cycle_id, q05_um, q50_um, q95_um]` (C12). Les cartes d'entraînement ajoutent leur modèle sous la commande partagée `forge train <modèle>` via `models.tabular.train_commands`.
 
 ## Décisions techniques
 

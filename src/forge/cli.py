@@ -28,6 +28,7 @@ REGISTRARS: list[str] = [
     "forge.evaluation.cli",
     "forge.features.cli",
     "forge.models.baselines",
+    "forge.models.tabular",
 ]
 
 
