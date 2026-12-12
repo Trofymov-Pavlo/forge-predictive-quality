@@ -1,0 +1,2815 @@
+{
+  "schema_version": 1,
+  "source": "BOSCH",
+  "data_sha256": "e4f6119a6c7311c3c6a9e8829b615a210c94353aa4d3bf85fde995122dec92c4",
+  "seed": 0,
+  "git_commit": "76b1580f35215cfbec9d51b5f37694970f2cd702",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "data": "data/external/bosch_cnc",
+    "seed": 0,
+    "n_boot": 1000,
+    "holdout": 0.25,
+    "max_samples": [
+      128,
+      256,
+      512
+    ],
+    "autoencoder": {
+      "window": 2048,
+      "width": 16,
+      "epochs": 15,
+      "windows_per_file": 20,
+      "patience": 3
+    },
+    "target_machine": "M03"
+  },
+  "partitions": {
+    "main": {
+      "train": {
+        "good": 607,
+        "bad": 0
+      },
+      "validation": {
+        "good": 202,
+        "bad": 53
+      },
+      "test": {
+        "good": 823,
+        "bad": 17
+      }
+    },
+    "transfer": {
+      "train": {
+        "good": 410,
+        "bad": 0
+      },
+      "validation": {
+        "good": 135,
+        "bad": 50
+      },
+      "test": {
+        "good": 530,
+        "bad": 9
+      }
+    }
+  },
+  "metrics": {
+    "statement": "17 anomalies de test (2020-2021).",
+    "table": [
+      {
+        "méthode": "rms_spc",
+        "n": 840,
+        "anomalies": 17,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.11 [0.05 ; 0.25]",
+        "rappel (seuil 1% FA)": "0.18 [0.00 ; 0.39]",
+        "FA réalisées (seuil 1%)": "0.04 [0.03 ; 0.06]",
+        "rappel (seuil 5% FA)": "0.65 [0.40 ; 0.86]",
+        "FA réalisées (seuil 5%)": "0.17 [0.14 ; 0.19]"
+      },
+      {
+        "méthode": "iforest (retenue)",
+        "n": 840,
+        "anomalies": 17,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.14 [0.08 ; 0.28]",
+        "rappel (seuil 1% FA)": "0.82 [0.62 ; 1.00]",
+        "FA réalisées (seuil 1%)": "0.16 [0.13 ; 0.18]",
+        "rappel (seuil 5% FA)": "0.94 [0.80 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.23 [0.20 ; 0.26]"
+      },
+      {
+        "méthode": "mahalanobis",
+        "n": 840,
+        "anomalies": 17,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.10 [0.04 ; 0.26]",
+        "rappel (seuil 1% FA)": "0.06 [0.00 ; 0.20]",
+        "FA réalisées (seuil 1%)": "0.01 [0.00 ; 0.02]",
+        "rappel (seuil 5% FA)": "0.18 [0.00 ; 0.39]",
+        "FA réalisées (seuil 5%)": "0.04 [0.03 ; 0.06]"
+      },
+      {
+        "méthode": "autoencoder",
+        "n": 840,
+        "anomalies": 17,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.38 [0.17 ; 0.60]",
+        "rappel (seuil 1% FA)": "0.53 [0.27 ; 0.76]",
+        "FA réalisées (seuil 1%)": "0.06 [0.04 ; 0.07]",
+        "rappel (seuil 5% FA)": "0.71 [0.46 ; 0.92]",
+        "FA réalisées (seuil 5%)": "0.20 [0.17 ; 0.22]"
+      }
+    ],
+    "transfer_table": [
+      {
+        "méthode": "rms_spc",
+        "n": 539,
+        "anomalies": 9,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.04 [0.02 ; 0.09]",
+        "rappel (seuil 1% FA)": "1.00 [1.00 ; 1.00]",
+        "FA réalisées (seuil 1%)": "0.36 [0.33 ; 0.40]",
+        "rappel (seuil 5% FA)": "1.00 [1.00 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.74 [0.70 ; 0.77]"
+      },
+      {
+        "méthode": "iforest",
+        "n": 539,
+        "anomalies": 9,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.05 [0.02 ; 0.11]",
+        "rappel (seuil 1% FA)": "0.89 [0.67 ; 1.00]",
+        "FA réalisées (seuil 1%)": "0.41 [0.37 ; 0.46]",
+        "rappel (seuil 5% FA)": "1.00 [1.00 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.88 [0.85 ; 0.90]"
+      },
+      {
+        "méthode": "mahalanobis",
+        "n": 539,
+        "anomalies": 9,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.03 [0.01 ; 0.08]",
+        "rappel (seuil 1% FA)": "0.44 [0.12 ; 0.78]",
+        "FA réalisées (seuil 1%)": "0.31 [0.27 ; 0.34]",
+        "rappel (seuil 5% FA)": "0.44 [0.12 ; 0.78]",
+        "FA réalisées (seuil 5%)": "0.44 [0.39 ; 0.48]"
+      },
+      {
+        "méthode": "autoencoder",
+        "n": 539,
+        "anomalies": 9,
+        "hasard (PR-AUC)": "0.02",
+        "PR-AUC": "0.39 [0.07 ; 0.70]",
+        "rappel (seuil 1% FA)": "0.78 [0.45 ; 1.00]",
+        "FA réalisées (seuil 1%)": "0.34 [0.31 ; 0.38]",
+        "rappel (seuil 5% FA)": "0.78 [0.45 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.40 [0.36 ; 0.44]"
+      }
+    ],
+    "main": {
+      "counts": {
+        "train": {
+          "good": 607,
+          "bad": 0
+        },
+        "validation": {
+          "good": 202,
+          "bad": 53
+        },
+        "test": {
+          "good": 823,
+          "bad": 17
+        }
+      },
+      "choices": {
+        "iforest_max_samples": 512,
+        "autoencoder_aggregation": "mean",
+        "autoencoder_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.2581564262454061,
+            "holdout_error": 0.21317274868488312
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.21228323248082567,
+            "holdout_error": 0.2047882229089737
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.19218450072243343,
+            "holdout_error": 0.17762862145900726
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.17277263887997502,
+            "holdout_error": 0.16565388441085815
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.16299925709028257,
+            "holdout_error": 0.1601538062095642
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.16032110657231197,
+            "holdout_error": 0.15887616574764252
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.1591356734270137,
+            "holdout_error": 0.15790995955467224
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.15782429199269268,
+            "holdout_error": 0.15698818862438202
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.15507629094925646,
+            "holdout_error": 0.15218481421470642
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.15106892816845863,
+            "holdout_error": 0.148912712931633
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.14797854546624306,
+            "holdout_error": 0.14640431106090546
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.14563706715999977,
+            "holdout_error": 0.14434169232845306
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.14338557676226577,
+            "holdout_error": 0.14232005178928375
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.14147065777074516,
+            "holdout_error": 0.14065991342067719
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.1398691227598923,
+            "holdout_error": 0.1391226053237915
+          }
+        ],
+        "validation_pr_auc": {
+          "rms_spc": 0.5585107754262716,
+          "iforest": 0.8469389775025349,
+          "mahalanobis": 0.42807632368173215,
+          "autoencoder": 0.6313597978736972
+        },
+        "validation_normals": 202,
+        "method": "iforest"
+      },
+      "methods": {
+        "rms_spc": {
+          "test": {
+            "n": 840,
+            "positives": 17,
+            "prevalence": 0.02023809523809524,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.10841325057770167,
+              "low": 0.05093640714026604,
+              "high": 0.24984669797930478
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 8.106739614173053,
+                "recall": {
+                  "estimate": 0.17647058823529413,
+                  "low": 0.0,
+                  "high": 0.3888888888888889
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.041312272174969626,
+                  "low": 0.02801376429551523,
+                  "high": 0.05548876558432662
+                }
+              },
+              "5%": {
+                "threshold": 3.5394952481307125,
+                "recall": {
+                  "estimate": 0.6470588235294118,
+                  "low": 0.4,
+                  "high": 0.8571428571428571
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.1652490886998785,
+                  "low": 0.14128681122955508,
+                  "high": 0.19128648672737264
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.17647058823529413,
+              "5%": 0.29411764705882354
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 36,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 0
+              }
+            },
+            "OP01": {
+              "files": 74,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 21
+              }
+            },
+            "OP02": {
+              "files": 82,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 6
+              }
+            },
+            "OP03": {
+              "files": 32,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 12
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 27
+              }
+            },
+            "OP04": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 7
+              }
+            },
+            "OP05": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 6
+              }
+            },
+            "OP06": {
+              "files": 44,
+              "bad": 3,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 10
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 25
+              }
+            },
+            "OP07": {
+              "files": 85,
+              "bad": 4,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 2
+              }
+            },
+            "OP08": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 10
+              }
+            },
+            "OP09": {
+              "files": 55,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 3
+              }
+            },
+            "OP10": {
+              "files": 58,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP11": {
+              "files": 26,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 14
+              }
+            },
+            "OP12": {
+              "files": 58,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 1
+              }
+            },
+            "OP13": {
+              "files": 75,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            },
+            "OP14": {
+              "files": 51,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 6
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2020": {
+              "files": 99,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 11
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 34
+              }
+            },
+            "Aug_2021": {
+              "files": 120,
+              "bad": 9,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 5,
+                "false_alarms": 11
+              }
+            },
+            "Feb_2020": {
+              "files": 272,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 67
+              }
+            },
+            "Feb_2021": {
+              "files": 349,
+              "bad": 8,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 6,
+                "false_alarms": 24
+              }
+            }
+          },
+          "by_machine": {
+            "M01": {
+              "files": 243,
+              "bad": 8,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 6,
+                "false_alarms": 23
+              }
+            },
+            "M02": {
+              "files": 325,
+              "bad": 3,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 20
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 63
+              }
+            },
+            "M03": {
+              "files": 272,
+              "bad": 6,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 50
+              }
+            }
+          }
+        },
+        "iforest": {
+          "test": {
+            "n": 840,
+            "positives": 17,
+            "prevalence": 0.02023809523809524,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.14111985507799354,
+              "low": 0.07502522189225742,
+              "high": 0.27977011243517413
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 0.5090235416353699,
+                "recall": {
+                  "estimate": 0.8235294117647058,
+                  "low": 0.6153846153846154,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.15552855407047386,
+                  "low": 0.1315468940316687,
+                  "high": 0.1823671497584541
+                }
+              },
+              "5%": {
+                "threshold": 0.4761335611430875,
+                "recall": {
+                  "estimate": 0.9411764705882353,
+                  "low": 0.8,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.2332928311057108,
+                  "low": 0.2038829095763992,
+                  "high": 0.2625785349988913
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.0,
+              "5%": 0.5294117647058824
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 36,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 4
+              }
+            },
+            "OP01": {
+              "files": 74,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 13
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 23
+              }
+            },
+            "OP02": {
+              "files": 82,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 1
+              }
+            },
+            "OP03": {
+              "files": 32,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 30
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 31
+              }
+            },
+            "OP04": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 10
+              }
+            },
+            "OP05": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 4
+              }
+            },
+            "OP06": {
+              "files": 44,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 17
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 25
+              }
+            },
+            "OP07": {
+              "files": 85,
+              "bad": 4,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 11
+              }
+            },
+            "OP08": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 10
+              }
+            },
+            "OP09": {
+              "files": 55,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 5
+              }
+            },
+            "OP10": {
+              "files": 58,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 5
+              }
+            },
+            "OP11": {
+              "files": 26,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 10
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 12
+              }
+            },
+            "OP12": {
+              "files": 58,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 5
+              }
+            },
+            "OP13": {
+              "files": 75,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 11
+              }
+            },
+            "OP14": {
+              "files": 51,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 20
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 35
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2020": {
+              "files": 99,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 35
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 42
+              }
+            },
+            "Aug_2021": {
+              "files": 120,
+              "bad": 9,
+              "1%": {
+                "detected": 7,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 8,
+                "false_alarms": 21
+              }
+            },
+            "Feb_2020": {
+              "files": 272,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 60
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 83
+              }
+            },
+            "Feb_2021": {
+              "files": 349,
+              "bad": 8,
+              "1%": {
+                "detected": 7,
+                "false_alarms": 25
+              },
+              "5%": {
+                "detected": 8,
+                "false_alarms": 46
+              }
+            }
+          },
+          "by_machine": {
+            "M01": {
+              "files": 243,
+              "bad": 8,
+              "1%": {
+                "detected": 6,
+                "false_alarms": 28
+              },
+              "5%": {
+                "detected": 8,
+                "false_alarms": 37
+              }
+            },
+            "M02": {
+              "files": 325,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 58
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 86
+              }
+            },
+            "M03": {
+              "files": 272,
+              "bad": 6,
+              "1%": {
+                "detected": 5,
+                "false_alarms": 42
+              },
+              "5%": {
+                "detected": 5,
+                "false_alarms": 69
+              }
+            }
+          }
+        },
+        "mahalanobis": {
+          "test": {
+            "n": 840,
+            "positives": 17,
+            "prevalence": 0.02023809523809524,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.10148163937139677,
+              "low": 0.04422104342637522,
+              "high": 0.2569742961207592
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 9.398988688609807,
+                "recall": {
+                  "estimate": 0.058823529411764705,
+                  "low": 0.0,
+                  "high": 0.2
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.009720534629404616,
+                  "low": 0.003645089891351791,
+                  "high": 0.01699029126213592
+                }
+              },
+              "5%": {
+                "threshold": 6.14509226061232,
+                "recall": {
+                  "estimate": 0.17647058823529413,
+                  "low": 0.0,
+                  "high": 0.3915217391304346
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.041312272174969626,
+                  "low": 0.027910931733233037,
+                  "high": 0.055096509773376344
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.058823529411764705,
+              "5%": 0.35294117647058826
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 36,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP01": {
+              "files": 74,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 2
+              }
+            },
+            "OP02": {
+              "files": 82,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP03": {
+              "files": 32,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 15
+              }
+            },
+            "OP04": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP05": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP06": {
+              "files": 44,
+              "bad": 3,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP07": {
+              "files": 85,
+              "bad": 4,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 0
+              }
+            },
+            "OP08": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 11
+              }
+            },
+            "OP09": {
+              "files": 55,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP10": {
+              "files": 58,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP11": {
+              "files": 26,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP12": {
+              "files": 58,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP13": {
+              "files": 75,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 6
+              }
+            },
+            "OP14": {
+              "files": 51,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2020": {
+              "files": 99,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            },
+            "Aug_2021": {
+              "files": 120,
+              "bad": 9,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 1
+              }
+            },
+            "Feb_2020": {
+              "files": 272,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 17
+              }
+            },
+            "Feb_2021": {
+              "files": 349,
+              "bad": 8,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 8
+              }
+            }
+          },
+          "by_machine": {
+            "M01": {
+              "files": 243,
+              "bad": 8,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 8
+              }
+            },
+            "M02": {
+              "files": 325,
+              "bad": 3,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 10
+              }
+            },
+            "M03": {
+              "files": 272,
+              "bad": 6,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 16
+              }
+            }
+          }
+        },
+        "autoencoder": {
+          "test": {
+            "n": 840,
+            "positives": 17,
+            "prevalence": 0.02023809523809524,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.38345055501624953,
+              "low": 0.1664575214411386,
+              "high": 0.5998420048804605
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 0.3083089590072632,
+                "recall": {
+                  "estimate": 0.5294117647058824,
+                  "low": 0.26666666666666666,
+                  "high": 0.7647058823529411
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.05710814094775213,
+                  "low": 0.040293040293040296,
+                  "high": 0.07281774587408132
+                }
+              },
+              "5%": {
+                "threshold": 0.23396553099155426,
+                "recall": {
+                  "estimate": 0.7058823529411765,
+                  "low": 0.46153846153846156,
+                  "high": 0.9230769230769231
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.19562575941676794,
+                  "low": 0.16868874501547104,
+                  "high": 0.2245460644507227
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.29411764705882354,
+              "5%": 0.5294117647058824
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 36,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 12
+              }
+            },
+            "OP01": {
+              "files": 74,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 7
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 11
+              }
+            },
+            "OP02": {
+              "files": 82,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 16
+              }
+            },
+            "OP03": {
+              "files": 32,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 7
+              }
+            },
+            "OP04": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 9
+              }
+            },
+            "OP05": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 4
+              }
+            },
+            "OP06": {
+              "files": 44,
+              "bad": 3,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 8
+              }
+            },
+            "OP07": {
+              "files": 85,
+              "bad": 4,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 7
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 11
+              }
+            },
+            "OP08": {
+              "files": 56,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 8
+              }
+            },
+            "OP09": {
+              "files": 55,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 5
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 15
+              }
+            },
+            "OP10": {
+              "files": 58,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 16
+              }
+            },
+            "OP11": {
+              "files": 26,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 4
+              }
+            },
+            "OP12": {
+              "files": 58,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 7
+              }
+            },
+            "OP13": {
+              "files": 75,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 7
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 25
+              }
+            },
+            "OP14": {
+              "files": 51,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2020": {
+              "files": 99,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 50
+              }
+            },
+            "Aug_2021": {
+              "files": 120,
+              "bad": 9,
+              "1%": {
+                "detected": 5,
+                "false_alarms": 1
+              },
+              "5%": {
+                "detected": 6,
+                "false_alarms": 17
+              }
+            },
+            "Feb_2020": {
+              "files": 272,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 25
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 66
+              }
+            },
+            "Feb_2021": {
+              "files": 349,
+              "bad": 8,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 6,
+                "false_alarms": 28
+              }
+            }
+          },
+          "by_machine": {
+            "M01": {
+              "files": 243,
+              "bad": 8,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 5,
+                "false_alarms": 6
+              }
+            },
+            "M02": {
+              "files": 325,
+              "bad": 3,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 78
+              }
+            },
+            "M03": {
+              "files": 272,
+              "bad": 6,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 26
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 77
+              }
+            }
+          }
+        }
+      }
+    },
+    "transfer": {
+      "counts": {
+        "train": {
+          "good": 410,
+          "bad": 0
+        },
+        "validation": {
+          "good": 135,
+          "bad": 50
+        },
+        "test": {
+          "good": 530,
+          "bad": 9
+        }
+      },
+      "choices": {
+        "iforest_max_samples": 512,
+        "autoencoder_aggregation": "mean",
+        "autoencoder_history": [
+          {
+            "epoch": 1,
+            "train_loss": 0.2851104433648288,
+            "holdout_error": 0.2245701104402542
+          },
+          {
+            "epoch": 2,
+            "train_loss": 0.2209845979232341,
+            "holdout_error": 0.21524669229984283
+          },
+          {
+            "epoch": 3,
+            "train_loss": 0.2071392701473087,
+            "holdout_error": 0.19556406140327454
+          },
+          {
+            "epoch": 4,
+            "train_loss": 0.19451063591986895,
+            "holdout_error": 0.18808060884475708
+          },
+          {
+            "epoch": 5,
+            "train_loss": 0.17929991520941257,
+            "holdout_error": 0.1698094606399536
+          },
+          {
+            "epoch": 6,
+            "train_loss": 0.16487649525515735,
+            "holdout_error": 0.16122092306613922
+          },
+          {
+            "epoch": 7,
+            "train_loss": 0.16121274000033736,
+            "holdout_error": 0.1594894379377365
+          },
+          {
+            "epoch": 8,
+            "train_loss": 0.1599531308747828,
+            "holdout_error": 0.15836024284362793
+          },
+          {
+            "epoch": 9,
+            "train_loss": 0.15901004686020315,
+            "holdout_error": 0.15752685070037842
+          },
+          {
+            "epoch": 10,
+            "train_loss": 0.1579276267439127,
+            "holdout_error": 0.15694278478622437
+          },
+          {
+            "epoch": 11,
+            "train_loss": 0.15718395123258233,
+            "holdout_error": 0.15632645785808563
+          },
+          {
+            "epoch": 12,
+            "train_loss": 0.1563133408781141,
+            "holdout_error": 0.15485118329524994
+          },
+          {
+            "epoch": 13,
+            "train_loss": 0.1552706432994455,
+            "holdout_error": 0.1535516381263733
+          },
+          {
+            "epoch": 14,
+            "train_loss": 0.1538332225754857,
+            "holdout_error": 0.1523982435464859
+          },
+          {
+            "epoch": 15,
+            "train_loss": 0.15208231890574098,
+            "holdout_error": 0.15067440271377563
+          }
+        ],
+        "validation_pr_auc": {
+          "rms_spc": 0.8860854031836572,
+          "iforest": 0.9111211013185513,
+          "mahalanobis": 0.7052030853658666,
+          "autoencoder": 0.8264656882075042
+        },
+        "validation_normals": 135,
+        "method": "iforest"
+      },
+      "methods": {
+        "rms_spc": {
+          "test": {
+            "n": 539,
+            "positives": 9,
+            "prevalence": 0.016697588126159554,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.03992815491107114,
+              "low": 0.019054815962159435,
+              "high": 0.09399313859817471
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 11.374967408569887,
+                "recall": {
+                  "estimate": 1.0,
+                  "low": 1.0,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.3641509433962264,
+                  "low": 0.325187969924812,
+                  "high": 0.40337791019955654
+                }
+              },
+              "5%": {
+                "threshold": 5.636651910430302,
+                "recall": {
+                  "estimate": 1.0,
+                  "low": 1.0,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.7358490566037735,
+                  "low": 0.6998028954769698,
+                  "high": 0.7725606630211894
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.0,
+              "5%": 0.1111111111111111
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 28,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 26
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 28
+              }
+            },
+            "OP01": {
+              "files": 49,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 24
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 41
+              }
+            },
+            "OP02": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 13
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 46
+              }
+            },
+            "OP03": {
+              "files": 13,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 7
+              }
+            },
+            "OP04": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 10
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 42
+              }
+            },
+            "OP05": {
+              "files": 38,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 35
+              }
+            },
+            "OP06": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 22
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 24
+              }
+            },
+            "OP07": {
+              "files": 56,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 47
+              }
+            },
+            "OP08": {
+              "files": 39,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 35
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 37
+              }
+            },
+            "OP09": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 26
+              }
+            },
+            "OP10": {
+              "files": 40,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 37
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 37
+              }
+            },
+            "OP11": {
+              "files": 20,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 18
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 20
+              }
+            },
+            "OP12": {
+              "files": 42,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            },
+            "OP13": {
+              "files": 48,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 0
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2019": {
+              "files": 267,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 108
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 193
+              }
+            },
+            "Aug_2020": {
+              "files": 37,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 5
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 27
+              }
+            },
+            "Aug_2021": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 29
+              }
+            },
+            "Feb_2020": {
+              "files": 129,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 49
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 96
+              }
+            },
+            "Feb_2021": {
+              "files": 62,
+              "bad": 4,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 16
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 45
+              }
+            }
+          },
+          "by_machine": {
+            "M03": {
+              "files": 539,
+              "bad": 9,
+              "1%": {
+                "detected": 9,
+                "false_alarms": 193
+              },
+              "5%": {
+                "detected": 9,
+                "false_alarms": 390
+              }
+            }
+          }
+        },
+        "iforest": {
+          "test": {
+            "n": 539,
+            "positives": 9,
+            "prevalence": 0.016697588126159554,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.047844569700726425,
+              "low": 0.019862620601521944,
+              "high": 0.10941323984121976
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 0.6029649271985061,
+                "recall": {
+                  "estimate": 0.8888888888888888,
+                  "low": 0.6659090909090916,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.41320754716981134,
+                  "low": 0.37147542498152253,
+                  "high": 0.45507084558089095
+                }
+              },
+              "5%": {
+                "threshold": 0.46698134601365443,
+                "recall": {
+                  "estimate": 1.0,
+                  "low": 1.0,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.879245283018868,
+                  "low": 0.8503739998297583,
+                  "high": 0.9045010700909577
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.0,
+              "5%": 0.1111111111111111
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 28,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 23
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 28
+              }
+            },
+            "OP01": {
+              "files": 49,
+              "bad": 2,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 11
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 45
+              }
+            },
+            "OP02": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 49
+              }
+            },
+            "OP03": {
+              "files": 13,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 11
+              }
+            },
+            "OP04": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 32
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 42
+              }
+            },
+            "OP05": {
+              "files": 38,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 21
+              }
+            },
+            "OP06": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 35
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 35
+              }
+            },
+            "OP07": {
+              "files": 56,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 51
+              }
+            },
+            "OP08": {
+              "files": 39,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 18
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 37
+              }
+            },
+            "OP09": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 16
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 35
+              }
+            },
+            "OP10": {
+              "files": 40,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 35
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 37
+              }
+            },
+            "OP11": {
+              "files": 20,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 20
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 20
+              }
+            },
+            "OP12": {
+              "files": 42,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 9
+              }
+            },
+            "OP13": {
+              "files": 48,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 46
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2019": {
+              "files": 267,
+              "bad": 3,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 139
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 224
+              }
+            },
+            "Aug_2020": {
+              "files": 37,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 4
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 34
+              }
+            },
+            "Aug_2021": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 39
+              }
+            },
+            "Feb_2020": {
+              "files": 129,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 40
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 116
+              }
+            },
+            "Feb_2021": {
+              "files": 62,
+              "bad": 4,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 21
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 53
+              }
+            }
+          },
+          "by_machine": {
+            "M03": {
+              "files": 539,
+              "bad": 9,
+              "1%": {
+                "detected": 8,
+                "false_alarms": 219
+              },
+              "5%": {
+                "detected": 9,
+                "false_alarms": 466
+              }
+            }
+          }
+        },
+        "mahalanobis": {
+          "test": {
+            "n": 539,
+            "positives": 9,
+            "prevalence": 0.016697588126159554,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.028805764882470636,
+              "low": 0.011686977400571274,
+              "high": 0.08206352050053607
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 12.567629535045953,
+                "recall": {
+                  "estimate": 0.4444444444444444,
+                  "low": 0.125,
+                  "high": 0.7777777777777778
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.30566037735849055,
+                  "low": 0.2672836129991504,
+                  "high": 0.34346679673567215
+                }
+              },
+              "5%": {
+                "threshold": 9.999904550779778,
+                "recall": {
+                  "estimate": 0.4444444444444444,
+                  "low": 0.125,
+                  "high": 0.7777777777777778
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.4358490566037736,
+                  "low": 0.3931862678908993,
+                  "high": 0.47917058270676693
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.0,
+              "5%": 0.0
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 28,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            },
+            "OP01": {
+              "files": 49,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 13
+              }
+            },
+            "OP02": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 7
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 7
+              }
+            },
+            "OP03": {
+              "files": 13,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 4
+              }
+            },
+            "OP04": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 36
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 36
+              }
+            },
+            "OP05": {
+              "files": 38,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 2
+              }
+            },
+            "OP06": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 21
+              }
+            },
+            "OP07": {
+              "files": 56,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 46
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 46
+              }
+            },
+            "OP08": {
+              "files": 39,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 27
+              }
+            },
+            "OP09": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 23
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 25
+              }
+            },
+            "OP10": {
+              "files": 40,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 19
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 19
+              }
+            },
+            "OP11": {
+              "files": 20,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 13
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 20
+              }
+            },
+            "OP12": {
+              "files": 42,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 2
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 2
+              }
+            },
+            "OP13": {
+              "files": 48,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 0
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 1
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2019": {
+              "files": 267,
+              "bad": 3,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 69
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 118
+              }
+            },
+            "Aug_2020": {
+              "files": 37,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 15
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 17
+              }
+            },
+            "Aug_2021": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 16
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 18
+              }
+            },
+            "Feb_2020": {
+              "files": 129,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 42
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 58
+              }
+            },
+            "Feb_2021": {
+              "files": 62,
+              "bad": 4,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 20
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 20
+              }
+            }
+          },
+          "by_machine": {
+            "M03": {
+              "files": 539,
+              "bad": 9,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 162
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 231
+              }
+            }
+          }
+        },
+        "autoencoder": {
+          "test": {
+            "n": 539,
+            "positives": 9,
+            "prevalence": 0.016697588126159554,
+            "unscored": 0,
+            "pr_auc": {
+              "estimate": 0.3853019165791308,
+              "low": 0.07166171299918771,
+              "high": 0.699325046778936
+            },
+            "at_thresholds": {
+              "1%": {
+                "threshold": 0.27309465408325195,
+                "recall": {
+                  "estimate": 0.7777777777777778,
+                  "low": 0.45454545454545453,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.3433962264150943,
+                  "low": 0.30566037735849055,
+                  "high": 0.3834767002251391
+                }
+              },
+              "5%": {
+                "threshold": 0.2557826638221741,
+                "recall": {
+                  "estimate": 0.7777777777777778,
+                  "low": 0.45454545454545453,
+                  "high": 1.0
+                },
+                "false_alarm_rate": {
+                  "estimate": 0.39622641509433965,
+                  "low": 0.3571293800539084,
+                  "high": 0.4377417009504894
+                }
+              }
+            },
+            "recall_at_test_fpr": {
+              "1%": 0.4444444444444444,
+              "5%": 0.5555555555555556
+            }
+          },
+          "by_operation": {
+            "OP00": {
+              "files": 28,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 12
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 12
+              }
+            },
+            "OP01": {
+              "files": 49,
+              "bad": 2,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 13
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 16
+              }
+            },
+            "OP02": {
+              "files": 52,
+              "bad": 1,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 39
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 42
+              }
+            },
+            "OP03": {
+              "files": 13,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 3
+              }
+            },
+            "OP04": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 16
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 16
+              }
+            },
+            "OP05": {
+              "files": 38,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 5
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            },
+            "OP06": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 13
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 13
+              }
+            },
+            "OP07": {
+              "files": 56,
+              "bad": 3,
+              "1%": {
+                "detected": 3,
+                "false_alarms": 17
+              },
+              "5%": {
+                "detected": 3,
+                "false_alarms": 21
+              }
+            },
+            "OP08": {
+              "files": 39,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 9
+              }
+            },
+            "OP09": {
+              "files": 35,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 12
+              }
+            },
+            "OP10": {
+              "files": 40,
+              "bad": 1,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 20
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 26
+              }
+            },
+            "OP11": {
+              "files": 20,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 8
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 8
+              }
+            },
+            "OP12": {
+              "files": 42,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 16
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 18
+              }
+            },
+            "OP13": {
+              "files": 48,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 6
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 6
+              }
+            }
+          },
+          "by_timeframe": {
+            "Aug_2019": {
+              "files": 267,
+              "bad": 3,
+              "1%": {
+                "detected": 2,
+                "false_alarms": 96
+              },
+              "5%": {
+                "detected": 2,
+                "false_alarms": 112
+              }
+            },
+            "Aug_2020": {
+              "files": 37,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 9
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 13
+              }
+            },
+            "Aug_2021": {
+              "files": 44,
+              "bad": 2,
+              "1%": {
+                "detected": 1,
+                "false_alarms": 3
+              },
+              "5%": {
+                "detected": 1,
+                "false_alarms": 5
+              }
+            },
+            "Feb_2020": {
+              "files": 129,
+              "bad": 0,
+              "1%": {
+                "detected": 0,
+                "false_alarms": 69
+              },
+              "5%": {
+                "detected": 0,
+                "false_alarms": 73
+              }
+            },
+            "Feb_2021": {
+              "files": 62,
+              "bad": 4,
+              "1%": {
+                "detected": 4,
+                "false_alarms": 5
+              },
+              "5%": {
+                "detected": 4,
+                "false_alarms": 7
+              }
+            }
+          },
+          "by_machine": {
+            "M03": {
+              "files": 539,
+              "bad": 9,
+              "1%": {
+                "detected": 7,
+                "false_alarms": 182
+              },
+              "5%": {
+                "detected": 7,
+                "false_alarms": 210
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "17 anomalies de test : les intervalles sont larges, un écart entre méthodes inférieur à leur largeur ne veut rien dire.",
+    "202 processus normaux de validation : le seuil à 1 % de fausses alertes repose sur quelques valeurs extrêmes.",
+    "La validation est tirée au hasard dans 2019, comme l'entraînement : elle ne prévoit pas la dérive des années suivantes, lisible dans les fausses alertes réalisées en test.",
+    "La nature des anomalies Bosch n'est pas détaillée ; une détection ne dit pas la cause.",
+    "Transfert : 9 anomalies sur M03, à lire comme un ordre de grandeur.",
+    "Intervalles bootstrap par fichier ; les fichiers d'une même séance ne sont pas indépendants, les intervalles sont sans doute trop étroits.",
+    "La PR-AUC dépend de la part d'anomalies : celles de validation et de test ne se comparent pas entre elles (colonne `hasard`).",
+    "La méthode retenue sur validation (iforest) n'est pas la mieux classée en test (autoencoder) : elle reste retenue, choisir après lecture du test serait une fuite.",
+    "L'autoencodeur s'est arrêté au nombre maximal d'époques, son erreur baissait encore : il n'a pas fini de converger."
+  ],
+  "created_at": "2026-12-12T21:38:05.547903Z"
+}
