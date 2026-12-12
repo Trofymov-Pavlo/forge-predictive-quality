@@ -1,0 +1,15 @@
+# Anomalies sur vibrations réelles (C13). Source BOSCH. Protocole figé dans
+# src/forge/anomaly/bosch.py : entraînement 2019 good, test 2020-2021.
+source: BOSCH
+data: data/external/bosch_cnc
+seed: 0
+n_boot: 1000
+holdout: 0.25               # part des good 2019 gardée pour la validation
+max_samples: [128, 256, 512]   # Isolation Forest, choisi sur validation
+target_machine: M03         # transfert : appris sur les autres machines
+autoencoder:
+  window: 2048              # 1,02 s à 2 kHz
+  width: 16
+  epochs: 15
+  windows_per_file: 20
+  patience: 3

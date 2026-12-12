@@ -32,6 +32,7 @@ REGISTRARS: list[str] = [
     "forge.models.conformal",
     "forge.monitoring.drift",
     "forge.datasets.cli",
+    "forge.anomaly.cli",
 ]
 
 

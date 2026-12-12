@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "37945a2a7e2775aac20df5814224e67638f71283b87480f4d334c31b44556038",
+  "seed": 0,
+  "git_commit": "76b1580f35215cfbec9d51b5f37694970f2cd702",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "data": "data/sim/demo",
+    "also_evaluate": [
+      "data/sim/drift"
+    ],
+    "seed": 0,
+    "n_boot": 1000,
+    "max_samples": 256
+  },
+  "partitions": {
+    "train": {
+      "first_day": 0,
+      "days": 5,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-23T22:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 5,
+      "days": 2,
+      "start_local": "2026-10-24",
+      "start_utc": "2026-10-23T22:00:00+00:00",
+      "end_utc": "2026-10-25T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 7,
+      "days": 1,
+      "start_local": "2026-10-26",
+      "start_utc": "2026-10-25T23:00:00+00:00",
+      "end_utc": "2026-10-26T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 8,
+      "days": 2,
+      "start_local": "2026-10-27",
+      "start_utc": "2026-10-26T23:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    }
+  },
+  "metrics": {
+    "table": [
+      {
+        "scénario": "demo",
+        "méthode": "rms_spc (retenue)",
+        "n": 7966,
+        "anomalies": 362,
+        "hasard (PR-AUC)": "0.05",
+        "PR-AUC": "0.98 [0.96 ; 0.99]",
+        "rappel (seuil 1% FA)": "0.89 [0.80 ; 0.94]",
+        "FA réalisées (seuil 1%)": "0.00 [0.00 ; 0.00]",
+        "rappel (seuil 5% FA)": "1.00 [1.00 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.06 [0.05 ; 0.07]"
+      },
+      {
+        "scénario": "demo",
+        "méthode": "iforest",
+        "n": 7966,
+        "anomalies": 362,
+        "hasard (PR-AUC)": "0.05",
+        "PR-AUC": "0.96 [0.91 ; 0.98]",
+        "rappel (seuil 1% FA)": "0.90 [0.82 ; 0.94]",
+        "FA réalisées (seuil 1%)": "0.00 [0.00 ; 0.01]",
+        "rappel (seuil 5% FA)": "0.99 [0.96 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.06 [0.04 ; 0.07]"
+      },
+      {
+        "scénario": "demo",
+        "méthode": "mahalanobis",
+        "n": 7966,
+        "anomalies": 362,
+        "hasard (PR-AUC)": "0.05",
+        "PR-AUC": "0.83 [0.72 ; 0.90]",
+        "rappel (seuil 1% FA)": "0.70 [0.61 ; 0.79]",
+        "FA réalisées (seuil 1%)": "0.01 [0.00 ; 0.01]",
+        "rappel (seuil 5% FA)": "0.88 [0.82 ; 0.93]",
+        "FA réalisées (seuil 5%)": "0.07 [0.06 ; 0.08]"
+      },
+      {
+        "scénario": "drift",
+        "méthode": "rms_spc (retenue)",
+        "n": 14967,
+        "anomalies": 1335,
+        "hasard (PR-AUC)": "0.09",
+        "PR-AUC": "0.96 [0.95 ; 0.98]",
+        "rappel (seuil 1% FA)": "0.79 [0.71 ; 0.86]",
+        "FA réalisées (seuil 1%)": "0.00 [0.00 ; 0.01]",
+        "rappel (seuil 5% FA)": "1.00 [1.00 ; 1.00]",
+        "FA réalisées (seuil 5%)": "0.06 [0.05 ; 0.08]"
+      },
+      {
+        "scénario": "drift",
+        "méthode": "iforest",
+        "n": 14967,
+        "anomalies": 1335,
+        "hasard (PR-AUC)": "0.09",
+        "PR-AUC": "0.93 [0.90 ; 0.96]",
+        "rappel (seuil 1% FA)": "0.76 [0.67 ; 0.84]",
+        "FA réalisées (seuil 1%)": "0.01 [0.00 ; 0.01]",
+        "rappel (seuil 5% FA)": "0.93 [0.89 ; 0.96]",
+        "FA réalisées (seuil 5%)": "0.05 [0.03 ; 0.07]"
+      },
+      {
+        "scénario": "drift",
+        "méthode": "mahalanobis",
+        "n": 14967,
+        "anomalies": 1335,
+        "hasard (PR-AUC)": "0.09",
+        "PR-AUC": "0.85 [0.81 ; 0.88]",
+        "rappel (seuil 1% FA)": "0.68 [0.63 ; 0.72]",
+        "FA réalisées (seuil 1%)": "0.01 [0.01 ; 0.01]",
+        "rappel (seuil 5% FA)": "0.87 [0.84 ; 0.90]",
+        "FA réalisées (seuil 5%)": "0.09 [0.07 ; 0.11]"
+      }
+    ],
+    "chosen": "rms_spc",
+    "validation_pr_auc_measured_nonconforming": {
+      "rms_spc": 1.0,
+      "iforest": 1.0,
+      "mahalanobis": 1.0
+    },
+    "thresholds": {
+      "rms_spc": {
+        "1%": 2.4602493658466837,
+        "5%": 1.818986819844445
+      },
+      "iforest": {
+        "1%": 0.5932138189616374,
+        "5%": 0.5331107735103633
+      },
+      "mahalanobis": {
+        "1%": 5.661658318465352,
+        "5%": 4.429536448379841
+      }
+    },
+    "scenarios": {
+      "demo": {
+        "rms_spc": {
+          "n": 7966,
+          "positives": 362,
+          "prevalence": 0.04544313331659553,
+          "unscored": 47,
+          "pr_auc": {
+            "estimate": 0.9821907513088979,
+            "low": 0.9571228245557868,
+            "high": 0.9917821425923192
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 2.4602493658466837,
+              "recall": {
+                "estimate": 0.8895027624309392,
+                "low": 0.7950819672131147,
+                "high": 0.944954128440367
+              },
+              "false_alarm_rate": {
+                "estimate": 0.002761704366123093,
+                "low": 0.0010460182678371209,
+                "high": 0.004728396448715511
+              }
+            },
+            "5%": {
+              "threshold": 1.818986819844445,
+              "recall": {
+                "estimate": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              },
+              "false_alarm_rate": {
+                "estimate": 0.060494476591267755,
+                "low": 0.04979434271800809,
+                "high": 0.07325837366756148
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.9751381215469613,
+            "5%": 0.994475138121547
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 81,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 281,
+              "recall 1%": 0.8576512455516014,
+              "recall 5%": 1.0
+            }
+          }
+        },
+        "iforest": {
+          "n": 7966,
+          "positives": 362,
+          "prevalence": 0.04544313331659553,
+          "unscored": 47,
+          "pr_auc": {
+            "estimate": 0.9621886840713508,
+            "low": 0.9123160978639486,
+            "high": 0.9829184952330372
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 0.5932138189616374,
+              "recall": {
+                "estimate": 0.8977900552486188,
+                "low": 0.8166666666666667,
+                "high": 0.9431845033510913
+              },
+              "false_alarm_rate": {
+                "estimate": 0.004997369805365597,
+                "low": 0.0021358864122150113,
+                "high": 0.00843653700995224
+              }
+            },
+            "5%": {
+              "threshold": 0.5331107735103633,
+              "recall": {
+                "estimate": 0.988950276243094,
+                "low": 0.9622641509433962,
+                "high": 1.0
+              },
+              "false_alarm_rate": {
+                "estimate": 0.05970541820094687,
+                "low": 0.04454462187955483,
+                "high": 0.0749843386802746
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.9337016574585635,
+            "5%": 0.9806629834254144
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 81,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 281,
+              "recall 1%": 0.8683274021352313,
+              "recall 5%": 0.9857651245551602
+            }
+          }
+        },
+        "mahalanobis": {
+          "n": 7966,
+          "positives": 362,
+          "prevalence": 0.04544313331659553,
+          "unscored": 47,
+          "pr_auc": {
+            "estimate": 0.8323837980556722,
+            "low": 0.715495712834677,
+            "high": 0.8973701024134842
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 5.661658318465352,
+              "recall": {
+                "estimate": 0.6988950276243094,
+                "low": 0.6143481742472774,
+                "high": 0.7927366884965831
+              },
+              "false_alarm_rate": {
+                "estimate": 0.005128879537085744,
+                "low": 0.0037437109839411897,
+                "high": 0.006352615029861119
+              }
+            },
+            "5%": {
+              "threshold": 4.429536448379841,
+              "recall": {
+                "estimate": 0.8812154696132597,
+                "low": 0.8175618149108861,
+                "high": 0.9318236981465137
+              },
+              "false_alarm_rate": {
+                "estimate": 0.06956864807995791,
+                "low": 0.05838025654980002,
+                "high": 0.08230526151179253
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.7292817679558011,
+            "5%": 0.850828729281768
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 81,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 281,
+              "recall 1%": 0.6120996441281139,
+              "recall 5%": 0.8469750889679716
+            }
+          }
+        }
+      },
+      "drift": {
+        "rms_spc": {
+          "n": 14967,
+          "positives": 1335,
+          "prevalence": 0.08919623170976147,
+          "unscored": 1004,
+          "pr_auc": {
+            "estimate": 0.9647243970635141,
+            "low": 0.9505811927566014,
+            "high": 0.9778863147747177
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 2.4602493658466837,
+              "recall": {
+                "estimate": 0.7880149812734082,
+                "low": 0.7113562826528428,
+                "high": 0.86076203880567
+              },
+              "false_alarm_rate": {
+                "estimate": 0.0027142018779342724,
+                "low": 0.0005777739484767548,
+                "high": 0.005726995706766393
+              }
+            },
+            "5%": {
+              "threshold": 1.818986819844445,
+              "recall": {
+                "estimate": 1.0,
+                "low": 1.0,
+                "high": 1.0
+              },
+              "false_alarm_rate": {
+                "estimate": 0.06081279342723005,
+                "low": 0.045250143817143935,
+                "high": 0.07698703375390947
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.8434456928838951,
+            "5%": 0.997003745318352
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 27,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 1335,
+              "recall 1%": 0.7880149812734082,
+              "recall 5%": 1.0
+            }
+          }
+        },
+        "iforest": {
+          "n": 14967,
+          "positives": 1335,
+          "prevalence": 0.08919623170976147,
+          "unscored": 1004,
+          "pr_auc": {
+            "estimate": 0.9331687583194294,
+            "low": 0.9006006081467157,
+            "high": 0.9578248344209438
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 0.5932138189616374,
+              "recall": {
+                "estimate": 0.7565543071161048,
+                "low": 0.6744666901374304,
+                "high": 0.8399026326344597
+              },
+              "false_alarm_rate": {
+                "estimate": 0.00528169014084507,
+                "low": 0.0021737207884652246,
+                "high": 0.009800551648032743
+              }
+            },
+            "5%": {
+              "threshold": 0.5331107735103633,
+              "recall": {
+                "estimate": 0.9280898876404494,
+                "low": 0.8878600098128739,
+                "high": 0.9648565469286671
+              },
+              "false_alarm_rate": {
+                "estimate": 0.04826877934272301,
+                "low": 0.03371553080910643,
+                "high": 0.06702703877807055
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.8,
+            "5%": 0.9370786516853933
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 27,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 1335,
+              "recall 1%": 0.7565543071161048,
+              "recall 5%": 0.9280898876404494
+            }
+          }
+        },
+        "mahalanobis": {
+          "n": 14967,
+          "positives": 1335,
+          "prevalence": 0.08919623170976147,
+          "unscored": 1004,
+          "pr_auc": {
+            "estimate": 0.8513832116817269,
+            "low": 0.8089273885869747,
+            "high": 0.8821550316260953
+          },
+          "at_thresholds": {
+            "1%": {
+              "threshold": 5.661658318465352,
+              "recall": {
+                "estimate": 0.6771535580524345,
+                "low": 0.6267643639102916,
+                "high": 0.721594741398858
+              },
+              "false_alarm_rate": {
+                "estimate": 0.008289319248826291,
+                "low": 0.0062878381956585905,
+                "high": 0.010475378757018292
+              }
+            },
+            "5%": {
+              "threshold": 4.429536448379841,
+              "recall": {
+                "estimate": 0.8719101123595505,
+                "low": 0.843878293404521,
+                "high": 0.903473864124604
+              },
+              "false_alarm_rate": {
+                "estimate": 0.09044894366197183,
+                "low": 0.0712309479534195,
+                "high": 0.1097158945013834
+              }
+            }
+          },
+          "recall_at_test_fpr": {
+            "1%": 0.6966292134831461,
+            "5%": 0.8172284644194756
+          },
+          "by_defect": {
+            "chipping": {
+              "cycles": 27,
+              "recall 1%": 1.0,
+              "recall 5%": 1.0
+            },
+            "chatter": {
+              "cycles": 1335,
+              "recall 1%": 0.6771535580524345,
+              "recall 5%": 0.8719101123595505
+            }
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Évaluation sur vérité simulée : positifs = cycles avec broutage ou ébréchure ; les autres défauts (dureté, usure accélérée...) comptent comme normaux.",
+    "Entraînement sur tous les cycles de train, défauts compris (aucune étiquette).",
+    "Seuils fixés sur les pièces mesurées conformes de validation, rares.",
+    "Méthode choisie sur 3 pièces non conformes mesurées en validation ; à égalité, la plus simple est prise : ce choix n'apporte aucune information.",
+    "Un cycle sans signal valide n'a pas de score (colonne `unscored`), jamais un zéro.",
+    "La signature des défauts est celle que le simulateur génère : ces chiffres ne disent rien d'une machine réelle."
+  ],
+  "created_at": "2026-12-12T21:38:50.164244Z"
+}

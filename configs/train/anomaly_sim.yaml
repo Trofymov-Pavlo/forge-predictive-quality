@@ -1,0 +1,7 @@
+# Détecteur pour C16 (C13). Source SIM. Appris sur demo, évalué aussi sur drift.
+source: SIM
+data: data/sim/demo
+also_evaluate: [data/sim/drift]
+seed: 0
+n_boot: 1000
+max_samples: 256
