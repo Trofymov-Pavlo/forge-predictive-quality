@@ -198,6 +198,19 @@ def evaluate(config: BoschConfig, data_dir=None, load=bosch.load_signal, index=N
         for name, entry in main["methods"].items()
     ]
     transfer_rows = [table_row(name, entry["test"]) for name, entry in transfer["methods"].items()]
+    observed = []
+    on_test = {n: e["test"]["pr_auc"]["estimate"] for n, e in main["methods"].items()}
+    best = max(on_test, key=on_test.get)
+    if best != chosen:
+        observed.append(
+            f"La méthode retenue sur validation ({chosen}) n'est pas la mieux classée en test "
+            f"({best}) : elle reste retenue, choisir après lecture du test serait une fuite."
+        )
+    if len(main["choices"]["autoencoder_history"]) == config.autoencoder.get("epochs", 15):
+        observed.append(
+            "L'autoencodeur s'est arrêté au nombre maximal d'époques, son erreur baissait "
+            "encore : il n'a pas fini de converger."
+        )
     report = ReportEnvelope(
         source=Source.BOSCH,
         data_sha256=digest,
@@ -227,6 +240,9 @@ def evaluate(config: BoschConfig, data_dir=None, load=bosch.load_signal, index=N
             f"{config.target_machine}, à lire comme un ordre de grandeur.",
             "Intervalles bootstrap par fichier ; les fichiers d'une même séance ne sont pas "
             "indépendants, les intervalles sont sans doute trop étroits.",
+            "La PR-AUC dépend de la part d'anomalies : celles de validation et de test ne se "
+            "comparent pas entre elles (colonne `hasard`).",
+            *observed,
         ],
     )
     scored = pd.concat(

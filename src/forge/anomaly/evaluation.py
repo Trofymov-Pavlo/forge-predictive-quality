@@ -77,6 +77,7 @@ def table_row(label: str, result: dict) -> dict:
         return f"{ci['estimate']:.2f} [{ci['low']:.2f} ; {ci['high']:.2f}]"
 
     row = {"méthode": label, "n": result["n"], "anomalies": result["positives"]}
+    row["hasard (PR-AUC)"] = f"{result['prevalence']:.2f}"
     if "pr_auc" in result:
         row["PR-AUC"] = cell(result["pr_auc"])
         for level, point in result["at_thresholds"].items():

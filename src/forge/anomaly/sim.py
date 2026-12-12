@@ -42,7 +42,10 @@ def load_frame(sim_dir: Path):
 
 
 def fit(frame: pd.DataFrame, config: SimConfig):
-    """Returns ``(detectors, chosen name, thresholds, validation PR-AUC)``. No truth here."""
+    """Returns ``(detectors, chosen name, thresholds, validation PR-AUC)``. No truth here.
+
+    Equal PR-AUC: the simplest method wins (order of ``METHODS``).
+    """
     train = frame[frame["partition"] == "train"]
     validation = frame[frame["partition"] == "validation"]
     detectors, thresholds, ranking = {}, {}, {}
@@ -116,6 +119,15 @@ def evaluate(config: SimConfig, data_dir=None):
         scenarios[other_manifest["config"]["name"]] = _assess(
             other, other_truth, detectors, thresholds, config
         )
+    validation = frame[frame["partition"] == "validation"]
+    nonconforming = int(validation["nonconforming_measured"].fillna(False).astype(bool).sum())
+    tie = sum(v == ranking[chosen] for v in ranking.values()) > 1
+    choice = f"Méthode choisie sur {nonconforming} pièces non conformes mesurées en validation"
+    choice += (
+        " ; à égalité, la plus simple est prise : ce choix n'apporte aucune information."
+        if tie
+        else "."
+    )
     rows = [
         {"scénario": name, **table_row(m + (" (retenue)" if m == chosen else ""), entry)}
         for name, results in scenarios.items()
@@ -140,7 +152,8 @@ def evaluate(config: SimConfig, data_dir=None):
             "Évaluation sur vérité simulée : positifs = cycles avec broutage ou ébréchure ; "
             "les autres défauts (dureté, usure accélérée...) comptent comme normaux.",
             "Entraînement sur tous les cycles de train, défauts compris (aucune étiquette).",
-            "Seuils et choix de la méthode fondés sur les pièces mesurées de validation, rares.",
+            "Seuils fixés sur les pièces mesurées conformes de validation, rares.",
+            choice,
             "Un cycle sans signal valide n'a pas de score (colonne `unscored`), jamais un zéro.",
             "La signature des défauts est celle que le simulateur génère : ces chiffres ne "
             "disent rien d'une machine réelle.",
