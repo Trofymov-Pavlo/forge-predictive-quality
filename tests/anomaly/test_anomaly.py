@@ -1,5 +1,6 @@
 """Anomaly detection: protocol guards, detectors, thresholds, end to end on synthetic files."""
 
+import zlib
 from pathlib import Path
 
 import numpy as np
@@ -122,7 +123,7 @@ def _synthetic(index):
     """Noise; a `bad` file carries a 300 Hz tone, plus impacts."""
 
     def load(row):
-        rng = np.random.default_rng(abs(hash(row["file"])) % 2**32)
+        rng = np.random.default_rng(zlib.crc32(row["file"].encode()))
         signal = rng.normal(0, 100, (6000, 3)) + [0, 0, 1000]
         if row["label"] == "bad":
             signal += 400 * np.sin(2 * np.pi * 300 * np.arange(6000) / 2000)[:, None]
