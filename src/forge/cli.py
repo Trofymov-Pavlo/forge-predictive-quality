@@ -31,6 +31,7 @@ REGISTRARS: list[str] = [
     "forge.models.tabular",
     "forge.models.conformal",
     "forge.monitoring.drift",
+    "forge.datasets.cli",
 ]
 
 
