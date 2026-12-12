@@ -6,14 +6,15 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 
 ## État
 
-**En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui, sur données **simulées** :
+**En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui :
 
-- simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité ;
-- variables physiques « as-of » (signal, état machine, mesures retardées) ;
-- protocole d'évaluation (splits temporels, bootstrap par blocs, garde-fous anti-fuite) ;
-- baselines métier (SPC, pratique actuelle) et modèles Scikit-learn de métrologie virtuelle, comparés avec leurs intervalles.
+- **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole d'évaluation anti-fuite ;
+- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn, intervalles conformes, surveillance de la dérive ;
+- **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage.
 
-Pas encore là : 1D-CNN, intervalles conformes, détection d'anomalies sur données réelles, décision, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)).
+
+Pas encore là : 1D-CNN, usure NASA, décision, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
 
 ## Démarrage
 
@@ -36,6 +37,13 @@ uv run forge train tabular --config configs/train/tabular.yaml --out artifacts/r
 uv run forge report table artifacts/reports/tabular_demo.json   # tableau généré depuis le rapport
 ```
 
+Données réelles Bosch (environ 1 Go, CC-BY-4.0) et détection d'anomalies, quelques minutes après le téléchargement :
+
+```sh
+uv run forge datasets bosch download --dest data/external/bosch_cnc
+uv run forge train anomaly --config configs/train/anomaly_bosch.yaml
+```
+
 Extras optionnels : `--extra tf` (Keras/TensorFlow, C26), `--extra industrial` (OPC UA, C27). Marqueurs de tests : `slow` (entraînement long), `external` (données téléchargées ; échoue si elles manquent, jamais sauté).
 
 ## Ce que le projet démontre
@@ -54,6 +62,7 @@ Extras optionnels : `--extra tf` (Keras/TensorFlow, C26), `--extra industrial` (
 
 - [Vision et correspondance avec l'offre](docs/PRODUCT_BRIEF.md)
 - [Architecture et contrats de données](docs/ARCHITECTURE.md)
+- [Fiche des données Bosch](docs/data/BOSCH.md)
 - [Consignes pour Claude et les sous-agents](CLAUDE.md)
 
 ## Sources de données
