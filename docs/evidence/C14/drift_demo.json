@@ -1,0 +1,1602 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "91d7ec11c16da94d8d69e79898f53fb8ddf824e3926ffe8614267c0e1116173d",
+  "seed": 43,
+  "git_commit": "e9b9595e2ef97fb7d4e3e47e327b6037dbfe8506",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "drift",
+    "scenario_seed": 43,
+    "seeds": [
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52
+    ],
+    "monitor": {
+      "monitored": [
+        "power_mean_w",
+        "power_std_w",
+        "power_rms_w",
+        "power_peak_w",
+        "power_energy_kj",
+        "vib_mean_g",
+        "vib_std_g",
+        "vib_rms_g",
+        "vib_peak_g",
+        "vib_crest_factor",
+        "vib_kurtosis",
+        "vib_skewness",
+        "vib_dominant_hz",
+        "vib_centroid_hz",
+        "vib_band_rotation",
+        "vib_band_mid",
+        "vib_band_chatter",
+        "vib_band_high",
+        "coolant_temp_c",
+        "cycle_time_s"
+      ],
+      "window": 300,
+      "stride": 25,
+      "bins": 10,
+      "domain_window": 400,
+      "domain_stride": 100,
+      "reference_sample": 400,
+      "persist": 2,
+      "threshold_quantile": 0.99,
+      "threshold_margin": 1.25,
+      "ewma_limit_min": 4.0,
+      "cusum_limit_min": 9.0,
+      "quality_window": 100,
+      "quality_floor": 0.05,
+      "coverage": 0.9,
+      "coverage_window": 50,
+      "coverage_z": 3.5,
+      "min_reference": 50,
+      "min_residuals": 10,
+      "pending_limit": 2000,
+      "seed": 0
+    },
+    "calibration": "première moitié de la validation (sans dérive) de chaque exécution",
+    "false_alarm_exposure": "de la seconde moitié de la validation au début de la première dérive de la machine",
+    "bootstrap_blocks": "exécution (graine)",
+    "n_boot": 1000
+  },
+  "partitions": {
+    "train": {
+      "first_day": 0,
+      "days": 10,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 10,
+      "days": 4,
+      "start_local": "2026-10-29",
+      "start_utc": "2026-10-28T23:00:00+00:00",
+      "end_utc": "2026-11-01T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 14,
+      "days": 2,
+      "start_local": "2026-11-02",
+      "start_utc": "2026-11-01T23:00:00+00:00",
+      "end_utc": "2026-11-03T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 16,
+      "days": 4,
+      "start_local": "2026-11-04",
+      "start_utc": "2026-11-03T23:00:00+00:00",
+      "end_utc": "2026-11-07T23:00:00+00:00"
+    }
+  },
+  "metrics": {
+    "table": [
+      {
+        "dérive": "accelerated_wear",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 10,
+        "exécutions retenues surveillance": 0,
+        "déjà en état alerte au début (exclues)": 10,
+        "exécutions retenues alerte": 0
+      },
+      {
+        "dérive": "hardness_shift",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 3,
+        "exécutions retenues surveillance": 7,
+        "détection surveillance": 0.8571428571428571,
+        "IC 95 % détection surveillance": "[0.57 ; 1.00]",
+        "délai médian surveillance (min)": 1305.0183333333334,
+        "IC 95 % délai surveillance (min)": "[760 ; 2898]",
+        "délai médian surveillance (pièces)": 670.5,
+        "déjà en état alerte au début (exclues)": 3,
+        "exécutions retenues alerte": 7,
+        "détection alerte": 0.5714285714285714,
+        "IC 95 % détection alerte": "[0.14 ; 0.86]",
+        "délai médian alerte (min)": 1830.4415583333334,
+        "IC 95 % délai alerte (min)": "[450 ; 4157]",
+        "délai médian alerte (pièces)": 933.5
+      },
+      {
+        "dérive": "sensor_frozen",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 4,
+        "exécutions retenues surveillance": 6,
+        "détection surveillance": 1.0,
+        "IC 95 % détection surveillance": "[1.00 ; 1.00]",
+        "délai médian surveillance (min)": 365.25580833333333,
+        "IC 95 % délai surveillance (min)": "[365 ; 366]",
+        "délai médian surveillance (pièces)": 5.5,
+        "déjà en état alerte au début (exclues)": 1,
+        "exécutions retenues alerte": 9,
+        "détection alerte": 1.0,
+        "IC 95 % détection alerte": "[1.00 ; 1.00]",
+        "délai médian alerte (min)": 525.6398,
+        "IC 95 % délai alerte (min)": "[437 ; 842]",
+        "délai médian alerte (pièces)": 166.0
+      },
+      {
+        "dérive": "thermal_drift",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 4,
+        "exécutions retenues surveillance": 6,
+        "détection surveillance": 1.0,
+        "IC 95 % détection surveillance": "[1.00 ; 1.00]",
+        "délai médian surveillance (min)": 468.595625,
+        "IC 95 % délai surveillance (min)": "[413 ; 526]",
+        "délai médian surveillance (pièces)": 100.5,
+        "déjà en état alerte au début (exclues)": 4,
+        "exécutions retenues alerte": 6,
+        "détection alerte": 1.0,
+        "IC 95 % détection alerte": "[1.00 ; 1.00]",
+        "délai médian alerte (min)": 468.595625,
+        "IC 95 % délai alerte (min)": "[413 ; 784]",
+        "délai médian alerte (pièces)": 100.5
+      }
+    ],
+    "detection_table": [
+      {
+        "dérive": "accelerated_wear",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 10,
+        "exécutions retenues surveillance": 0,
+        "déjà en état alerte au début (exclues)": 10,
+        "exécutions retenues alerte": 0
+      },
+      {
+        "dérive": "hardness_shift",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 3,
+        "exécutions retenues surveillance": 7,
+        "détection surveillance": 0.8571428571428571,
+        "IC 95 % détection surveillance": "[0.57 ; 1.00]",
+        "délai médian surveillance (min)": 1305.0183333333334,
+        "IC 95 % délai surveillance (min)": "[760 ; 2898]",
+        "délai médian surveillance (pièces)": 670.5,
+        "déjà en état alerte au début (exclues)": 3,
+        "exécutions retenues alerte": 7,
+        "détection alerte": 0.5714285714285714,
+        "IC 95 % détection alerte": "[0.14 ; 0.86]",
+        "délai médian alerte (min)": 1830.4415583333334,
+        "IC 95 % délai alerte (min)": "[450 ; 4157]",
+        "délai médian alerte (pièces)": 933.5
+      },
+      {
+        "dérive": "sensor_frozen",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 4,
+        "exécutions retenues surveillance": 6,
+        "détection surveillance": 1.0,
+        "IC 95 % détection surveillance": "[1.00 ; 1.00]",
+        "délai médian surveillance (min)": 365.25580833333333,
+        "IC 95 % délai surveillance (min)": "[365 ; 366]",
+        "délai médian surveillance (pièces)": 5.5,
+        "déjà en état alerte au début (exclues)": 1,
+        "exécutions retenues alerte": 9,
+        "détection alerte": 1.0,
+        "IC 95 % détection alerte": "[1.00 ; 1.00]",
+        "délai médian alerte (min)": 525.6398,
+        "IC 95 % délai alerte (min)": "[437 ; 842]",
+        "délai médian alerte (pièces)": 166.0
+      },
+      {
+        "dérive": "thermal_drift",
+        "exécutions": 10,
+        "déjà en état surveillance au début (exclues)": 4,
+        "exécutions retenues surveillance": 6,
+        "détection surveillance": 1.0,
+        "IC 95 % détection surveillance": "[1.00 ; 1.00]",
+        "délai médian surveillance (min)": 468.595625,
+        "IC 95 % délai surveillance (min)": "[413 ; 526]",
+        "délai médian surveillance (pièces)": 100.5,
+        "déjà en état alerte au début (exclues)": 4,
+        "exécutions retenues alerte": 6,
+        "détection alerte": 1.0,
+        "IC 95 % détection alerte": "[1.00 ; 1.00]",
+        "délai médian alerte (min)": 468.595625,
+        "IC 95 % délai alerte (min)": "[413 ; 784]",
+        "délai médian alerte (pièces)": 100.5
+      }
+    ],
+    "false_alarm_table": [
+      {
+        "machine": "toutes machines",
+        "exécutions": 10,
+        "cycles sans dérive": 74287,
+        "épisodes surveillance": 135,
+        "épisodes / 1000 cycles (surveillance)": 1.817276239449702,
+        "IC 95 % (surveillance)": "[1.36 ; 2.32]",
+        "ARL0 surveillance (cycles)": 550.2740740740741,
+        "épisodes alerte": 100,
+        "épisodes / 1000 cycles (alerte)": 1.3461305477405199,
+        "IC 95 % (alerte)": "[0.98 ; 1.71]",
+        "ARL0 alerte (cycles)": 742.87
+      },
+      {
+        "machine": "M1",
+        "exécutions": 10,
+        "cycles sans dérive": 22769,
+        "épisodes surveillance": 43,
+        "épisodes / 1000 cycles (surveillance)": 1.8885326540471694,
+        "IC 95 % (surveillance)": "[1.27 ; 2.55]",
+        "ARL0 surveillance (cycles)": 529.5116279069767,
+        "épisodes alerte": 35,
+        "épisodes / 1000 cycles (alerte)": 1.5371777416663006,
+        "IC 95 % (alerte)": "[0.79 ; 2.33]",
+        "ARL0 alerte (cycles)": 650.5428571428571
+      },
+      {
+        "machine": "M2",
+        "exécutions": 10,
+        "cycles sans dérive": 13648,
+        "épisodes surveillance": 30,
+        "épisodes / 1000 cycles (surveillance)": 2.198124267291911,
+        "IC 95 % (surveillance)": "[0.95 ; 3.74]",
+        "ARL0 surveillance (cycles)": 454.93333333333334,
+        "épisodes alerte": 23,
+        "épisodes / 1000 cycles (alerte)": 1.6852286049237983,
+        "IC 95 % (alerte)": "[0.29 ; 3.37]",
+        "ARL0 alerte (cycles)": 593.3913043478261
+      },
+      {
+        "machine": "M3",
+        "exécutions": 10,
+        "cycles sans dérive": 37870,
+        "épisodes surveillance": 62,
+        "épisodes / 1000 cycles (surveillance)": 1.6371798257195669,
+        "IC 95 % (surveillance)": "[0.95 ; 2.38]",
+        "ARL0 surveillance (cycles)": 610.8064516129032,
+        "épisodes alerte": 42,
+        "épisodes / 1000 cycles (alerte)": 1.1090573012939,
+        "IC 95 % (alerte)": "[0.58 ; 1.69]",
+        "ARL0 alerte (cycles)": 901.6666666666666
+      }
+    ],
+    "first_indicator_table": [
+      {
+        "dérive": "hardness_shift",
+        "premiers indicateurs": "input_ks",
+        "exécutions": 2
+      },
+      {
+        "dérive": "hardness_shift",
+        "premiers indicateurs": "prediction_psi",
+        "exécutions": 2
+      },
+      {
+        "dérive": "hardness_shift",
+        "premiers indicateurs": "residual_ewma",
+        "exécutions": 2
+      },
+      {
+        "dérive": "sensor_frozen",
+        "premiers indicateurs": "data_quality",
+        "exécutions": 6
+      },
+      {
+        "dérive": "thermal_drift",
+        "premiers indicateurs": "input_ks",
+        "exécutions": 1
+      },
+      {
+        "dérive": "thermal_drift",
+        "premiers indicateurs": "residual_cusum",
+        "exécutions": 2
+      },
+      {
+        "dérive": "thermal_drift",
+        "premiers indicateurs": "residual_ewma",
+        "exécutions": 3
+      }
+    ],
+    "runs": [
+      {
+        "seed": 43,
+        "events": 21955,
+        "monitor_seconds": 105.07323337499997,
+        "thresholds": {
+          "M1": {
+            "input_psi": 3.4180693140663383,
+            "input_ks": 0.38038485091148905,
+            "prediction_psi": 3.4628629907958723,
+            "domain_auc": 0.9840660937500001,
+            "data_quality": 0.05,
+            "ewma_limit": 4.25,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.7996305729534567
+          },
+          "M2": {
+            "input_psi": 3.067900678768354,
+            "input_ks": 0.4481400670533766,
+            "prediction_psi": 1.121067377164405,
+            "domain_auc": 0.9254959375,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 12.5,
+            "interval_half_width_um": 2.761576161798997
+          },
+          "M3": {
+            "input_psi": 2.7830752622226056,
+            "input_ks": 0.40448065880876916,
+            "prediction_psi": 1.985184022050159,
+            "domain_auc": 0.8739518749999999,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.8169985570927616
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "events": 21963,
+        "monitor_seconds": 104.99574758300002,
+        "thresholds": {
+          "M1": {
+            "input_psi": 2.330681882856203,
+            "input_ks": 0.4067328785128109,
+            "prediction_psi": 1.6028979423479788,
+            "domain_auc": 0.9699159375,
+            "data_quality": 0.05,
+            "ewma_limit": 4.75,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.778165273503417
+          },
+          "M2": {
+            "input_psi": 2.8437546975594534,
+            "input_ks": 0.3410322522452344,
+            "prediction_psi": 2.3655234192181425,
+            "domain_auc": 0.9380307812500001,
+            "data_quality": 0.05,
+            "ewma_limit": 6.0,
+            "cusum_limit": 17.5,
+            "interval_half_width_um": 3.35991409665556
+          },
+          "M3": {
+            "input_psi": 2.308135720805299,
+            "input_ks": 0.4141288486162861,
+            "prediction_psi": 2.775127855543821,
+            "domain_auc": 0.93365,
+            "data_quality": 0.05,
+            "ewma_limit": 4.5,
+            "cusum_limit": 13.5,
+            "interval_half_width_um": 2.7929511759487076
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "events": 21997,
+        "monitor_seconds": 105.25830020799992,
+        "thresholds": {
+          "M1": {
+            "input_psi": 3.9904039668152946,
+            "input_ks": 0.44036521550662766,
+            "prediction_psi": 2.275224161757354,
+            "domain_auc": 1.0345737499999998,
+            "data_quality": 0.05,
+            "ewma_limit": 4.5,
+            "cusum_limit": 11.5,
+            "interval_half_width_um": 2.5721807387720896
+          },
+          "M2": {
+            "input_psi": 4.603702155339274,
+            "input_ks": 0.48772888930495856,
+            "prediction_psi": 2.2621849734908994,
+            "domain_auc": 1.0113890625000002,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 14.0,
+            "interval_half_width_um": 2.809392479084294
+          },
+          "M3": {
+            "input_psi": 3.061798483258742,
+            "input_ks": 0.3710403931871682,
+            "prediction_psi": 2.0100351489641817,
+            "domain_auc": 0.934865,
+            "data_quality": 0.05,
+            "ewma_limit": 5.5,
+            "cusum_limit": 11.0,
+            "interval_half_width_um": 3.209284581287755
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "events": 21943,
+        "monitor_seconds": 106.51236591700001,
+        "thresholds": {
+          "M1": {
+            "input_psi": 4.122371320576677,
+            "input_ks": 0.4601965462394911,
+            "prediction_psi": 3.5091230141369048,
+            "domain_auc": 0.9589679687500001,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.7312237889521063
+          },
+          "M2": {
+            "input_psi": 3.044975553810185,
+            "input_ks": 0.35708792048929655,
+            "prediction_psi": 3.7868888841575252,
+            "domain_auc": 1.0272142187500002,
+            "data_quality": 0.05,
+            "ewma_limit": 4.25,
+            "cusum_limit": 9.5,
+            "interval_half_width_um": 3.0831883503310165
+          },
+          "M3": {
+            "input_psi": 4.2876574799199565,
+            "input_ks": 0.5113235423833465,
+            "prediction_psi": 1.4129732949241578,
+            "domain_auc": 0.8948425000000001,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.750789432375391
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "events": 22021,
+        "monitor_seconds": 90.38562445799994,
+        "thresholds": {
+          "M1": {
+            "input_psi": 4.141266992513462,
+            "input_ks": 0.5896895575477308,
+            "prediction_psi": 4.115722084637298,
+            "domain_auc": 1.0304420312500002,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.3396890243900175
+          },
+          "M2": {
+            "input_psi": 2.829123950254693,
+            "input_ks": 0.30852861458101816,
+            "prediction_psi": 3.2473661041974573,
+            "domain_auc": 1.042033125,
+            "data_quality": 0.05,
+            "ewma_limit": 4.75,
+            "cusum_limit": 17.5,
+            "interval_half_width_um": 3.042486490757019
+          },
+          "M3": {
+            "input_psi": 2.3351819422138136,
+            "input_ks": 0.26733655256518346,
+            "prediction_psi": 2.892546818290129,
+            "domain_auc": 1.0281868749999998,
+            "data_quality": 0.05,
+            "ewma_limit": 5.0,
+            "cusum_limit": 9.5,
+            "interval_half_width_um": 2.5423555802758404
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "events": 21962,
+        "monitor_seconds": 87.67667358400013,
+        "thresholds": {
+          "M1": {
+            "input_psi": 3.920195741068639,
+            "input_ks": 0.42243230909910334,
+            "prediction_psi": 2.180126000751363,
+            "domain_auc": 0.99427296875,
+            "data_quality": 0.05,
+            "ewma_limit": 6.0,
+            "cusum_limit": 13.0,
+            "interval_half_width_um": 2.921031668006525
+          },
+          "M2": {
+            "input_psi": 5.01832580382499,
+            "input_ks": 0.5705293270189805,
+            "prediction_psi": 5.207985221662669,
+            "domain_auc": 1.07045984375,
+            "data_quality": 0.05,
+            "ewma_limit": 6.25,
+            "cusum_limit": 13.0,
+            "interval_half_width_um": 2.66613274813963
+          },
+          "M3": {
+            "input_psi": 4.485943996717175,
+            "input_ks": 0.6186501103752758,
+            "prediction_psi": 3.151964647737863,
+            "domain_auc": 1.0276043750000001,
+            "data_quality": 0.05,
+            "ewma_limit": 5.5,
+            "cusum_limit": 20.0,
+            "interval_half_width_um": 3.088625812239305
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "events": 21931,
+        "monitor_seconds": 86.89349229200002,
+        "thresholds": {
+          "M1": {
+            "input_psi": 2.1124961685513095,
+            "input_ks": 0.34835455669298443,
+            "prediction_psi": 2.5220654290071765,
+            "domain_auc": 0.9336678125,
+            "data_quality": 0.05,
+            "ewma_limit": 4.25,
+            "cusum_limit": 10.0,
+            "interval_half_width_um": 2.6512405602959257
+          },
+          "M2": {
+            "input_psi": 4.766993985293971,
+            "input_ks": 0.46769969294411157,
+            "prediction_psi": 2.8815157658880795,
+            "domain_auc": 0.94659765625,
+            "data_quality": 0.05,
+            "ewma_limit": 6.0,
+            "cusum_limit": 20.0,
+            "interval_half_width_um": 3.3430310672859833
+          },
+          "M3": {
+            "input_psi": 3.471112111572686,
+            "input_ks": 0.5243309369202227,
+            "prediction_psi": 4.2822192555702685,
+            "domain_auc": 1.0611606249999999,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.7123501814171975
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "events": 21938,
+        "monitor_seconds": 86.39470208299986,
+        "thresholds": {
+          "M1": {
+            "input_psi": 1.515443008087689,
+            "input_ks": 0.3261100009990781,
+            "prediction_psi": 1.5063175922835457,
+            "domain_auc": 0.9239765625,
+            "data_quality": 0.05,
+            "ewma_limit": 4.25,
+            "cusum_limit": 12.0,
+            "interval_half_width_um": 2.7816931428589946
+          },
+          "M2": {
+            "input_psi": 3.6362966557550527,
+            "input_ks": 0.29406168020009776,
+            "prediction_psi": 1.929542468478585,
+            "domain_auc": 0.92284125,
+            "data_quality": 0.05,
+            "ewma_limit": 5.0,
+            "cusum_limit": 10.0,
+            "interval_half_width_um": 2.6584164104941896
+          },
+          "M3": {
+            "input_psi": 2.349453969523404,
+            "input_ks": 0.3816238930056027,
+            "prediction_psi": 5.255377208351594,
+            "domain_auc": 1.0514975,
+            "data_quality": 0.05,
+            "ewma_limit": 5.25,
+            "cusum_limit": 19.5,
+            "interval_half_width_um": 2.7137052048549846
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "events": 21983,
+        "monitor_seconds": 35.46160895799994,
+        "thresholds": {
+          "M1": {
+            "input_psi": 3.479250272214298,
+            "input_ks": 0.5238731776929079,
+            "prediction_psi": 3.369193470759231,
+            "domain_auc": 0.9770128124999999,
+            "data_quality": 0.05,
+            "ewma_limit": 4.5,
+            "cusum_limit": 15.5,
+            "interval_half_width_um": 2.4503218782191816
+          },
+          "M2": {
+            "input_psi": 4.024212355579553,
+            "input_ks": 0.5173836391619897,
+            "prediction_psi": 3.32751234390402,
+            "domain_auc": 0.9555771875000001,
+            "data_quality": 0.05,
+            "ewma_limit": 4.0,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.415688998632283
+          },
+          "M3": {
+            "input_psi": 2.865166664981642,
+            "input_ks": 0.3520590572033899,
+            "prediction_psi": 5.528199573776915,
+            "domain_auc": 1.0415506250000002,
+            "data_quality": 0.05,
+            "ewma_limit": 5.25,
+            "cusum_limit": 14.5,
+            "interval_half_width_um": 3.01671008411515
+          }
+        }
+      },
+      {
+        "seed": 52,
+        "events": 21976,
+        "monitor_seconds": 31.27227874999994,
+        "thresholds": {
+          "M1": {
+            "input_psi": 2.0985886004190086,
+            "input_ks": 0.3478430989755671,
+            "prediction_psi": 3.318212177059712,
+            "domain_auc": 0.9134626562499999,
+            "data_quality": 0.05,
+            "ewma_limit": 4.75,
+            "cusum_limit": 9.5,
+            "interval_half_width_um": 2.6526773342134233
+          },
+          "M2": {
+            "input_psi": 2.6436538681071706,
+            "input_ks": 0.41652316112668536,
+            "prediction_psi": 3.4758233140381503,
+            "domain_auc": 1.0091584375,
+            "data_quality": 0.05,
+            "ewma_limit": 4.75,
+            "cusum_limit": 11.5,
+            "interval_half_width_um": 2.834529603956257
+          },
+          "M3": {
+            "input_psi": 1.906883033763992,
+            "input_ks": 0.2890375968326236,
+            "prediction_psi": 2.379075850030693,
+            "domain_auc": 0.9235993750000001,
+            "data_quality": 0.05,
+            "ewma_limit": 4.25,
+            "cusum_limit": 9.0,
+            "interval_half_width_um": 2.5884540375275766
+          }
+        }
+      }
+    ],
+    "detections": [
+      {
+        "seed": 43,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 365.75278333333335,
+        "delay_surveillance_parts": 6,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 841.6909166666667,
+        "delay_alert_parts": 460,
+        "first_reasons_alert": "input_psi+domain_auc+data_quality"
+      },
+      {
+        "seed": 43,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 43,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 760.4871666666667,
+        "delay_surveillance_parts": 360,
+        "first_reasons_surveillance": "prediction_psi",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 1835.5076333333334,
+        "delay_alert_parts": 929,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 43,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 453.86949999999996,
+        "delay_surveillance_parts": 87,
+        "first_reasons_surveillance": "residual_ewma",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 453.86949999999996,
+        "delay_alert_parts": 87,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 44,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 438.49665,
+        "delay_alert_parts": 78,
+        "first_reasons_alert": "residual_cusum+data_quality"
+      },
+      {
+        "seed": 44,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 44,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 2509.2680833333334,
+        "delay_surveillance_parts": 1598,
+        "first_reasons_surveillance": "input_ks",
+        "preexisting_alert": false,
+        "detected_alert": false,
+        "onset_alert": false
+      },
+      {
+        "seed": 44,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 45,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 365.75748333333337,
+        "delay_surveillance_parts": 6,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 1118.4709666666668,
+        "delay_alert_parts": 714,
+        "first_reasons_alert": "input_psi+prediction_psi+residual_ewma+data_quality"
+      },
+      {
+        "seed": 45,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 45,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 1825.3754833333332,
+        "delay_surveillance_parts": 938,
+        "first_reasons_surveillance": "residual_ewma",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 1825.3754833333332,
+        "delay_alert_parts": 938,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 45,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 483.32175,
+        "delay_surveillance_parts": 114,
+        "first_reasons_surveillance": "residual_cusum",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 483.32175,
+        "delay_alert_parts": 114,
+        "first_reasons_alert": "residual_cusum"
+      },
+      {
+        "seed": 46,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 365.75155,
+        "delay_surveillance_parts": 6,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 487.12525,
+        "delay_alert_parts": 127,
+        "first_reasons_alert": "input_ks+residual_ewma+residual_cusum+data_quality"
+      },
+      {
+        "seed": 46,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 46,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 46,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 407.1683333333333,
+        "delay_surveillance_parts": 42,
+        "first_reasons_surveillance": "residual_ewma",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 407.1683333333333,
+        "delay_alert_parts": 42,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 47,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 47,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 47,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 449.68264999999997,
+        "delay_surveillance_parts": 89,
+        "first_reasons_surveillance": "residual_ewma",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 449.68264999999997,
+        "delay_alert_parts": 89,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 47,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 48,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 364.76006666666666,
+        "delay_surveillance_parts": 5,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 1228.6747,
+        "delay_alert_parts": 822,
+        "first_reasons_alert": "input_psi+residual_ewma+residual_cusum+data_quality"
+      },
+      {
+        "seed": 48,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 48,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": false,
+        "onset_surveillance": false,
+        "preexisting_alert": false,
+        "detected_alert": false,
+        "onset_alert": false
+      },
+      {
+        "seed": 48,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 49,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 525.6398,
+        "delay_alert_parts": 166,
+        "first_reasons_alert": "input_psi+domain_auc+data_quality"
+      },
+      {
+        "seed": 49,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 49,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 3287.5396499999997,
+        "delay_surveillance_parts": 1871,
+        "first_reasons_surveillance": "input_ks",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 4156.989033333333,
+        "delay_alert_parts": 2696,
+        "first_reasons_alert": "residual_cusum"
+      },
+      {
+        "seed": 49,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 418.43185,
+        "delay_surveillance_parts": 54,
+        "first_reasons_surveillance": "residual_ewma",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 418.43185,
+        "delay_alert_parts": 54,
+        "first_reasons_alert": "residual_ewma"
+      },
+      {
+        "seed": 50,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 416.82696666666664,
+        "delay_alert_parts": 55,
+        "first_reasons_alert": "input_psi+residual_cusum+data_quality"
+      },
+      {
+        "seed": 50,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 50,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 784.6611833333334,
+        "delay_surveillance_parts": 403,
+        "first_reasons_surveillance": "prediction_psi",
+        "preexisting_alert": false,
+        "detected_alert": false,
+        "onset_alert": false
+      },
+      {
+        "seed": 50,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 543.9287333333333,
+        "delay_surveillance_parts": 162,
+        "first_reasons_surveillance": "input_ks",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 1059.3257333333333,
+        "delay_alert_parts": 594,
+        "first_reasons_alert": "input_psi+input_ks+residual_ewma"
+      },
+      {
+        "seed": 51,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 364.7478,
+        "delay_surveillance_parts": 5,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 437.02521666666667,
+        "delay_alert_parts": 77,
+        "first_reasons_alert": "residual_cusum+data_quality"
+      },
+      {
+        "seed": 51,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 51,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 51,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 508.37778333333335,
+        "delay_surveillance_parts": 137,
+        "first_reasons_surveillance": "residual_cusum",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 508.37778333333335,
+        "delay_alert_parts": 137,
+        "first_reasons_alert": "residual_cusum"
+      },
+      {
+        "seed": 52,
+        "machine_id": "M1",
+        "type": "sensor_frozen",
+        "start_utc": "2026-11-02T23:00:00+00:00",
+        "signal_fault": true,
+        "preexisting_surveillance": false,
+        "detected_surveillance": true,
+        "onset_surveillance": true,
+        "delay_surveillance_min": 364.748,
+        "delay_surveillance_parts": 5,
+        "first_reasons_surveillance": "data_quality",
+        "preexisting_alert": false,
+        "detected_alert": true,
+        "onset_alert": true,
+        "delay_alert_min": 530.4011333333333,
+        "delay_alert_parts": 169,
+        "first_reasons_alert": "input_psi+input_ks+domain_auc+data_quality"
+      },
+      {
+        "seed": 52,
+        "machine_id": "M1",
+        "type": "accelerated_wear",
+        "start_utc": "2026-11-03T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 52,
+        "machine_id": "M2",
+        "type": "hardness_shift",
+        "start_utc": "2026-11-01T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      },
+      {
+        "seed": 52,
+        "machine_id": "M3",
+        "type": "thermal_drift",
+        "start_utc": "2026-11-04T23:00:00+00:00",
+        "signal_fault": false,
+        "preexisting_surveillance": true,
+        "detected_surveillance": true,
+        "onset_surveillance": false,
+        "preexisting_alert": true,
+        "detected_alert": true,
+        "onset_alert": false
+      }
+    ],
+    "exposures": [
+      {
+        "seed": 43,
+        "machine_id": "M1",
+        "exposure_cycles": 2281,
+        "episodes_surveillance": 3,
+        "episodes_alert": 3
+      },
+      {
+        "seed": 43,
+        "machine_id": "M2",
+        "exposure_cycles": 1366,
+        "episodes_surveillance": 2,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 43,
+        "machine_id": "M3",
+        "exposure_cycles": 3792,
+        "episodes_surveillance": 10,
+        "episodes_alert": 7
+      },
+      {
+        "seed": 44,
+        "machine_id": "M1",
+        "exposure_cycles": 2273,
+        "episodes_surveillance": 4,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 44,
+        "machine_id": "M2",
+        "exposure_cycles": 1366,
+        "episodes_surveillance": 2,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 44,
+        "machine_id": "M3",
+        "exposure_cycles": 3801,
+        "episodes_surveillance": 10,
+        "episodes_alert": 10
+      },
+      {
+        "seed": 45,
+        "machine_id": "M1",
+        "exposure_cycles": 2283,
+        "episodes_surveillance": 10,
+        "episodes_alert": 10
+      },
+      {
+        "seed": 45,
+        "machine_id": "M2",
+        "exposure_cycles": 1352,
+        "episodes_surveillance": 3,
+        "episodes_alert": 1
+      },
+      {
+        "seed": 45,
+        "machine_id": "M3",
+        "exposure_cycles": 3798,
+        "episodes_surveillance": 1,
+        "episodes_alert": 1
+      },
+      {
+        "seed": 46,
+        "machine_id": "M1",
+        "exposure_cycles": 2286,
+        "episodes_surveillance": 3,
+        "episodes_alert": 2
+      },
+      {
+        "seed": 46,
+        "machine_id": "M2",
+        "exposure_cycles": 1356,
+        "episodes_surveillance": 10,
+        "episodes_alert": 10
+      },
+      {
+        "seed": 46,
+        "machine_id": "M3",
+        "exposure_cycles": 3771,
+        "episodes_surveillance": 14,
+        "episodes_alert": 6
+      },
+      {
+        "seed": 47,
+        "machine_id": "M1",
+        "exposure_cycles": 2285,
+        "episodes_surveillance": 6,
+        "episodes_alert": 6
+      },
+      {
+        "seed": 47,
+        "machine_id": "M2",
+        "exposure_cycles": 1371,
+        "episodes_surveillance": 1,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 47,
+        "machine_id": "M3",
+        "exposure_cycles": 3794,
+        "episodes_surveillance": 5,
+        "episodes_alert": 3
+      },
+      {
+        "seed": 48,
+        "machine_id": "M1",
+        "exposure_cycles": 2264,
+        "episodes_surveillance": 2,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 48,
+        "machine_id": "M2",
+        "exposure_cycles": 1376,
+        "episodes_surveillance": 0,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 48,
+        "machine_id": "M3",
+        "exposure_cycles": 3772,
+        "episodes_surveillance": 1,
+        "episodes_alert": 1
+      },
+      {
+        "seed": 49,
+        "machine_id": "M1",
+        "exposure_cycles": 2261,
+        "episodes_surveillance": 6,
+        "episodes_alert": 6
+      },
+      {
+        "seed": 49,
+        "machine_id": "M2",
+        "exposure_cycles": 1370,
+        "episodes_surveillance": 0,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 49,
+        "machine_id": "M3",
+        "exposure_cycles": 3754,
+        "episodes_surveillance": 10,
+        "episodes_alert": 9
+      },
+      {
+        "seed": 50,
+        "machine_id": "M1",
+        "exposure_cycles": 2288,
+        "episodes_surveillance": 1,
+        "episodes_alert": 1
+      },
+      {
+        "seed": 50,
+        "machine_id": "M2",
+        "exposure_cycles": 1357,
+        "episodes_surveillance": 4,
+        "episodes_alert": 4
+      },
+      {
+        "seed": 50,
+        "machine_id": "M3",
+        "exposure_cycles": 3799,
+        "episodes_surveillance": 5,
+        "episodes_alert": 3
+      },
+      {
+        "seed": 51,
+        "machine_id": "M1",
+        "exposure_cycles": 2282,
+        "episodes_surveillance": 3,
+        "episodes_alert": 3
+      },
+      {
+        "seed": 51,
+        "machine_id": "M2",
+        "exposure_cycles": 1371,
+        "episodes_surveillance": 7,
+        "episodes_alert": 7
+      },
+      {
+        "seed": 51,
+        "machine_id": "M3",
+        "exposure_cycles": 3787,
+        "episodes_surveillance": 2,
+        "episodes_alert": 0
+      },
+      {
+        "seed": 52,
+        "machine_id": "M1",
+        "exposure_cycles": 2266,
+        "episodes_surveillance": 5,
+        "episodes_alert": 4
+      },
+      {
+        "seed": 52,
+        "machine_id": "M2",
+        "exposure_cycles": 1363,
+        "episodes_surveillance": 1,
+        "episodes_alert": 1
+      },
+      {
+        "seed": 52,
+        "machine_id": "M3",
+        "exposure_cycles": 3802,
+        "episodes_surveillance": 4,
+        "episodes_alert": 2
+      }
+    ],
+    "drifts": [
+      {
+        "type": "hardness_shift",
+        "machine_id": "M2",
+        "start_day": 14,
+        "end_day": null,
+        "intensity": 2.0,
+        "start_utc": "2026-11-01T23:00:00+00:00"
+      },
+      {
+        "type": "accelerated_wear",
+        "machine_id": "M1",
+        "start_day": 16,
+        "end_day": null,
+        "intensity": 1.5,
+        "start_utc": "2026-11-03T23:00:00+00:00"
+      },
+      {
+        "type": "thermal_drift",
+        "machine_id": "M3",
+        "start_day": 17,
+        "end_day": null,
+        "intensity": 1.0,
+        "start_utc": "2026-11-04T23:00:00+00:00"
+      },
+      {
+        "type": "sensor_frozen",
+        "machine_id": "M1",
+        "start_day": 15,
+        "end_day": 16,
+        "intensity": 1.0,
+        "start_utc": "2026-11-02T23:00:00+00:00"
+      }
+    ],
+    "elapsed_seconds": 382.30600208300007
+  },
+  "limitations": [
+    "Évaluation sur le simulateur (SIM) : les dérives sont injectées, leurs débuts connus.",
+    "10 exécutions : intervalles bootstrap par exécution, indicatifs ; chaque dérive n'apparaît qu'une fois par exécution.",
+    "Seuils fixés sur la première moitié de la validation de chaque exécution, jamais sur les dérives évaluées ; tailles de fenêtres et persistance fixées a priori.",
+    "Fausses alertes mesurées sur peu de cycles hors dérive : l'ARL0 est une borne inférieure quand aucune fausse alerte n'est observée.",
+    "Le délai en minutes compte aussi les heures sans production (nuits, dimanches).",
+    "Les alertes EWMA/CUSUM restent enclenchées tant que les résidus n'ont pas retrouvé leur niveau (aucun acquittement opérateur, aucune remise à zéro) : beaucoup d'exécutions sont déjà en alerte au début d'une dérive ; elles sont écartées des délais, qui ne décrivent donc qu'un sous-ensemble des exécutions.",
+    "La remise à zéro après alarme (convention de C09, alarme gardée une fenêtre de couverture) a été essayée sur les deux graines de développement : le temps en alerte augmentait, les cartes se redéclenchant ; variante écartée.",
+    "Dans `drift`, l'usure accélérée de M1 commence quand le capteur figé de M1 se termine : le moniteur est déjà en alerte, elle n'est pas évaluable ici.",
+    "Les résidus du modèle se dégradent avant toute dérive injectée (écart-type de validation et calibration au-dessus de celui de train) : ces alertes de modèle comptent comme fausses alertes, faute de dérive de procédé connue.",
+    "Seuils, fenêtres et la liste des variables (sans `material_hrc_cert`, constante par lot) fixés sur des flux synthétiques et deux graines de développement (graine du scénario + 1000), jamais sur les graines évaluées.",
+    "Un capteur figé est un défaut d'acquisition : il peut lever `data_quality` sans dérive de procédé."
+  ],
+  "created_at": "2026-12-12T21:12:30.759308Z"
+}
