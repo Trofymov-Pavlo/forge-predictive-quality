@@ -1,0 +1,24 @@
+# Décision sous coûts (C16). Source SIM. Les modèles sont appris sur l'exécution `history` ;
+# les paramètres des politiques sont réglés sur `tuning`, jamais sur les graines d'évaluation.
+# Les coûts sont HYPOTHÉTIQUES (configs/costs.yaml) et ne sont pas réglés.
+history: data/sim/demo                       # forge sim generate + forge ingest
+train_config: configs/train/tabular.yaml
+costs: configs/costs.yaml
+tuning:
+  scenario: configs/scenarios/demo.yaml      # sans dérive injectée
+  seeds: [1001, 1002, 1003]
+  passes: 2                                  # descente par coordonnée, ordre de la grille
+evaluation:
+  first_seed: 2001                           # graines 2001, 2002, ...
+n_boot: 1000
+forge_start: {}                              # valeurs par défaut de DecisionParams
+forge_grid:
+  inspect_risk: [0.002, 0.005, 0.01, 0.03, 0.1]
+  change_risk: [0.05, 0.1, 0.2, 0.4, null]
+  correction_threshold_um: [2.0, 3.0, 4.0, 6.0, null]
+  horizon_parts: [0, 25, 100]
+  anomaly_persist: [0, 1, 2, 4]
+  max_tool_life: [200, 250, 300, 350, 450]
+tool_life_grid: [150, 200, 250, 300, 350, 400]   # P0 réglée, avec et sans contrôle à 100 %
+spc_limit_grid: [2.0, 2.5, 3.0, 3.5, 4.0, 5.0]   # P1 : multiplicateur L de la carte EWMA
+sensitivity_multipliers: [0.0, 0.02, 0.05, 0.1, 0.2, 0.5, 1.0, 2.0, 5.0, 10.0]
