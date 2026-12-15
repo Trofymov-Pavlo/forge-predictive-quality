@@ -22,7 +22,7 @@ from forge.sim.line import LineSimulator, run, split_bounds
 
 
 @pytest.fixture(scope="module")
-def bundle(tmp_path_factory):
+def bundle_path(tmp_path_factory):
     base = tmp_path_factory.mktemp("serving")
     scenario = base / "scenario.yaml"
     scenario.write_text(yaml.safe_dump(scenario_data("serving", 4, 4, 5)))
@@ -41,7 +41,12 @@ def bundle(tmp_path_factory):
             }
         )
     )
-    return Bundle.load(train(config))
+    return train(config)
+
+
+@pytest.fixture(scope="module")
+def bundle(bundle_path):
+    return Bundle.load(bundle_path)
 
 
 @pytest.fixture

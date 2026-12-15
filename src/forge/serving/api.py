@@ -20,6 +20,7 @@ from threadpoolctl import ThreadpoolController, threadpool_limits
 from forge.decision.policy import DecisionRecord, decide
 from forge.decision.runs import ForgePolicy
 from forge.registry import Bundle, current_bundle
+from forge.serving.replay import ReplayStream
 from forge.serving.schema import Acknowledgement, Cycle, Event, Measurement
 from forge.sim.line import CycleOutput
 
@@ -40,25 +41,65 @@ class Audit:
         self.lock = Lock()
         self.db = None
 
+    def connect(self):
+        if self.db is None:
+            self.path.parent.mkdir(parents=True, exist_ok=True)
+            self.db = sqlite3.connect(self.path, check_same_thread=False)
+            self.db.executescript("""
+                PRAGMA journal_mode=WAL;
+                CREATE TABLE IF NOT EXISTS audit (
+                    id INTEGER PRIMARY KEY, ts TEXT DEFAULT CURRENT_TIMESTAMP,
+                    session TEXT NOT NULL, bundle_id TEXT, method TEXT, path TEXT,
+                    status INTEGER, body TEXT, response TEXT
+                );
+                CREATE INDEX IF NOT EXISTS audit_path ON audit(path);
+                CREATE TABLE IF NOT EXISTS replay (
+                    run_id TEXT, seq INTEGER, entry INTEGER REFERENCES audit(id), PRIMARY KEY(run_id,seq)
+                );
+                CREATE TRIGGER IF NOT EXISTS immutable_update BEFORE UPDATE ON audit
+                BEGIN SELECT RAISE(ABORT, 'append only'); END;
+                CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON audit
+                BEGIN SELECT RAISE(ABORT, 'append only'); END;
+            """)
+
+    def history(self, run_id):
+        with self.lock:
+            self.connect()
+            cursor = self.db.execute(
+                """
+                SELECT seq,bundle_id,path,body,response FROM replay JOIN audit ON audit.id=replay.entry
+                WHERE run_id=? ORDER BY seq""",
+                (run_id,),
+            )
+        yield from cursor
+
+    def acknowledgements(self, run_id):
+        with self.lock:
+            self.connect()
+            rows = self.db.execute(
+                """
+                SELECT a.response FROM audit a JOIN audit c
+                ON a.path='/v1/decisions/' || json_extract(c.response,'$.decision_id') || '/ack'
+                JOIN replay r ON r.entry=c.id
+                WHERE r.run_id=? AND a.method='POST' AND a.status=200""",
+                (run_id,),
+            )
+            return [json.loads(row[0]) for row in rows]
+
+    def lookup(self, run_id, position):
+        with self.lock:
+            return self.db.execute(
+                """
+                SELECT path,body,response FROM replay JOIN audit ON audit.id=replay.entry
+                WHERE run_id=? AND seq=?""",
+                (run_id, position),
+            ).fetchone()
+
     def append(self, request, status, result):
         with self.lock:
-            if self.db is None:
-                self.path.parent.mkdir(parents=True, exist_ok=True)
-                self.db = sqlite3.connect(self.path, check_same_thread=False)
-                self.db.executescript("""
-                    PRAGMA journal_mode=WAL;
-                    CREATE TABLE IF NOT EXISTS audit (
-                        id INTEGER PRIMARY KEY, ts TEXT DEFAULT CURRENT_TIMESTAMP,
-                        session TEXT NOT NULL, bundle_id TEXT, method TEXT, path TEXT,
-                        status INTEGER, body TEXT, response TEXT
-                    );
-                    CREATE TRIGGER IF NOT EXISTS immutable_update BEFORE UPDATE ON audit
-                    BEGIN SELECT RAISE(ABORT, 'append only'); END;
-                    CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON audit
-                    BEGIN SELECT RAISE(ABORT, 'append only'); END;
-                """)
+            self.connect()
             with self.db:
-                self.db.execute(
+                cursor = self.db.execute(
                     "INSERT INTO audit(session,bundle_id,method,path,status,body,response) VALUES(?,?,?,?,?,?,?)",
                     (
                         self.session,
@@ -70,6 +111,12 @@ class Audit:
                         json.dumps(result, allow_nan=False),
                     ),
                 )
+
+                if status == 200 and result is not None and hasattr(request.state, "replay"):
+                    self.db.execute(
+                        "INSERT INTO replay VALUES(?,?,?)",
+                        (*request.state.replay, cursor.lastrowid),
+                    )
 
     def close(self):
         if self.db:
@@ -128,7 +175,7 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
     cycles = {}
     parts = set()
     decisions = set()
-    acknowledged = set()
+    acknowledged = {}
 
     @asynccontextmanager
     async def lifespan(app):
@@ -150,7 +197,12 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
         request.state.body = (await request.body()).decode("utf-8", errors="replace")
         request.state.logged = False
         try:
-            response = await call_next(request)
+            if "x-forge-run" in request.headers and bundle:
+                response = await replay.dispatch(request, call_next)
+            elif replay.run_id and request.method == "POST" and request.url.path in replay.routes:
+                response = JSONResponse({"detail": "rejeu actif"}, 409)
+            else:
+                response = await call_next(request)
         except Exception:
             audit.append(request, 500, None)
             raise
@@ -171,7 +223,11 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
         )
 
     def log_success(request, result):
+        if getattr(request.state, "restoring", False):
+            return
         audit.append(request, 200, result)
+        if hasattr(request.state, "replay"):
+            replay.position += 1
         request.state.logged = True
 
     def require_model():
@@ -223,7 +279,7 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
                 row = item.model_dump()
                 machine.run.record_event(row)
                 machine.run.stream.on_event(row)
-                log_success(request, None)
+                log_success(request, {"event_id": item.event_id, "bundle_id": bundle_id})
             machine.commit(item.ts, 2, item.event_id)
             return {"event_id": item.event_id, "bundle_id": bundle_id}
 
@@ -241,7 +297,9 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
                 row = item.model_dump()
                 machine.run.record_measurement(ref[0], row)
                 machine.run.stream.on_measurement(row)
-                log_success(request, None)
+                log_success(
+                    request, {"measurement_id": item.measurement_id, "bundle_id": bundle_id}
+                )
             machine.commit(item.measured_ts, 0, item.measurement_id)
             return {"measurement_id": item.measurement_id, "bundle_id": bundle_id}
 
@@ -270,7 +328,8 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
                     record = DecisionRecord.build(
                         context, decide(context, bundle.params), bundle_id
                     )
-                    decision_id = uuid4().hex
+                    saved = getattr(request.state, "saved", None)
+                    decision_id = saved["decision_id"] if saved else uuid4().hex
                     result = Prediction(
                         decision_id=decision_id,
                         bundle_id=bundle_id,
@@ -310,9 +369,20 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
                 **item.model_dump(),
             }
             log_success(request, result)
-            acknowledged.add(decision_id)
+            acknowledged[decision_id] = result
             return result
 
+    @service.get(
+        "/v1/decisions/{decision_id}/ack", responses={404: {"description": "Décision inconnue"}}
+    )
+    def acknowledgement(decision_id: str):
+        require_model()
+        with index_lock:
+            if decision_id not in decisions:
+                raise HTTPException(404, "décision inconnue")
+            return acknowledged.get(decision_id, {"decision_id": decision_id, "accepted": None})
+
+    replay = ReplayStream(audit, cycle, event, measurement, acknowledged)
     return service
 
 

@@ -18,6 +18,7 @@ Les voies utilisent les fréquences du scénario actif. Une voie absente ou null
 | `POST /v1/measurements` | Measurement | objet | 200, 503, 409, 422 |
 | `POST /v1/cycles` | Cycle | Prediction | 200, 503, 409, 422 |
 | `POST /v1/decisions/{decision_id}/ack` | Acknowledgement | objet | 200, 503, 409, 404, 422 |
+| `GET /v1/decisions/{decision_id}/ack` | — | objet | 200, 503, 404, 422 |
 
 Une requête invalide reçoit 422, un conflit d’ordre ou un doublon 409, une décision inconnue 404 et un modèle indisponible 503.
 

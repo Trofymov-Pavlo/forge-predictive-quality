@@ -36,6 +36,7 @@ REGISTRARS: list[str] = [
     "forge.anomaly.cli",
     "forge.decision.evaluate",
     "forge.registry.cli",
+    "forge.replay.cli",
 ]
 
 
