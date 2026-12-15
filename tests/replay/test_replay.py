@@ -5,7 +5,7 @@ import sqlite3
 import subprocess
 import sys
 import time
-from contextlib import contextmanager
+from contextlib import ExitStack, contextmanager
 
 import httpx
 import pandas as pd
@@ -78,31 +78,28 @@ def test_closed_loop_restart_after_lost_reply(bundle_path, tmp_path):
     )[0]
     port = free_port()
     db = tmp_path / "audit.sqlite"
-    server = worker(bundle_path, db, port)
-    client = server.__enter__()
+    servers = ExitStack()
+    client = servers.enter_context(worker(bundle_path, db, port))
     sent = 0
 
     def flaky(request):
-        nonlocal sent, client, server
+        nonlocal sent, client
         sent += 1
         if sent == 22:
             raise httpx.ConnectError("coupure")
         response = client.send(request)
         if sent == 21:
-            server.__exit__(None, None, None)
-            server = worker(bundle_path, db, port)
-            client = server.__enter__()
+            servers.close()
+            client = servers.enter_context(worker(bundle_path, db, port))
             raise httpx.ReadError("réponse perdue")
         return response
 
     delays = []
-    try:
+    with servers:
         with httpx.Client(transport=httpx.MockTransport(flaky), base_url=client.base_url) as proxy:
             result = replay(
                 scenario, proxy, mode="closed", speed=1e12, clock=Clock(1e12, sleep=delays.append)
             )
-    finally:
-        server.__exit__(None, None, None)
     assert result.metrics["outcome"] == expected.outcome.to_dict()
     assert result.metrics["retries"] == 2
     assert delays == [0.25, 0.5]
@@ -156,3 +153,23 @@ def test_operator_and_retry_identity(bundle_path, tmp_path):
     with TestClient(create_app(bundle, db)) as client:
         sender.client = client
         assert sender.accepted(key) is False
+
+
+def test_concurrent_first_open(tmp_path):
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    from forge.serving.api import Audit
+
+    start = Barrier(3)
+
+    def initialize(index):
+        audit = Audit(tmp_path / "shared.sqlite", str(index))
+        try:
+            start.wait(timeout=5)
+            assert list(audit.history("new")) == []
+        finally:
+            audit.close()
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(initialize, range(3)))

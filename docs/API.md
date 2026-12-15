@@ -9,6 +9,10 @@ Envoyer les messages par machine dans l’ordre UTC. À instant égal, envoyer l
 
 Les voies utilisent les fréquences du scénario actif. Une voie absente ou nulle entraîne le statut `missing` et un contrôle. Les variables indisponibles valent `null`. La réponse contient les estimations dans `decision.inputs` et les actions et motifs dans `decision.actions` et `decision.reasons`. La latence interne exclut le journal et le transport.
 
+Le rejeu envoie les en-têtes `X-Forge-Run` (UUID) et `X-Forge-Sequence` (entier à partir de zéro). Une répétition identique retrouve la réponse enregistrée. Un contenu différent pour le même numéro ou une rupture de séquence donne 409. Après redémarrage, utiliser le même paquet et le même fichier SQLite.
+
+Pour une décision, GET sur la route d’acquittement renvoie `accepted: null` pendant l’attente, puis la réponse booléenne et le nom de l’opérateur.
+
 | Route | Entrée | Réponse | Codes |
 |---|---|---|---|
 | `GET /health` | — | objet | 200, 503 |

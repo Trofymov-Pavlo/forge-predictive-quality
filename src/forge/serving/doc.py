@@ -38,6 +38,14 @@ def render():
         "La réponse contient les estimations dans `decision.inputs` et les actions et motifs "
         "dans `decision.actions` et `decision.reasons`. La latence interne exclut le journal et le transport.",
         "",
+        "Le rejeu envoie les en-têtes `X-Forge-Run` (UUID) et `X-Forge-Sequence` "
+        "(entier à partir de zéro). Une répétition identique retrouve la réponse enregistrée. "
+        "Un contenu différent pour le même numéro ou une rupture de séquence donne 409. "
+        "Après redémarrage, utiliser le même paquet et le même fichier SQLite.",
+        "",
+        "Pour une décision, GET sur la route d’acquittement renvoie `accepted: null` "
+        "pendant l’attente, puis la réponse booléenne et le nom de l’opérateur.",
+        "",
         "| Route | Entrée | Réponse | Codes |",
         "|---|---|---|---|",
     ]
