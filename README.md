@@ -78,6 +78,20 @@ uv run python scripts/load_test.py --url http://127.0.0.1:8000 --out artifacts/r
 
 Le service garde l’état des machines en mémoire jusqu’au redémarrage. SQLite conserve le journal des requêtes, décisions et réponses opérateur dans `artifacts/audit.sqlite`. [Contrat HTTP](docs/API.md) · [Latence sur données simulées](docs/evidence/C19/latency.json)
 
+## Rejouer la production simulée
+
+Lancer le service local dans une session neuve, puis exécuter dans un second terminal depuis le même dossier.
+
+```sh
+uv run forge replay --scenario configs/scenarios/test.yaml --api http://127.0.0.1:8000 --speed 12000x --mode closed --out artifacts/reports/closed.json
+```
+
+En mode `closed`, le simulateur applique les décisions de Forge. Avec `--wait-ack`, il attend la réponse de l’opérateur pour chaque intervention proposée. Un refus annule les actions de cette décision. Pour comparer à la pratique actuelle, redémarrer Uvicorn et relancer la commande avec `--mode open --out artifacts/reports/open.json`. Garder le même scénario pour conserver la graine.
+
+La vitesse porte sur le calendrier simulé, pauses et nuits comprises. Le débit HTTP peut limiter l’accélération. Le bilan compte les pièces non conformes livrées, les rebuts, les contrôles, les changements de plaquette et les arrêts. [Rejeu fermé sous dérive](docs/evidence/C21/drift_closed.json) · [Pratique actuelle sous dérive](docs/evidence/C21/drift_open.json)
+
+En cas de coupure, garder le client en marche et relancer Uvicorn avec le même paquet et le même journal SQLite. Le serveur reconstruit l’état à partir des messages déjà traités. Ctrl+C interrompt le client. Une nouvelle commande démarre un nouveau rejeu.
+
 ## Données externes et options
 
 Données réelles Bosch (environ 1 Go, CC-BY-4.0) et détection d'anomalies, quelques minutes après le téléchargement :

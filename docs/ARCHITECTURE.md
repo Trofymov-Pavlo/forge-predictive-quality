@@ -186,6 +186,10 @@ Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.m
 
 `forge.registry.Bundle.load(path)` et `current_bundle()` créent chacun un flux indépendant. Pour chaque `CycleOutput` en ordre chronologique, `bundle.score_cycle(output)` traite les événements et les mesures disponibles, puis renvoie un `DecisionRecord` dont `model_version` identifie le paquet. Seuls les événements observés confirment les actions de l'opérateur. Le service appelant gère l'ordre et la déduplication des messages.
 
+**Rejeu SIM (C21).** `forge replay` attribue un UUID à la simulation et numérote les messages à partir de zéro. Le client conserve une seule requête en attente. En cas de coupure, il la renvoie avec une temporisation exponentielle de 250 ms à 5 s. Le serveur inscrit le numéro et la référence à la réponse dans la même transaction SQLite que la décision. Il vérifie le contenu d’une tentative répétée avant de restituer sa réponse. Chaque processus Uvicorn traite une seule simulation à la fois.
+
+Au redémarrage du serveur, la première requête du client encore actif déclenche la reconstruction des états machine, des moniteurs et des acquittements. Cette reconstruction lit l’historique dans l’ordre et vérifie que les décisions recalculées correspondent à celles du journal. Un changement de paquet ou une divergence interrompt la reprise. La durée de reconstruction dépend de la longueur du rejeu.
+
 ## Décisions techniques
 
 | Sujet | Choix | Raison |

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "f16602f1a42d2d89f166b8aed660cd6eed09d755db4ea942c04e2e68036bf0a3",
+  "seed": 43,
+  "git_commit": "0129af730508491af595eec9b909115d3c21c591",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "run_id": "28e4ea0f34234adb8507c7ce9e331977",
+    "bundle_id": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336",
+    "mode": "closed",
+    "scenario": "drift",
+    "speed": 600
+  },
+  "partitions": {
+    "sample": "Début du premier jour jusqu’à interruption volontaire"
+  },
+  "metrics": {
+    "cycles": 1733,
+    "first": [
+      "2026-12-15 20:31:45",
+      "2026-10-19T04:00:44.727000Z"
+    ],
+    "last": [
+      "2026-12-15 20:32:46",
+      "2026-10-19T14:14:54.186000Z"
+    ],
+    "elapsed_s": 61.0,
+    "simulated_s": 36849.459,
+    "effective_speed": 604.0894918032787,
+    "exit": 130
+  },
+  "limitations": [
+    "Horodatage SQLite à la seconde. Calcul entre le premier et le dernier cycle enregistrés, hors démarrage."
+  ],
+  "created_at": "2026-12-15T20:32:58.779213Z"
+}
