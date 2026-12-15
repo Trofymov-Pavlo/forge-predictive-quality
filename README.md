@@ -45,6 +45,25 @@ uv run forge train cnn --config configs/train/cnn.yaml --out artifacts/reports/c
 uv run forge report table artifacts/reports/cnn_demo.json
 ```
 
+## Entraîner et activer un modèle local
+
+Le pipeline SIM génère les exports de `demo` à la première exécution, puis vérifie leurs empreintes à chaque entraînement. Il réunit le prédicteur tabulaire de C16, les intervalles conformes, les détecteurs et les paramètres de décision dans un paquet identifié par SHA-256. [Fiche du modèle de démonstration](docs/evidence/C18/MODEL.md)
+
+```sh
+uv run forge train --config configs/train/demo.yaml
+uv run forge registry list
+```
+
+Pour activer le paquet choisi, remplacer `ID` par son identifiant complet. Utiliser uniquement des paquets locaux de confiance car le chargement repose sur Joblib.
+
+```sh
+uv run forge registry show ID
+uv run forge registry promote ID
+uv run forge registry verify current
+```
+
+## Données externes et options
+
 Données réelles Bosch (environ 1 Go, CC-BY-4.0) et détection d'anomalies, quelques minutes après le téléchargement :
 
 ```sh

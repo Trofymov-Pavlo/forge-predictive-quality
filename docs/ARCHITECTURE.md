@@ -182,6 +182,10 @@ Référence exacte (types Arrow, nullabilité, bornes, clés) : [DATA_CONTRACT.m
 
 **Décision (C16).** `decision.decide(context: DecisionContext, params: DecisionParams) -> Decision` est une fonction pure, sans état : pièce (`accepter`, `controler`), machine (`corriger_offset`, `changer_plaquette`, `arreter_regleur`), avec codes raison. `DecisionRecord` (`cycle_id`, résumé des entrées, actions, raisons, version du modèle) est le schéma d'audit repris par C19. Les politiques comparées (`decision.runs.Policy` : pratique actuelle, SPC, Forge) gardent la mémoire d'une exécution ; `decision.loop.run_closed_loop(policy, scenario, seeds)` les fait agir sur le simulateur avec des nombres aléatoires communs. La vérité est retirée des sorties avant qu'une politique les voie. `forge decide evaluate --scenario <yaml> --seeds N --out <rapport>` règle les paramètres sur des graines de réglage, juge sur d'autres, et rapporte coûts, différences appariées et sensibilité (`--params` reprend les réglages d'un rapport).
 
+**Registre local (C18).** `forge train --config configs/train/demo.yaml` reprend la chaîne tabulaire de C16. Chaque exécution ingère les exports vérifiés dans un répertoire temporaire indépendant. Le registre publie le paquet par renommage après contrôle du manifeste, de la fiche Markdown et du modèle sérialisé. L'identifiant dépend des métadonnées, dont la date de création, et des empreintes des fichiers. La promotion remplace atomiquement le pointeur `current`. Les empreintes détectent les modifications accidentelles. Le registre doit rester de confiance pour charger Joblib.
+
+`forge.registry.Bundle.load(path)` et `current_bundle()` créent chacun un flux indépendant. Pour chaque `CycleOutput` en ordre chronologique, `bundle.score_cycle(output)` traite les événements et les mesures disponibles, puis renvoie un `DecisionRecord` dont `model_version` identifie le paquet. Seuls les événements observés confirment les actions de l'opérateur. Le service appelant gère l'ordre et la déduplication des messages.
+
 ## Décisions techniques
 
 | Sujet | Choix | Raison |
