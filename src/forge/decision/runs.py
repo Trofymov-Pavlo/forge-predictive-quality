@@ -217,37 +217,43 @@ class _ForgeRun(PolicyRun):
             self.machines[machine_id] = _Memory(self.params.risk_window, self.params.anomaly_window)
         return self.machines[machine_id]
 
+    def record_event(self, event):
+        memory = self.memory(event["machine_id"])
+        kind, ts = event["event_type"], event["ts"]
+        if kind == "tool_change" and (memory.changed_ts is None or ts > memory.changed_ts):
+            memory.changed(ts)
+        elif kind == "offset_correction" and (
+            memory.adjusted_ts is None or ts > memory.adjusted_ts
+        ):
+            memory.adjusted(ts)
+
+    def record_measurement(self, machine_id, measurement):
+        if measurement["gauge_status"] != "ok":
+            return
+        memory = self.memory(machine_id)
+        self.monitor.update_measurement(
+            measurement["cycle_id"], machine_id, measurement["bore_dev_um"]
+        )
+        produced = self.produced_at.get(measurement["cycle_id"])
+        if produced is None or (memory.changed_ts is not None and produced <= memory.changed_ts):
+            return
+        ra, roundness = measurement["ra_um"], measurement["roundness_um"]
+        if (roundness is not None and roundness > self.roundness_max) or (
+            ra is not None and ra > self.ra_max
+        ):
+            memory.gauge_failed = True
+
     def observe(self, output):
         memory, cycle = self.memory(output.machine_id), output.cycle
         self.produced_at[cycle["cycle_id"]] = cycle["end_ts"]
-        for event in output.events:  # changes made by someone else (an operator in C19)
-            kind, ts = event["event_type"], event["ts"]
-            if kind == "tool_change" and (memory.changed_ts is None or ts > memory.changed_ts):
-                memory.changed(ts)
-            elif kind == "offset_correction" and (
-                memory.adjusted_ts is None or ts > memory.adjusted_ts
-            ):
-                memory.adjusted(ts)
+        for event in output.events:
+            self.record_event(event)
         if memory.tool_id != cycle["tool_id"]:
             memory.tool_id = cycle["tool_id"]
             memory.parts_since_change = 0
         memory.parts_since_change += 1
         for measurement in output.measurements:
-            if measurement["gauge_status"] != "ok":
-                continue
-            self.monitor.update_measurement(
-                measurement["cycle_id"], output.machine_id, measurement["bore_dev_um"]
-            )
-            produced = self.produced_at.get(measurement["cycle_id"])
-            if produced is None or (
-                memory.changed_ts is not None and produced <= memory.changed_ts
-            ):
-                continue  # made with a previous insert
-            ra = measurement["ra_um"]
-            if measurement["roundness_um"] > self.roundness_max or (
-                ra is not None and ra > self.ra_max
-            ):
-                memory.gauge_failed = True
+            self.record_measurement(output.machine_id, measurement)
         return feed(self.stream, output, self.rates)
 
     def context(self, output, row, inference) -> DecisionContext:

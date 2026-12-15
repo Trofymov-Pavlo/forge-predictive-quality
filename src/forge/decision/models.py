@@ -43,7 +43,7 @@ class ForgeModels:
         """One result per C08 feature row; rows of several machines or runs may be mixed."""
         frame = pd.DataFrame(rows)
         prediction = self.quality.predict(frame)
-        interval = self.conformal.predict_interval(frame)
+        interval = self.conformal.predict_interval(frame, prediction=prediction)
         scores = self.anomaly.score(frame)["anomaly_score"].to_numpy(float)
         return [
             {

@@ -173,11 +173,18 @@ class ConformalWrapper:
 
     # ------------------------------------------------------------------ prediction
 
-    def predict_interval(self, frame: pd.DataFrame) -> pd.DataFrame:
+    def predict_interval(
+        self, frame: pd.DataFrame, *, prediction: pd.DataFrame | None = None
+    ) -> pd.DataFrame:
         """``DataFrame[cycle_id, lo_um, hi_um, state]``; never reads a measured value."""
         if not self.calibrated:
             raise RuntimeError("calibrate() d'abord")
-        lo, hi = self._bounds(frame)
+        if prediction is not None and self.method != "cqr":
+            if not np.array_equal(prediction["cycle_id"], frame["cycle_id"]):
+                raise ValueError("prédictions et cycles désalignés")
+            lo = hi = prediction["pred_bore_dev_um"].to_numpy(float)
+        else:
+            lo, hi = self._bounds(frame)
         q = self.quantile_for(frame["machine_id"])
         lo, hi = lo - q, hi + q
         crossed = lo > hi  # a negative correction larger than the half-width
