@@ -36,6 +36,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C16 | 2026-12-14, macOS arm64 | `pytest tests/decision` ; `forge decide evaluate` drift puis demo (`--params`), 20 graines ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (35 tests C16 ; 323 tests rapides au total, 0 saut ; 6 tests `slow`/`external` des autres cartes non relancés) | `docs/evidence/C16/` (rapports JSON, tableaux, figures) |
 | C11 | 2026-12-15, macOS 26.6.2 arm64 | `forge train cnn --config configs/train/cnn.yaml` sur demo, génération des tableaux et courbes, `pytest tests/models/test_cnn.py`, suite rapide et gardes JUnit, ruff, doctor, docs des contrats et variables, tableau local | 0 partout (5 tests C11, 328 tests rapides, 0 saut ; 6 tests slow/external des autres cartes non relancés) | `docs/evidence/C11/` |
 | C18 | 2026-12-15, macOS arm64 | `forge train --config configs/train/demo.yaml`, `registry list/show/promote/verify`, tests du registre, suite rapide, gardes JUnit, Ruff, doctor, contrôles des contrats, variables et cartes locales | 0 partout (6 tests du registre, 334 tests rapides, 0 saut, 6 tests slow/external exclus) | [Manifeste](evidence/C18/manifest.json), [fiche](evidence/C18/MODEL.md), [JUnit](evidence/C18/junit.xml) |
+| C19 | 2026-12-15, macOS arm64 | `pytest tests/serving`, Uvicorn et `scripts/load_test.py`, suite rapide avec `OMP_NUM_THREADS=1`, gardes JUnit, Ruff, doctor, contrats, variables et cartes locales | 0 partout, 7 tests API, 341 tests rapides réussis, 6 slow/external exclus, avertissement de dépréciation de httpx dans TestClient | [JUnit](evidence/C19/junit.xml), [latence](evidence/C19/latency.json), [API](API.md) |
 
 ### C01 — détails
 
@@ -67,6 +68,12 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 ### C18 — détails
 
 La commande complète de démonstration a duré 22,9 s au premier essai avec génération des exports, puis 18,4 s au commit `2f47c6a` avec réingestion isolée des exports existants. Durées affichées par la commande sur Apple M5, hors démarrage de Python. Les deux paquets ont rendu les mêmes décisions et entrées d'audit sur les 50 premiers cycles rejoués, identifiant de version exclu. Les tests comparent aussi les métriques et les scores à graine constante et vérifient le rechargement dans un processus neuf.
+
+### C19 — détails
+
+- Le test de parité rejoue le scénario SIM `test` depuis son début, y compris les résultats de contrôle reçus après un changement de partition. Chaque cycle est comparé au flux hors ligne pour les variables, les estimations et la décision.
+- Essai HTTP sur Apple M5, macOS arm64, un processus Uvicorn sur la boucle locale avec audit SQLite. Le p95 du premier essai à trois machines était de 65,4 ms. Le service réutilise la prédiction de cote pour l’intervalle conforme et limite le parallélisme OpenMP dans le thread d’inférence. Le [rapport final](evidence/C19/latency.json) mesure 6,42 ms en séquentiel et 18,34 ms à trois machines au p95, sur 300 cycles par phase après préchauffage.
+- Reproduction avec le paquet C18 actif et une session neuve via `uv run uvicorn forge.serving.api:app --port 8000` puis `uv run python scripts/load_test.py --url http://127.0.0.1:8000 --out docs/evidence/C19/latency.json`. Les temps de requêtes de mesure et d’événement sont exclus.
 
 ### CI distante
 

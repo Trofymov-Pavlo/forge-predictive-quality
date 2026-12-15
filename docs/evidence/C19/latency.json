@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "3219411ebdccdb9c88b9467c54261475fc4701931e8ac791814278b6caf914b4",
+  "seed": 42,
+  "git_commit": "76ff9bea834a587a65060526f2d01741f0534788",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "bundle_id": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336",
+    "cpu": "Apple M5",
+    "os": "macOS-26.6.2-arm64-arm-64bit",
+    "machines": [
+      "M1",
+      "M2",
+      "M3"
+    ],
+    "cycles_per_machine_per_phase": 100,
+    "warmup_per_machine": 5
+  },
+  "partitions": {
+    "sequential": [
+      5,
+      105
+    ],
+    "concurrent": [
+      105,
+      205
+    ]
+  },
+  "metrics": {
+    "sequential": {
+      "cycles": 300,
+      "p50_ms": 4.85412499983795,
+      "p95_ms": 6.422839896185909,
+      "p99_ms": 7.679493420509554
+    },
+    "concurrent": {
+      "cycles": 300,
+      "p50_ms": 13.77283349938807,
+      "p95_ms": 18.337625002459404,
+      "p99_ms": 45.911141577377826
+    }
+  },
+  "limitations": [
+    "SIM sur boucle locale, un processus uvicorn. Durées HTTP des cycles avec audit SQLite.",
+    "Les deux phases utilisent des cycles successifs. Les mesures et événements sont envoyés hors chronométrage."
+  ],
+  "created_at": "2026-12-15T20:22:39.242315Z"
+}

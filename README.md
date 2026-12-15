@@ -15,7 +15,7 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 
 Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts.
 
-Pas encore là : usure NASA, explications, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+Les travaux prévus incluent l'usure NASA, les explications et le tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
 
 ## Démarrage
 
@@ -61,6 +61,22 @@ uv run forge registry show ID
 uv run forge registry promote ID
 uv run forge registry verify current
 ```
+
+## Tester le service local
+
+Après activation du paquet de démonstration, lancer un seul processus Uvicorn. Cette API de démonstration sans authentification est destinée à la boucle locale.
+
+```sh
+uv run uvicorn forge.serving.api:app --host 127.0.0.1 --port 8000
+```
+
+Dans un autre terminal, depuis le même dossier, lancer le scénario de charge sur une session neuve.
+
+```sh
+uv run python scripts/load_test.py --url http://127.0.0.1:8000 --out artifacts/reports/latency.json
+```
+
+Le service garde l’état des machines en mémoire jusqu’au redémarrage. SQLite conserve le journal des requêtes, décisions et réponses opérateur dans `artifacts/audit.sqlite`. [Contrat HTTP](docs/API.md) · [Latence sur données simulées](docs/evidence/C19/latency.json)
 
 ## Données externes et options
 
