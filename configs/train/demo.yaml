@@ -1,0 +1,6 @@
+# SIM · paramètres de décision réglés sur les graines de développement de C16.
+scenario: configs/scenarios/demo.yaml
+history: data/sim/demo
+tabular: configs/train/tabular.yaml
+decision_report: docs/evidence/C16/decision_demo.json
+registry: artifacts/models
