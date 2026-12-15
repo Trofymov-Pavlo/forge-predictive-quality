@@ -44,9 +44,18 @@ class Audit:
     def connect(self):
         if self.db is None:
             self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.db = sqlite3.connect(self.path, check_same_thread=False)
-            self.db.executescript("""
-                PRAGMA journal_mode=WAL;
+            db = sqlite3.connect(self.path, check_same_thread=False)
+            try:
+                # Two local simulations can open a fresh SQLite file concurrently.
+                for attempt in range(6):
+                    try:
+                        db.execute("PRAGMA journal_mode=WAL").fetchone()
+                        break
+                    except sqlite3.OperationalError as error:
+                        if error.sqlite_errorcode != sqlite3.SQLITE_BUSY or attempt == 5:
+                            raise
+                        time.sleep(0.01 * 2**attempt)
+                db.executescript("""
                 CREATE TABLE IF NOT EXISTS audit (
                     id INTEGER PRIMARY KEY, ts TEXT DEFAULT CURRENT_TIMESTAMP,
                     session TEXT NOT NULL, bundle_id TEXT, method TEXT, path TEXT,
@@ -61,6 +70,10 @@ class Audit:
                 CREATE TRIGGER IF NOT EXISTS immutable_delete BEFORE DELETE ON audit
                 BEGIN SELECT RAISE(ABORT, 'append only'); END;
             """)
+            except Exception:
+                db.close()
+                raise
+            self.db = db
 
     def history(self, run_id):
         with self.lock:
@@ -324,7 +337,7 @@ def create_app(bundle: Bundle | None, audit_path="artifacts/audit.sqlite") -> Fa
                     features = run.observe(output)
                     with inference_lock, libraries.limit(limits=1, user_api="openmp"):
                         inference = bundle.models.infer([features])[0]
-                    context = run.context(output, features, inference)
+                        context = run.context(output, features, inference)
                     record = DecisionRecord.build(
                         context, decide(context, bundle.params), bundle_id
                     )
