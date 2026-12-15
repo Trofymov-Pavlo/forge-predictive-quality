@@ -9,13 +9,13 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 **En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui :
 
 - **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole d'évaluation anti-fuite ;
-- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn, intervalles conformes, surveillance de la dérive ;
+- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn et 1D-CNN PyTorch, intervalles conformes, surveillance de la dérive ;
 - **SIM** : décision sous coûts hypothétiques, évaluée en boucle fermée contre la pratique actuelle ;
 - **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage.
 
 Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts.
 
-Pas encore là : 1D-CNN, usure NASA, explications, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+Pas encore là : usure NASA, explications, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
 
 ## Démarrage
 
@@ -36,6 +36,13 @@ uv run forge ingest --raw data/sim/demo/raw --out data/sim/demo/curated
 uv run forge baselines evaluate --data data/sim/demo --out artifacts/reports/baselines_demo.json
 uv run forge train tabular --config configs/train/tabular.yaml --out artifacts/reports/tabular_demo.json --figures artifacts/figures
 uv run forge report table artifacts/reports/tabular_demo.json   # tableau généré depuis le rapport
+```
+
+Après l'ingestion de `demo`, comparer les modèles tabulaires et le 1D-CNN sur les mêmes cycles de test. Le comparatif inclut la variante signaux seuls, les intervalles bootstrap et la latence CPU. [Résultats SIM](docs/evidence/C11/cnn_demo.md)
+
+```sh
+uv run forge train cnn --config configs/train/cnn.yaml --out artifacts/reports/cnn_demo.json --figures artifacts/figures
+uv run forge report table artifacts/reports/cnn_demo.json
 ```
 
 Données réelles Bosch (environ 1 Go, CC-BY-4.0) et détection d'anomalies, quelques minutes après le téléchargement :

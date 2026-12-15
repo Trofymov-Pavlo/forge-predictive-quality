@@ -34,6 +34,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C05 | 2026-12-12, macOS arm64 | `forge datasets bosch download` (réel, 1 702 fichiers) ; `verify` ; `summary` ; `pytest tests/datasets` puis `-m external` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` | 0 partout (11 tests C05 dont 1 `external` sur les vraies données ; 277 tests rapides au total, 0 saut) ; `doctor --external` : 1 (données NASA absentes, carte C06) | `docs/evidence/C05/`, `docs/data/BOSCH.md` |
 | C13 | 2026-12-12, macOS arm64 | `pytest tests/anomaly` puis `-m external` ; `forge train anomaly` BOSCH (deux passages, tableaux identiques) et SIM ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (12 tests C13, 1 `external` ; 288 tests rapides au total, 0 saut) | `docs/evidence/C13/` (rapports, tableaux, figures) |
 | C16 | 2026-12-14, macOS arm64 | `pytest tests/decision` ; `forge decide evaluate` drift puis demo (`--params`), 20 graines ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (35 tests C16 ; 323 tests rapides au total, 0 saut ; 6 tests `slow`/`external` des autres cartes non relancés) | `docs/evidence/C16/` (rapports JSON, tableaux, figures) |
+| C11 | 2026-12-15, macOS 26.6.2 arm64 | `forge train cnn --config configs/train/cnn.yaml` sur demo, génération des tableaux et courbes, `pytest tests/models/test_cnn.py`, suite rapide et gardes JUnit, ruff, doctor, docs des contrats et variables, tableau local | 0 partout (5 tests C11, 328 tests rapides, 0 saut ; 6 tests slow/external des autres cartes non relancés) | `docs/evidence/C11/` |
 
 ### C01 — détails
 
@@ -52,6 +53,15 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 
 - Ingestion de `demo` (24 005 cycles gardés sur 24 071 simulés) : 1,2 s au premier passage, 0,44 s à la relance (aucun fichier d'acquisition relu) ; limite de la carte : < 1 min. Source : `docs/evidence/C04/ingest_timing.txt`, `docs/evidence/C04/data_quality_demo.json`.
 - Oracle : `curated/` égale `reference/` privé des cycles perdus (trous et lignes tronquées, listés par le manifeste), à l'identique pour toutes les tables et voies, avec une tolérance relative de 1e-6 pour la puissance déclarée en kW ; rejets par raison égaux aux défauts injectés ; vérifié sur un petit scénario à trois machines (tests rapides) et sur `demo` (test `slow`).
+
+### C11 — détails
+
+- Sur le test de `demo` (SIM), le CNN avec contexte atteint **1,221 µm** de MAE sur la cote vraie, contre **1,222 µm** pour le tabulaire retenu et **1,406 µm** pour la référence d'usure. Les intervalles bootstrap se recouvrent. La variante signaux seuls atteint **1,613 µm**. [Comparatif C09/C10/C11](evidence/C11/cnn_demo.md)
+- Le tabulaire présente une PR-AUC de **0,759**, contre **0,698** pour le CNN complet à la première graine. Le seuil du CNN a été choisi avec trois positifs mesurés en validation. [Résultats à trois graines](evidence/C11/cnn_seeds.md)
+- Sur Apple M5, macOS 26.6.2 arm64 et un thread PyTorch, la latence du CNN complet est de **0,535 ms** au p50 et **0,595 ms** au p95, sur 200 prédictions individuelles. Les six entraînements CNN durent **55,8 s** au total. La commande complète prend **93,7 s**, comparaison avec les références comprise. [Rapport JSON](evidence/C11/cnn_demo.json) · [Courbes d'apprentissage](evidence/C11/cnn_demo_learning.png)
+- Répéter l'entraînement avec les mêmes entrées et la même graine donne des prédictions identiques dans le test dédié. Le test vérifie l'égalité après rechargement et une tolérance absolue de 10⁻⁵ en passage lot → cycle.
+
+- Le checkpoint de `demo` donne la même empreinte SHA-256 des prédictions sur 16 cycles dans deux processus Python distincts.
 
 ### CI distante
 
