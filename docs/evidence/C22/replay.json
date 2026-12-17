@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "ee29afd147e0a4f7f4900c0ee6630ba31a0c658adb630a908e8764d611d26a7d",
+  "seed": 7,
+  "git_commit": "643c237f9b806248d51f2fac97215abb8a8bd732",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "test",
+    "mode": "closed",
+    "speed": 1000000000000.0,
+    "wait_ack": true,
+    "run_id": "605d0254086946e5a3b433b08e4dee6b",
+    "bundle_id": "b550dfb6c32dde2fc547fa6d3fab29698b38655b91c650fec28f1b9e580cf2b9"
+  },
+  "partitions": {
+    "calendar": {
+      "timezone": "Europe/Paris",
+      "start_date": "2026-03-02",
+      "days": 4,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "shifts": [
+        {
+          "name": "matin",
+          "start": "06:00:00",
+          "end": "06:20:00"
+        },
+        {
+          "name": "apres-midi",
+          "start": "14:00:00",
+          "end": "14:20:00"
+        }
+      ],
+      "pauses": [
+        {
+          "start": "06:10:00",
+          "end": "06:12:00"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "outcome": {
+      "policy": "P2 Forge",
+      "seed": 7,
+      "parts": 302,
+      "nonconforming_produced": 0,
+      "nonconforming_delivered": 0,
+      "scrapped": 0,
+      "conforming_scrapped": 0,
+      "inspections_routine": 30,
+      "inspections_extra": 2,
+      "tool_changes": 1,
+      "offset_corrections": 4,
+      "stops": 0,
+      "stop_minutes": 0.0
+    },
+    "refusals": 1,
+    "messages": 387,
+    "retries": 0,
+    "elapsed_s": 2.5435212920001504,
+    "simulated_s": 290641.665,
+    "effective_speed": 114267.4393621639
+  },
+  "limitations": [
+    "SIM : la conformité vraie sert uniquement au bilan de production.",
+    "Le facteur demandé dépend du débit HTTP, des interruptions et de la disponibilité de l’opérateur.",
+    "FastAPI en mémoire, paquet de test. AppTest acquitte puis refuse, les interventions suivantes sont acquittées automatiquement. Aucune mesure de latence réseau."
+  ],
+  "created_at": "2026-12-17T22:40:57.275437Z"
+}

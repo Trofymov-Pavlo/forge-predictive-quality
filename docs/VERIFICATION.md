@@ -38,6 +38,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C18 | 2026-12-15, macOS arm64 | `forge train --config configs/train/demo.yaml`, `registry list/show/promote/verify`, tests du registre, suite rapide, gardes JUnit, Ruff, doctor, contrôles des contrats, variables et cartes locales | 0 partout (6 tests du registre, 334 tests rapides, 0 saut, 6 tests slow/external exclus) | [Manifeste](evidence/C18/manifest.json), [fiche](evidence/C18/MODEL.md), [JUnit](evidence/C18/junit.xml) |
 | C19 | 2026-12-15, macOS arm64 | `pytest tests/serving`, Uvicorn et `scripts/load_test.py`, suite rapide avec `OMP_NUM_THREADS=1`, gardes JUnit, Ruff, doctor, contrats, variables et cartes locales | 0 partout, 7 tests API, 341 tests rapides réussis, 6 slow/external exclus, avertissement de dépréciation de httpx dans TestClient | [JUnit](evidence/C19/junit.xml), [latence](evidence/C19/latency.json), [API](API.md) |
 | C21 | 2026-12-15, macOS arm64 | `pytest tests/replay`, rejeux HTTP `drift`, référence hors ligne C16, suite rapide, gardes JUnit, Ruff, doctor et cartes | 0 sur les deux rejeux complets et les validations, 5 tests C21, 346 tests rapides réussis, 6 slow/external exclus, avertissement TestClient sur httpx | [JUnit](evidence/C21/junit.xml), [ouvert](evidence/C21/drift_open.json), [fermé](evidence/C21/drift_closed.json) |
+| C22 | 2026-12-17, macOS arm64 | Streamlit AppTest et rejeu SIM en mémoire | 0 sur C22, 1 sur la suite rapide et le démarrage Streamlit, captures en attente | [JUnit](evidence/C22/junit.xml) · [Rejeu](evidence/C22/replay.json) |
 
 ### C01 — détails
 
@@ -87,3 +88,17 @@ La commande complète de démonstration a duré 22,9 s au premier essai avec gé
 
 - 2026-12-10, GitHub Actions `ubuntu-latest`, commit `73cb9b2` : jobs Python 3.12 et 3.13 réussis ; `torch==2.15.0+cpu` installé ; 23 tests, aucun saut. Exécution `48627804979`.
 - Exécution précédente `48627634668` en échec : `astral-sh/setup-uv@v10` introuvable (l'action ne publie pas d'étiquette majeure), corrigé par épinglage sur `v10.4.2`.
+
+### C22 — Tableau de bord
+
+Code local sur `card/C22` depuis C21 (`ea9baf1`). Le dépôt principal interdit l’écriture des références Git et son main local précède Forge. Le clone conserve les cartes hors versionnement conformément au .gitignore.
+
+- Code 0 pour la synchronisation verrouillée avec extra dev, doctor, Ruff (analyse et format), check_cards et les tests C22 avec leur garde JUnit.
+- Suite rapide hors slow et external, code 1 pour pytest et check_junit. Les deux tests C21 de reprise et de boucle ouverte échouent sur sock.bind, opération interdite sur 127.0.0.1. Après cette campagne, le test C22 a été renforcé en mode attente opérateur et rejoué séparément.
+- Streamlit et Uvicorn ne peuvent pas ouvrir le port local (code 1). Inspection visuelle sur petit écran et captures navigateur non réalisées. Le [guide local](../dashboard/README.md) décrit le lancement.
+- Les commandes suivantes régénèrent les preuves SIM avec le paquet de test. Le client FastAPI en mémoire utilise le vrai journal SQLite. Les pages sont examinées pendant le rejeu. Les tests de rapports vérifient aussi le refus d’une source incohérente.
+
+```sh
+FORGE_DASHBOARD_REPORT=docs/evidence/C22/replay.json uv run pytest -q tests/dashboard --junitxml=docs/evidence/C22/junit.xml
+uv run python scripts/check_junit.py docs/evidence/C22/junit.xml
+```
