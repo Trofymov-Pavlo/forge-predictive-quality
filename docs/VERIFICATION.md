@@ -40,6 +40,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C21 | 2026-12-15, macOS arm64 | `pytest tests/replay`, rejeux HTTP `drift`, référence hors ligne C16, suite rapide, gardes JUnit, Ruff, doctor et cartes | 0 sur les deux rejeux complets et les validations, 5 tests C21, 346 tests rapides réussis, 6 slow/external exclus, avertissement TestClient sur httpx | [JUnit](evidence/C21/junit.xml), [ouvert](evidence/C21/drift_open.json), [fermé](evidence/C21/drift_closed.json) |
 | C22 | 2026-12-17, macOS arm64 | Streamlit AppTest et rejeu SIM en mémoire | 0 sur C22, 1 sur la suite rapide et le démarrage Streamlit, captures en attente | [JUnit](evidence/C22/junit.xml) · [Rejeu](evidence/C22/replay.json) |
 | C24 | 2026-12-17, macOS arm64 | Génération, contrôle et tests ciblés | 0 sur C24, 1 sur la suite rapide (ports locaux) | [JUnit](evidence/C24/junit.xml) · [Cohérence](evidence/C24/coherence.md) |
+| C29 | 2026-12-18, macOS arm64 | Transfert BOSCH et tests ciblés dont external | 0 sur C29, 1 sur la suite rapide (ports locaux) | [Rapport](evidence/C29/transfer.json) · [Figure](evidence/C29/transfer.png) · [JUnit](evidence/C29/junit.xml) · [External](evidence/C29/junit_external.xml) |
 
 ### C01 — détails
 
@@ -112,3 +113,21 @@ Développement sur `card/C24` à partir de la copie locale C22, afin de comparer
 - Retour 0 pour `uv run pytest -q tests/evaluation/test_report_build.py --junitxml=docs/evidence/C24/junit.xml` et la garde JUnit ciblée. [Tests](evidence/C24/junit.xml) et [contrôle des limites](evidence/C24/coherence.md).
 - [Rapport technique](REPORT.md), [résumé anglais](REPORT_EN.md), [fiche du paquet SIM](MODEL_CARD.md). Le générateur utilise les preuves versionnées et ne charge aucun modèle sérialisé. Les études NASA et ONNX ne sont pas encore disponibles.
 - Suite rapide hors slow et external sur la version finale, retour 1 pour pytest et la garde globale. Seuls les tests C21 de reprise et de boucle ouverte échouent sur l’ouverture du port local (`PermissionError`). Le contrôle des cartes réussit.
+
+### C29 — Transfert des vibrations BOSCH vers M03
+
+Travail dans le clone local Forge depuis C24. Le main initial précède Forge. Le répertoire BOSCH local provient de la copie de travail public. Le chargeur vérifie les empreintes des fichiers contre le manifeste du dépôt. Aucune substitution par SIM.
+
+L’autoencodeur de C13 apprend sur les processus normaux de M01 et M02. La validation source détermine l’agrégation des erreurs par fichier. Les variantes utilisent les mêmes préfixes d’un tirage de processus normaux de M03. Le test commun est strictement postérieur à l’année d’adaptation. La comparaison SPC utilise les amplitudes RMS de C13. Le [rapport](evidence/C29/transfer.json) documente les paramètres, le tirage et les limites. La [figure](evidence/C29/transfer.png) montre les scores absolus et leurs écarts appariés par rapport au réseau source.
+
+Depuis la racine du dépôt avec les données BOSCH de C05 disponibles localement, régénérer les preuves avec ces commandes.
+
+```sh
+uv run python -m forge.anomaly.transfer --out docs/evidence/C29
+uv run pytest -q tests/anomaly/test_transfer.py --junitxml=docs/evidence/C29/junit.xml
+uv run pytest -q -m external tests/anomaly/test_transfer.py --junitxml=docs/evidence/C29/junit_external.xml
+```
+
+Retour 0 pour les commandes ci-dessus, les gardes JUnit ciblées, la synchronisation verrouillée, doctor, Ruff et le contrôle des cartes. Le rapport indique un arbre modifié pendant le calcul, car les tests et la documentation étaient en cours de rédaction. Le calcul correspond au commit 730eece. Seul le dessin des courbes a ensuite changé pour distinguer recalage et ajustement fin. La figure a été régénérée depuis le JSON sans réévaluer les modèles.
+
+Le faible avantage apparent de l’entraînement depuis zéro aux budgets les plus élevés reste compatible avec une absence de gain. Le nombre d’anomalies et le tirage unique ne permettent pas de recommander un budget minimal. La suite rapide et sa garde JUnit retournent 1 à cause des tests de reprise et de boucle ouverte C21, bloqués sur socket.bind.

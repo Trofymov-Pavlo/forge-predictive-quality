@@ -172,7 +172,7 @@ def plot(report, path):
     fig, (left, right) = plt.subplots(1, 2, figsize=(12, 5.6), layout="constrained")
     rows = report.metrics["results"]
     budgets = report.config["budgets"]
-    colors = ["#35465c", "#976016", "#007b72", "#305fcd", "#bb435c"]
+    colors = ["#35465c", "#976016", "#32ac98", "#233686", "#bb435c"]
     labels = ["Réseau source", "SPC RMS", "Recalage", "Ajustement fin", "Depuis zéro"]
     for method, color, label in zip(
         dict.fromkeys(r["method"] for r in rows), colors, labels, strict=True
@@ -185,10 +185,15 @@ def plot(report, path):
             if fixed:
                 x = [0, max(budgets)]
                 values *= 2
+            # Recalibration and fine tuning nearly coincide. Keep the true x positions.
+            style = {"recalage": "s-", "ajustement": "o:"}.get(method, "o-")
             ax.plot(
                 x,
                 [v["estimate"] for v in values],
-                "--" if fixed else "o-",
+                "--" if fixed else style,
+                markersize=8 if method == "recalage" else 5,
+                markerfacecolor="white" if method == "recalage" else color,
+                linewidth=2.6 if method == "recalage" else 1.6,
                 color=color,
                 label=label,
             )

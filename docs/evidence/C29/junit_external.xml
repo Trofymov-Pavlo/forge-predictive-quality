@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="1.474" timestamp="2026-12-18T00:08:55.508293+01:00" hostname="Host-003.lan"><testcase classname="tests.anomaly.test_transfer" name="test_external_verified_bosch_cohort" time="0.203" /></testsuite></testsuites>
