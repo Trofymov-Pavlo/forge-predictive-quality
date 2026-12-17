@@ -39,6 +39,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C19 | 2026-12-15, macOS arm64 | `pytest tests/serving`, Uvicorn et `scripts/load_test.py`, suite rapide avec `OMP_NUM_THREADS=1`, gardes JUnit, Ruff, doctor, contrats, variables et cartes locales | 0 partout, 7 tests API, 341 tests rapides réussis, 6 slow/external exclus, avertissement de dépréciation de httpx dans TestClient | [JUnit](evidence/C19/junit.xml), [latence](evidence/C19/latency.json), [API](API.md) |
 | C21 | 2026-12-15, macOS arm64 | `pytest tests/replay`, rejeux HTTP `drift`, référence hors ligne C16, suite rapide, gardes JUnit, Ruff, doctor et cartes | 0 sur les deux rejeux complets et les validations, 5 tests C21, 346 tests rapides réussis, 6 slow/external exclus, avertissement TestClient sur httpx | [JUnit](evidence/C21/junit.xml), [ouvert](evidence/C21/drift_open.json), [fermé](evidence/C21/drift_closed.json) |
 | C22 | 2026-12-17, macOS arm64 | Streamlit AppTest et rejeu SIM en mémoire | 0 sur C22, 1 sur la suite rapide et le démarrage Streamlit, captures en attente | [JUnit](evidence/C22/junit.xml) · [Rejeu](evidence/C22/replay.json) |
+| C24 | 2026-12-17, macOS arm64 | Génération, contrôle et tests ciblés | 0 sur C24, 1 sur la suite rapide (ports locaux) | [JUnit](evidence/C24/junit.xml) · [Cohérence](evidence/C24/coherence.md) |
 
 ### C01 — détails
 
@@ -102,3 +103,12 @@ Code local sur `card/C22` depuis C21 (`ea9baf1`). Le dépôt principal interdit 
 FORGE_DASHBOARD_REPORT=docs/evidence/C22/replay.json uv run pytest -q tests/dashboard --junitxml=docs/evidence/C22/junit.xml
 uv run python scripts/check_junit.py docs/evidence/C22/junit.xml
 ```
+
+### C24 — Publication technique
+
+Développement sur `card/C24` à partir de la copie locale C22, afin de comparer les limites présentées par le tableau de bord. Le main du dépôt initial est antérieur à Forge. La sous-commande est enregistrée dans le groupe `report` existant de `forge.evaluation.cli`.
+
+- Retour 0 pour `uv sync --locked --extra dev`, doctor, Ruff (analyse et format), `uv run forge report build` et `uv run forge report build --check`. Les documents régénérés ont aussi été comparés octet par octet au commit `b8cea0a`.
+- Retour 0 pour `uv run pytest -q tests/evaluation/test_report_build.py --junitxml=docs/evidence/C24/junit.xml` et la garde JUnit ciblée. [Tests](evidence/C24/junit.xml) et [contrôle des limites](evidence/C24/coherence.md).
+- [Rapport technique](REPORT.md), [résumé anglais](REPORT_EN.md), [fiche du paquet SIM](MODEL_CARD.md). Le générateur utilise les preuves versionnées et ne charge aucun modèle sérialisé. Les études NASA et ONNX ne sont pas encore disponibles.
+- Suite rapide hors slow et external sur la version finale, retour 1 pour pytest et la garde globale. Seuls les tests C21 de reprise et de boucle ouverte échouent sur l’ouverture du port local (`PermissionError`). Le contrôle des cartes réussit.
