@@ -1,6 +1,8 @@
 """Exercise the actual Streamlit script, including callbacks during a SIM replay."""
 
 import json
+import os
+from pathlib import Path
 from urllib.parse import urlsplit
 
 import httpx
@@ -32,17 +34,24 @@ def test_replay(bundle_path, tmp_path, monkeypatch):
     with TestClient(create_app(Bundle.load(bundle_path), db)) as api:
 
         def post(url, **kwargs):
-            return api.post(urlsplit(url).path, **kwargs)
+            return api.post(urlsplit(url).path, json=kwargs["json"])
 
         monkeypatch.setattr(httpx, "post", post)
 
         class Observer:
             def request(self, method, path, **kwargs):
                 response = api.request(method, path, **kwargs)
-                if path != "/v1/cycles" or len(seen) == 2:
+                if path != "/v1/cycles":
                     return response
                 prediction = response.json()
                 if prediction["decision"]["actions"] == ["accepter"]:
+                    return response
+                if len(seen) == 2:
+                    # After exercising both buttons, let the simulation finish unattended.
+                    api.post(
+                        f"/v1/decisions/{prediction['decision_id']}/ack",
+                        json={"accepted": True, "operator": "test-auto"},
+                    ).raise_for_status()
                     return response
                 app = view("Atelier")
                 app.text_input[0].set_value("test").run()
@@ -63,7 +72,19 @@ def test_replay(bundle_path, tmp_path, monkeypatch):
                     assert view("Données").dataframe
                 return response
 
-        replay(load_scenario("configs/scenarios/test.yaml"), Observer(), mode="closed", speed=1e12)
+        report = replay(
+            load_scenario("configs/scenarios/test.yaml"),
+            Observer(),
+            mode="closed",
+            speed=1e12,
+            wait_ack=True,
+        )
+    assert report.metrics["refusals"] == 1
+    if destination := os.getenv("FORGE_DASHBOARD_REPORT"):
+        report.limitations.append(
+            "FastAPI en mémoire, paquet de test. AppTest acquitte puis refuse, les interventions suivantes sont acquittées automatiquement. Aucune mesure de latence réseau."
+        )
+        report.write(Path(destination))
     assert seen == [True, False]
     assert len(view("Atelier").metric) == 2
     assert any(
