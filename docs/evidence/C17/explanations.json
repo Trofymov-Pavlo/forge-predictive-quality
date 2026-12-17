@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "37945a2a7e2775aac20df5814224e67638f71283b87480f4d334c31b44556038",
+  "seed": 3017,
+  "git_commit": "d14779b3e9e1492f11290d713e224b295f2f6860",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "demo",
+    "cycles": 1200,
+    "policy": {
+      "inspect_risk": 0.01,
+      "change_risk": 0.2,
+      "risk_window": 5,
+      "correction_threshold_um": 3.0,
+      "correction_min_parts": 5,
+      "horizon_parts": 0,
+      "anomaly_persist": 2,
+      "anomaly_window": 5,
+      "strong_anomaly_factor": 2.0,
+      "max_tool_life": 350,
+      "stop_minutes": 15.0
+    },
+    "training": "configs/train/tabular.yaml",
+    "history": "data/sim/demo",
+    "mention": "Rang supérieur à la médiane train et effet local de la plaquette ≤ −0,1 µm."
+  },
+  "partitions": {
+    "reference": "train",
+    "importance": "validation",
+    "concordance": "rejeu indépendant"
+  },
+  "metrics": {
+    "importance_non_causale": [
+      {
+        "variable": "power_peak_w",
+        "hausse de MAE (µm)": 0.28542481129980357,
+        "écart-type (µm)": 0.05694090756116207
+      },
+      {
+        "variable": "parts_since_tool_change",
+        "hausse de MAE (µm)": 0.2417352956992592,
+        "écart-type (µm)": 0.025046810400917913
+      },
+      {
+        "variable": "offset_change_since_last_meas_um",
+        "hausse de MAE (µm)": 0.20390407047888756,
+        "écart-type (µm)": 0.02216394860373943
+      },
+      {
+        "variable": "last_meas_same_insert",
+        "hausse de MAE (µm)": 0.17876369898148214,
+        "écart-type (µm)": 0.016946538816471103
+      },
+      {
+        "variable": "last_offset_correction_um",
+        "hausse de MAE (µm)": 0.0955465981092313,
+        "écart-type (µm)": 0.029397505993855197
+      },
+      {
+        "variable": "setpoint_offset_um",
+        "hausse de MAE (µm)": 0.09371336463337869,
+        "écart-type (µm)": 0.02023157289876093
+      },
+      {
+        "variable": "last_meas_bore_um_1",
+        "hausse de MAE (µm)": 0.08547240694658272,
+        "écart-type (µm)": 0.010942455506537037
+      },
+      {
+        "variable": "material_hrc_cert",
+        "hausse de MAE (µm)": 0.0837410575623064,
+        "écart-type (µm)": 0.01820243992156979
+      },
+      {
+        "variable": "last_meas_age_min",
+        "hausse de MAE (µm)": 0.05984735266391679,
+        "écart-type (µm)": 0.01851371169717206
+      },
+      {
+        "variable": "meas_ewma_um",
+        "hausse de MAE (µm)": 0.054787026814336115,
+        "écart-type (µm)": 0.011315774948622638
+      },
+      {
+        "variable": "power_rms_w",
+        "hausse de MAE (µm)": 0.042496728902308024,
+        "écart-type (µm)": 0.012117716767734214
+      },
+      {
+        "variable": "power_energy_kj",
+        "hausse de MAE (µm)": 0.041206938909635116,
+        "écart-type (µm)": 0.011955110648043412
+      }
+    ],
+    "exemples": {
+      "accepter": {
+        "cycle_id": "M1-0000000",
+        "phrases": [
+          "Pièce acceptée, intervalle prévu [1,3 à 7,5] µm pour une tolérance de ±8,0 µm.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (3,3 µm par rapport aux médianes d’entraînement, non causal)."
+        ]
+      },
+      "controler": {
+        "cycle_id": "M2-0000000",
+        "phrases": [
+          "Conformité incertaine, intervalle prévu [-0,9 à 9,0] µm pour une tolérance de ±8,0 µm.",
+          "Score de risque élevé sur cette pièce (0,0195).",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (3,3 µm par rapport aux médianes d’entraînement, non causal)."
+        ]
+      },
+      "corriger_offset": {
+        "cycle_id": "M1-0000004",
+        "phrases": [
+          "Écart moyen prévu de 4,6 µm. Corriger de -4,6 µm.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (3,3 µm par rapport aux médianes d’entraînement, non causal)."
+        ]
+      },
+      "corriger_offset, controler": {
+        "cycle_id": "M2-0000004",
+        "phrases": [
+          "Conformité incertaine, intervalle prévu [-0,8 à 9,1] µm pour une tolérance de ±8,0 µm.",
+          "Score de risque élevé sur cette pièce (0,0200).",
+          "Écart moyen prévu de 4,2 µm. Corriger de -4,2 µm.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (3,3 µm par rapport aux médianes d’entraînement, non causal)."
+        ]
+      },
+      "changer_plaquette": {
+        "cycle_id": "M2-0000281",
+        "phrases": [
+          "Vibration ou puissance anormale sur 2 cycles récents.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (-1,6 µm par rapport aux médianes d’entraînement, non causal)."
+        ]
+      },
+      "accepter (usure)": {
+        "cycle_id": "M1-0000320",
+        "phrases": [
+          "Pièce acceptée, intervalle prévu [-5,9 à 0,3] µm pour une tolérance de ±8,0 µm.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (-1,4 µm par rapport aux médianes d’entraînement, non causal).",
+          "Usure possible après 321 pièces. Effet local des indicateurs de plaquette sur la cote prévue de -0,1 µm (non causal)."
+        ]
+      },
+      "controler (usure)": {
+        "cycle_id": "M1-0000344",
+        "phrases": [
+          "Signal indisponible ou dégradé (degraded). Contrôler la pièce.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (-1,4 µm par rapport aux médianes d’entraînement, non causal).",
+          "Usure possible après 345 pièces. Effet local des indicateurs de plaquette sur la cote prévue de -0,2 µm (non causal)."
+        ]
+      },
+      "changer_plaquette (usure)": {
+        "cycle_id": "M1-0000349",
+        "phrases": [
+          "Limite de durée de vie atteinte après 350 pièces.",
+          "Effet local le plus marqué pour le groupe « mesures antérieures » (-1,4 µm par rapport aux médianes d’entraînement, non causal).",
+          "Usure possible après 350 pièces. Effet local des indicateurs de plaquette sur la cote prévue de -0,2 µm (non causal)."
+        ]
+      }
+    },
+    "latence_ms": {
+      "moyenne": 1.4002369291666668,
+      "p95": 1.9798184499999996,
+      "maximum": 3.303583
+    },
+    "usure": {
+      "dominante": {
+        "cycles": 106,
+        "mentions": 18,
+        "taux": 0.16981132075471697
+      },
+      "autre": {
+        "cycles": 1094,
+        "mentions": 30,
+        "taux": 0.027422303473491772
+      }
+    }
+  },
+  "limitations": [
+    "SIM uniquement, une graine. Usure dominante si son effet absolu sur la cote dépasse séparément réglage, décalage de plaquette, thermique et résidu (dureté, ébréchure et bruit réunis).",
+    "Indicateurs non causaux. Les substitutions de groupes peuvent produire des combinaisons rares. Les effets ne sont pas additifs.",
+    "Temps de formulation et de calcul des effets locaux sur un fil, hors décision et entraînement."
+  ],
+  "created_at": "2026-12-17T22:29:52.215663Z"
+}
