@@ -1,0 +1,7 @@
+DOCTOR=0
+RUFF=0
+FMT=0
+CARDS=0
+PYTEST=0
+JUNIT=0
+commit validé : 627c50b · 2026-12-18 · macOS arm64 · extras dev+tf+industrial · données BOSCH et NASA présentes

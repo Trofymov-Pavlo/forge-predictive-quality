@@ -50,6 +50,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
 | C23 | 2026-12-18, macOS arm64, Docker 29.5.3 | `docker compose build`, `up`, `scripts/smoke_test.sh` depuis un clone vierge ; `pytest tests/demo` ; suite rapide | 0 : image 2,54 Go, tableau de bord en 37 s à froid (entraînement inclus), 9 s sans ; job CI défini, exécution distante non faite | [Fumée](evidence/C23/smoke.txt) |
 | C15 | 2026-12-18, macOS arm64 | `pytest tests/models/test_wear.py` (3 tests) ; `forge train wear --config configs/train/wear_nasa.yaml` sur l'archive NASA réelle, deux passages (métriques identiques) | 0 : leave-one-case-out, 145 runs, CNN MAE 0,078 mm contre 0,142 mm pour rang+conditions ; un run corrompu écarté | [Rapport](evidence/C15/wear_nasa.json) · [Tableaux](evidence/C15/wear_nasa.md) · [JUnit](evidence/C15/junit.xml) |
+| C25 | 2026-12-18, macOS arm64 | Clone du commit `627c50b` : `doctor --external`, ruff check et format, `check_cards`, `pytest` complet (extras dev, tf, industrial ; tests `slow` et `external` inclus, données BOSCH et NASA présentes), garde JUnit ; `docker compose up` + `smoke_test.sh` (C23) | 0 : 424 tests, aucun saut ni échec | [JUnit complet](evidence/C25/all-tests.xml) · [Commandes](evidence/C25/commands.txt) · [Recette](RELEASE_CHECKLIST.md) · [Démo](DEMO.md) |
 
 ### C01 — détails
 
@@ -96,6 +97,8 @@ La commande complète de démonstration a duré 22,9 s au premier essai avec gé
 - L’accélération effective des deux rejeux complets atteint environ 4 494× en mode ouvert et 4 845× en mode fermé pour 6 000× demandés. Le débit HTTP limite le rattrapage. Pour le contrôle à 600×, le [relevé SQLite](evidence/C21/speed_600.json) donne 604× sur 1 733 cycles avant interruption volontaire du client (code 130). La tolérance de 2 % tient compte de la résolution d’une seconde sur 61 secondes de mesure. Le test à horloge contrôlée vérifie séparément une échéance à une microseconde près.
 
 ### CI distante
+
+- 2026-12-18, `main` : les exécutions des fusions C15, C26 et C27 ont échoué (test du tableau de bord après publication de l'étude NASA, et job Docker sur des volumes montés non inscriptibles) ; corrigés au commit `d4d8dfb` (jobs Docker et Python 3.12 réussis, voir ci-dessous pour 3.13).
 
 - 2026-12-10, GitHub Actions `ubuntu-latest`, commit `73cb9b2` : jobs Python 3.12 et 3.13 réussis ; `torch==2.15.0+cpu` installé ; 23 tests, aucun saut. Exécution `48627804979`.
 - Exécution précédente `48627634668` en échec : `astral-sh/setup-uv@v10` introuvable (l'action ne publie pas d'étiquette majeure), corrigé par épinglage sur `v10.4.2`.
