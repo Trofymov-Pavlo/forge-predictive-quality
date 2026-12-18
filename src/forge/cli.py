@@ -30,6 +30,7 @@ REGISTRARS: list[str] = [
     "forge.models.baselines",
     "forge.models.tabular",
     "forge.models.cnn",
+    "forge.models.wear",
     "forge.models.export_onnx",
     "forge.models.conformal",
     "forge.monitoring.drift",

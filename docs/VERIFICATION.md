@@ -49,6 +49,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C06 | 2026-12-18, macOS arm64 | `forge datasets nasa download` réel (repli data.nasa.gov, SHA-256 épinglé vérifié), `pytest tests/datasets/test_nasa_milling.py` (8 tests) puis `-m external` (1 test) | 0 : 16 cas, 167 runs, 146 avec VB | [Rapport](evidence/C06/runs_summary.json) · [JUnit](evidence/C06/junit.xml) · [JUnit external](evidence/C06/junit_external.xml) |
 | C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
 | C23 | 2026-12-18, macOS arm64, Docker 29.5.3 | `docker compose build`, `up`, `scripts/smoke_test.sh` depuis un clone vierge ; `pytest tests/demo` ; suite rapide | 0 : image 2,54 Go, tableau de bord en 37 s à froid (entraînement inclus), 9 s sans ; job CI défini, exécution distante non faite | [Fumée](evidence/C23/smoke.txt) |
+| C15 | 2026-12-18, macOS arm64 | `pytest tests/models/test_wear.py` (3 tests) ; `forge train wear --config configs/train/wear_nasa.yaml` sur l'archive NASA réelle, deux passages (métriques identiques) | 0 : leave-one-case-out, 145 runs, CNN MAE 0,078 mm contre 0,142 mm pour rang+conditions ; un run corrompu écarté | [Rapport](evidence/C15/wear_nasa.json) · [Tableaux](evidence/C15/wear_nasa.md) · [JUnit](evidence/C15/junit.xml) |
 
 ### C01 — détails
 
@@ -143,3 +144,9 @@ Le faible avantage apparent de l’entraînement depuis zéro aux budgets les pl
 ### Revue C22 du 18 décembre 2026
 
 Les vues Atelier et Décisions reprennent les motifs C17 avec leurs valeurs au moment du cycle. Études présente les comparaisons SIM sous dérive et ONNX, puis les données BOSCH de transfert. [Tests AppTest et rejeu](evidence/C22/review.xml) et garde JUnit réussis. Le [script de captures](../tests/dashboard/capture.py) a été exécuté le 2026-12-18 sur un rejeu réel ; captures sous `docs/evidence/C22/`. Pas de test de clic dans le navigateur : acquittement et refus restent couverts par AppTest.
+
+### C15 — détails
+
+- Source NASA, 16 cas. Le run 1 du cas 2 a des amplitudes jusqu'à 1e34 sur les six voies, alors que tous les autres runs restent sous 10 V (plage d'acquisition) : il est écarté par une règle écrite et listé dans le rapport (`metrics.excluded_runs`). Sans cet écart, Ridge et le CNN divergeaient (MAE de l'ordre de 1e28) : constaté, puis corrigé avant toute lecture de résultat exploitable.
+- Résultats (MAE, leave-one-case-out, IC bootstrap par cas à 95 %) : moyenne 0,200 ; rang+conditions 0,142 [0,100 ; 0,185] ; Ridge 0,106 [0,078 ; 0,142] ; GBM 0,128 [0,096 ; 0,165] ; CNN 0,078 [0,063 ; 0,095]. Les intervalles de Ridge, GBM et rang+conditions se recouvrent largement ; seul le CNN se détache légèrement de la baseline, avec une seule graine.
+- Limites : 16 cas dont 8 répétitions de réglages, hyperparamètres fixés sans recherche, variables temporelles seulement (fréquence d'échantillonnage inconnue). Aucune conclusion au-delà de ce jeu.

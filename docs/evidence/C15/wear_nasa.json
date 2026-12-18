@@ -1,0 +1,278 @@
+{
+  "schema_version": 1,
+  "source": "NASA",
+  "data_sha256": "71486a857939d1416c86c7cf0c469d5e69c7c30495e01ec8a0e13aafd2a313cb",
+  "seed": 0,
+  "git_commit": "ba9d3bf5962f096cff124813449787387ca090c1-dirty",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "data": "data/external/nasa_milling",
+    "seed": 0,
+    "ridge_alpha": 10.0,
+    "gbm": {
+      "n_estimators": 150,
+      "max_depth": 2,
+      "learning_rate": 0.05,
+      "subsample": 0.8
+    },
+    "cnn": {
+      "epochs": 150,
+      "lr": 0.01,
+      "channels": 8,
+      "downsample": 10,
+      "weight_decay": 0.001
+    },
+    "bootstrap": {
+      "n_boot": 2000,
+      "seed": 0
+    }
+  },
+  "partitions": {
+    "scheme": "leave-one-case-out",
+    "group": "case",
+    "cases": 16
+  },
+  "metrics": {
+    "target": "VB (mm), runs avec mesure",
+    "features": {
+      "signal_time_domain": 42,
+      "conditions": [
+        "doc_mm",
+        "feed_mm_rev",
+        "material"
+      ],
+      "rank": [
+        "run",
+        "time_min"
+      ]
+    },
+    "excluded_runs": [
+      {
+        "case": 2,
+        "run": 1,
+        "peak_abs": 1.044564768186717e+34
+      }
+    ],
+    "exclusion_rule": "run écarté si une voie dépasse 10.0 V en valeur absolue (plage d'acquisition ; tous les autres runs restent sous 10 V)",
+    "table": [
+      {
+        "model": "mean",
+        "runs": 145,
+        "mae_mm": 0.19976245898457912,
+        "mae_ci_low": 0.16079046586807477,
+        "mae_ci_high": 0.24814771424430493,
+        "rmse_mm": 0.26435883110562747,
+        "bias_mm": 0.0003798811040276768,
+        "cases_better_than_baseline": 2
+      },
+      {
+        "model": "baseline_rank_conditions",
+        "runs": 145,
+        "mae_mm": 0.14190895570732992,
+        "mae_ci_low": 0.09972117096133463,
+        "mae_ci_high": 0.18487197014348533,
+        "rmse_mm": 0.1999795544169559,
+        "bias_mm": 0.006995465419322247,
+        "cases_better_than_baseline": null
+      },
+      {
+        "model": "ridge",
+        "runs": 145,
+        "mae_mm": 0.10592048227305727,
+        "mae_ci_low": 0.07831055339900495,
+        "mae_ci_high": 0.14171585794212255,
+        "rmse_mm": 0.14848168795659603,
+        "bias_mm": 0.004686583141799396,
+        "cases_better_than_baseline": 12
+      },
+      {
+        "model": "gbm",
+        "runs": 145,
+        "mae_mm": 0.12796668977968953,
+        "mae_ci_low": 0.09553630159283236,
+        "mae_ci_high": 0.16453078424956938,
+        "rmse_mm": 0.1846557547970038,
+        "bias_mm": 0.016417398581881574,
+        "cases_better_than_baseline": 9
+      },
+      {
+        "model": "cnn",
+        "runs": 145,
+        "mae_mm": 0.07785128142093789,
+        "mae_ci_low": 0.06336576793323632,
+        "mae_ci_high": 0.09470631755924362,
+        "rmse_mm": 0.11174478642118912,
+        "bias_mm": -0.0006778436940291865,
+        "cases_better_than_baseline": 13
+      }
+    ],
+    "by_case": [
+      {
+        "case": 1,
+        "runs": 13,
+        "mae_mean": 0.1178787878787879,
+        "mae_baseline_rank_conditions": 0.1551383347391728,
+        "mae_ridge": 0.20061069343393356,
+        "mae_gbm": 0.17037689420606256,
+        "mae_cnn": 0.09220303361232465
+      },
+      {
+        "case": 2,
+        "runs": 12,
+        "mae_mean": 0.13986215538847116,
+        "mae_baseline_rank_conditions": 0.03848771453673461,
+        "mae_ridge": 0.11386019956425823,
+        "mae_gbm": 0.036799661240263785,
+        "mae_cnn": 0.07216953297456107
+      },
+      {
+        "case": 3,
+        "runs": 14,
+        "mae_mean": 0.14224645583424209,
+        "mae_baseline_rank_conditions": 0.08927769061741497,
+        "mae_ridge": 0.07751658128227253,
+        "mae_gbm": 0.09496176488559314,
+        "mae_cnn": 0.05143985876015254
+      },
+      {
+        "case": 4,
+        "runs": 7,
+        "mae_mean": 0.12319875776397517,
+        "mae_baseline_rank_conditions": 0.1256156752578447,
+        "mae_ridge": 0.09182335898280233,
+        "mae_gbm": 0.06062160873895915,
+        "mae_cnn": 0.06818082170827049
+      },
+      {
+        "case": 5,
+        "runs": 6,
+        "mae_mean": 0.21,
+        "mae_baseline_rank_conditions": 0.16481644540599738,
+        "mae_ridge": 0.09207700752749111,
+        "mae_gbm": 0.09942535888213455,
+        "mae_cnn": 0.06204835047324497
+      },
+      {
+        "case": 6,
+        "runs": 1,
+        "mae_mean": 0.3417361111111111,
+        "mae_baseline_rank_conditions": 0.32387857689661464,
+        "mae_ridge": 0.02704547468077989,
+        "mae_gbm": 0.15836649799133173,
+        "mae_cnn": 0.12010899186134338
+      },
+      {
+        "case": 7,
+        "runs": 7,
+        "mae_mean": 0.16704968944099377,
+        "mae_baseline_rank_conditions": 0.1426600329802265,
+        "mae_ridge": 0.07950164766577646,
+        "mae_gbm": 0.06585867237500458,
+        "mae_cnn": 0.04957971291882652
+      },
+      {
+        "case": 8,
+        "runs": 5,
+        "mae_mean": 0.18409999999999999,
+        "mae_baseline_rank_conditions": 0.12452567459887716,
+        "mae_ridge": 0.11449712503851708,
+        "mae_gbm": 0.12927991713092096,
+        "mae_cnn": 0.13529716300964356
+      },
+      {
+        "case": 9,
+        "runs": 9,
+        "mae_mean": 0.215531045751634,
+        "mae_baseline_rank_conditions": 0.13320585153719844,
+        "mae_ridge": 0.08907073809429898,
+        "mae_gbm": 0.08975038406533865,
+        "mae_cnn": 0.10396279341644712
+      },
+      {
+        "case": 10,
+        "runs": 10,
+        "mae_mean": 0.196,
+        "mae_baseline_rank_conditions": 0.103284651006385,
+        "mae_ridge": 0.044993450823839785,
+        "mae_gbm": 0.1086303601122185,
+        "mae_cnn": 0.05922970670461654
+      },
+      {
+        "case": 11,
+        "runs": 20,
+        "mae_mean": 0.20985199999999998,
+        "mae_baseline_rank_conditions": 0.20125003982108533,
+        "mae_ridge": 0.058102158261134254,
+        "mae_gbm": 0.09585036186091815,
+        "mae_cnn": 0.06012257173657418
+      },
+      {
+        "case": 12,
+        "runs": 12,
+        "mae_mean": 0.17280075187969923,
+        "mae_baseline_rank_conditions": 0.032459649531506186,
+        "mae_ridge": 0.05946438082661553,
+        "mae_gbm": 0.1436350187809363,
+        "mae_cnn": 0.0425776798526446
+      },
+      {
+        "case": 13,
+        "runs": 13,
+        "mae_mean": 0.4246212121212122,
+        "mae_baseline_rank_conditions": 0.3035163946596068,
+        "mae_ridge": 0.21989483089071327,
+        "mae_gbm": 0.26729466609378116,
+        "mae_cnn": 0.12275319489148948
+      },
+      {
+        "case": 14,
+        "runs": 7,
+        "mae_mean": 0.29543478260869566,
+        "mae_baseline_rank_conditions": 0.2129761647748762,
+        "mae_ridge": 0.13663342088550387,
+        "mae_gbm": 0.15374823333099044,
+        "mae_cnn": 0.14993703859192983
+      },
+      {
+        "case": 15,
+        "runs": 6,
+        "mae_mean": 0.16808153477218224,
+        "mae_baseline_rank_conditions": 0.10065634165547226,
+        "mae_ridge": 0.08560198210190928,
+        "mae_gbm": 0.30735455944354767,
+        "mae_cnn": 0.06312036047379177
+      },
+      {
+        "case": 16,
+        "runs": 3,
+        "mae_mean": 0.14744131455399062,
+        "mae_baseline_rank_conditions": 0.11607476808173868,
+        "mae_ridge": 0.1639475546774907,
+        "mae_gbm": 0.11754979195366853,
+        "mae_cnn": 0.08165884375572204
+      }
+    ]
+  },
+  "limitations": [
+    "16 cas, 145 runs mesurés retenus (un run à amplitude aberrante, hors plage d'acquisition, est écarté et listé) : aucune conclusion au-delà de ce jeu ; les cas 9 à 16 répètent les réglages 1 à 8 avec d'autres plaquettes.",
+    "Hyperparamètres fixés sans recherche ; un seul graine pour le CNN et le GBM.",
+    "Intervalles bootstrap par cas (16 blocs) : larges, à lire comme un ordre de grandeur.",
+    "Le rang et le temps du run, disponibles avant la mesure, portent l'essentiel du signal d'usure ; la baseline les utilise aussi.",
+    "Variables temporelles seulement : la fréquence d'échantillonnage par run n'est pas fournie.",
+    "Les importances et lectures physiques sont descriptives, pas causales."
+  ],
+  "created_at": "2026-12-18T13:41:19.880249Z"
+}

@@ -11,6 +11,7 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 - **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole d'évaluation anti-fuite ;
 - **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn et 1D-CNN PyTorch, intervalles conformes, surveillance de la dérive ;
 - **SIM** : décision sous coûts hypothétiques, évaluée en boucle fermée contre la pratique actuelle ;
+- **NASA (données réelles)** : usure VB du fraisage, régression par cas laissé de côté ; le CNN (MAE 0,078 mm) devance la baseline rang+conditions (0,142 mm) sur un jeu de 16 cas, une graine ([rapport](docs/evidence/C15/wear_nasa.md)) ;
 - **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage.
 
 Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts.
