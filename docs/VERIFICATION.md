@@ -34,6 +34,10 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C05 | 2026-12-12, macOS arm64 | `forge datasets bosch download` (réel, 1 702 fichiers) ; `verify` ; `summary` ; `pytest tests/datasets` puis `-m external` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` | 0 partout (11 tests C05 dont 1 `external` sur les vraies données ; 277 tests rapides au total, 0 saut) ; `doctor --external` : 1 (données NASA absentes, carte C06) | `docs/evidence/C05/`, `docs/data/BOSCH.md` |
 | C13 | 2026-12-12, macOS arm64 | `pytest tests/anomaly` puis `-m external` ; `forge train anomaly` BOSCH (deux passages, tableaux identiques) et SIM ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (12 tests C13, 1 `external` ; 288 tests rapides au total, 0 saut) | `docs/evidence/C13/` (rapports, tableaux, figures) |
 | C16 | 2026-12-14, macOS arm64 | `pytest tests/decision` ; `forge decide evaluate` drift puis demo (`--params`), 20 graines ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (35 tests C16 ; 323 tests rapides au total, 0 saut ; 6 tests `slow`/`external` des autres cartes non relancés) | `docs/evidence/C16/` (rapports JSON, tableaux, figures) |
+| C11 | 2026-12-15, macOS 26.6.2 arm64 | `forge train cnn --config configs/train/cnn.yaml` sur demo, génération des tableaux et courbes, `pytest tests/models/test_cnn.py`, suite rapide et gardes JUnit, ruff, doctor, docs des contrats et variables, tableau local | 0 partout (5 tests C11, 328 tests rapides, 0 saut ; 6 tests slow/external des autres cartes non relancés) | `docs/evidence/C11/` |
+| C18 | 2026-12-15, macOS arm64 | `forge train --config configs/train/demo.yaml`, `registry list/show/promote/verify`, tests du registre, suite rapide, gardes JUnit, Ruff, doctor, contrôles des contrats, variables et cartes locales | 0 partout (6 tests du registre, 334 tests rapides, 0 saut, 6 tests slow/external exclus) | [Manifeste](evidence/C18/manifest.json), [fiche](evidence/C18/MODEL.md), [JUnit](evidence/C18/junit.xml) |
+| C19 | 2026-12-15, macOS arm64 | `pytest tests/serving`, Uvicorn et `scripts/load_test.py`, suite rapide avec `OMP_NUM_THREADS=1`, gardes JUnit, Ruff, doctor, contrats, variables et cartes locales | 0 partout, 7 tests API, 341 tests rapides réussis, 6 slow/external exclus, avertissement de dépréciation de httpx dans TestClient | [JUnit](evidence/C19/junit.xml), [latence](evidence/C19/latency.json), [API](API.md) |
+| C21 | 2026-12-15, macOS arm64 | `pytest tests/replay`, rejeux HTTP `drift`, référence hors ligne C16, suite rapide, gardes JUnit, Ruff, doctor et cartes | 0 sur les deux rejeux complets et les validations, 5 tests C21, 346 tests rapides réussis, 6 slow/external exclus, avertissement TestClient sur httpx | [JUnit](evidence/C21/junit.xml), [ouvert](evidence/C21/drift_open.json), [fermé](evidence/C21/drift_closed.json) |
 
 ### C01 — détails
 
@@ -52,6 +56,32 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 
 - Ingestion de `demo` (24 005 cycles gardés sur 24 071 simulés) : 1,2 s au premier passage, 0,44 s à la relance (aucun fichier d'acquisition relu) ; limite de la carte : < 1 min. Source : `docs/evidence/C04/ingest_timing.txt`, `docs/evidence/C04/data_quality_demo.json`.
 - Oracle : `curated/` égale `reference/` privé des cycles perdus (trous et lignes tronquées, listés par le manifeste), à l'identique pour toutes les tables et voies, avec une tolérance relative de 1e-6 pour la puissance déclarée en kW ; rejets par raison égaux aux défauts injectés ; vérifié sur un petit scénario à trois machines (tests rapides) et sur `demo` (test `slow`).
+
+### C11 — détails
+
+- Sur le test de `demo` (SIM), le CNN avec contexte atteint **1,221 µm** de MAE sur la cote vraie, contre **1,222 µm** pour le tabulaire retenu et **1,406 µm** pour la référence d'usure. Les intervalles bootstrap se recouvrent. La variante signaux seuls atteint **1,613 µm**. [Comparatif C09/C10/C11](evidence/C11/cnn_demo.md)
+- Le tabulaire présente une PR-AUC de **0,759**, contre **0,698** pour le CNN complet à la première graine. Le seuil du CNN a été choisi avec trois positifs mesurés en validation. [Résultats à trois graines](evidence/C11/cnn_seeds.md)
+- Sur Apple M5, macOS 26.6.2 arm64 et un thread PyTorch, la latence du CNN complet est de **0,535 ms** au p50 et **0,595 ms** au p95, sur 200 prédictions individuelles. Les six entraînements CNN durent **55,8 s** au total. La commande complète prend **93,7 s**, comparaison avec les références comprise. [Rapport JSON](evidence/C11/cnn_demo.json) · [Courbes d'apprentissage](evidence/C11/cnn_demo_learning.png)
+- Répéter l'entraînement avec les mêmes entrées et la même graine donne des prédictions identiques dans le test dédié. Le test vérifie l'égalité après rechargement et une tolérance absolue de 10⁻⁵ en passage lot → cycle.
+
+- Le checkpoint de `demo` donne la même empreinte SHA-256 des prédictions sur 16 cycles dans deux processus Python distincts.
+
+### C18 — détails
+
+La commande complète de démonstration a duré 22,9 s au premier essai avec génération des exports, puis 18,4 s au commit `2f47c6a` avec réingestion isolée des exports existants. Durées affichées par la commande sur Apple M5, hors démarrage de Python. Les deux paquets ont rendu les mêmes décisions et entrées d'audit sur les 50 premiers cycles rejoués, identifiant de version exclu. Les tests comparent aussi les métriques et les scores à graine constante et vérifient le rechargement dans un processus neuf.
+
+### C19 — détails
+
+- Le test de parité rejoue le scénario SIM `test` depuis son début, y compris les résultats de contrôle reçus après un changement de partition. Chaque cycle est comparé au flux hors ligne pour les variables, les estimations et la décision.
+- Essai HTTP sur Apple M5, macOS arm64, un processus Uvicorn sur la boucle locale avec audit SQLite. Le p95 du premier essai à trois machines était de 65,4 ms. Le service réutilise la prédiction de cote pour l’intervalle conforme et limite le parallélisme OpenMP dans le thread d’inférence. Le [rapport final](evidence/C19/latency.json) mesure 6,42 ms en séquentiel et 18,34 ms à trois machines au p95, sur 300 cycles par phase après préchauffage.
+- Reproduction avec le paquet C18 actif et une session neuve via `uv run uvicorn forge.serving.api:app --port 8000` puis `uv run python scripts/load_test.py --url http://127.0.0.1:8000 --out docs/evidence/C19/latency.json`. Les temps de requêtes de mesure et d’événement sont exclus.
+
+### C21 — détails
+
+- Deux instances locales Uvicorn, une par rejeu, même paquet C18. Commande `uv run forge replay --scenario configs/scenarios/drift.yaml --api http://127.0.0.1:8000 --speed 6000x --mode closed`, puis variante `open` sur le port 8001. Le premier démarrage simultané a rencontré un verrou SQLite. Après correction et relance du mode fermé, les deux rejeux ont abouti. Le mode ouvert a démarré au commit `e186a63`, le mode fermé au commit `7363ea9`. Les rapports indiquent le commit présent à la fin de chaque exécution.
+- Les bilans complets sont identiques à ceux de `run_closed_loop` pour `PracticePolicy()` et `ForgePolicy(bundle.models, bundle.params)` à la graine 43. Les séquences SQLite sont continues et les nombres de cycles et de mesures correspondent aux bilans. Le test sous Uvicorn redémarre le serveur après une réponse perdue et vérifie que chaque cycle produit une seule décision.
+- Sur ce scénario SIM avec dérive, Forge livre 1 896 pièces non conformes sur 48 063, contre 1 637 sur 48 125 en pratique actuelle. Les contrôles supplémentaires de Forge atteignent 2 908. Cette comparaison porte sur une seule graine.
+- L’accélération effective des deux rejeux complets atteint environ 4 494× en mode ouvert et 4 845× en mode fermé pour 6 000× demandés. Le débit HTTP limite le rattrapage. Pour le contrôle à 600×, le [relevé SQLite](evidence/C21/speed_600.json) donne 604× sur 1 733 cycles avant interruption volontaire du client (code 130). La tolérance de 2 % tient compte de la résolution d’une seconde sur 61 secondes de mesure. Le test à horloge contrôlée vérifie séparément une échéance à une microseconde près.
 
 ### CI distante
 

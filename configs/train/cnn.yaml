@@ -1,0 +1,14 @@
+# Métrologie virtuelle sur signaux bruts (C11). Source SIM.
+data: data/sim/demo
+tabular_config: configs/train/tabular.yaml
+seeds: [0, 1, 2]  # la première graine est celle du checkpoint livré
+n_boot: 1000
+latency_cycles: 200
+cpu_threads: 1
+model:
+  epochs: 30
+  patience: 6
+  batch_size: 128
+  learning_rate: 0.002
+  channels: 12
+  pc_weight: 1.0

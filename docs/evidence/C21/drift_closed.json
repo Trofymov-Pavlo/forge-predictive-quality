@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "f16602f1a42d2d89f166b8aed660cd6eed09d755db4ea942c04e2e68036bf0a3",
+  "seed": 43,
+  "git_commit": "0129af730508491af595eec9b909115d3c21c591",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "drift",
+    "mode": "closed",
+    "speed": 6000.0,
+    "wait_ack": false,
+    "run_id": "2b25c6065aca43719c613e52a2e189cd",
+    "bundle_id": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336"
+  },
+  "partitions": {
+    "calendar": {
+      "timezone": "Europe/Paris",
+      "start_date": "2026-10-19",
+      "days": 20,
+      "working_weekdays": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "shifts": [
+        {
+          "name": "matin",
+          "start": "06:00:00",
+          "end": "14:00:00"
+        },
+        {
+          "name": "apres-midi",
+          "start": "14:00:00",
+          "end": "22:00:00"
+        }
+      ],
+      "pauses": [
+        {
+          "start": "10:00:00",
+          "end": "10:20:00"
+        },
+        {
+          "start": "18:00:00",
+          "end": "18:20:00"
+        }
+      ]
+    }
+  },
+  "metrics": {
+    "outcome": {
+      "policy": "P2 Forge",
+      "seed": 43,
+      "parts": 48063,
+      "nonconforming_produced": 2327,
+      "nonconforming_delivered": 1896,
+      "scrapped": 464,
+      "conforming_scrapped": 33,
+      "inspections_routine": 4804,
+      "inspections_extra": 2908,
+      "tool_changes": 153,
+      "offset_corrections": 572,
+      "stops": 4,
+      "stop_minutes": 60.0
+    },
+    "refusals": 0,
+    "messages": 56830,
+    "retries": 0,
+    "elapsed_s": 351.582836208996,
+    "simulated_s": 1703389.62,
+    "effective_speed": 4844.916886066167
+  },
+  "limitations": [
+    "SIM : la conformité vraie sert uniquement au bilan de production.",
+    "Le facteur demandé dépend du débit HTTP, des interruptions et de la disponibilité de l’opérateur."
+  ],
+  "created_at": "2026-12-15T20:37:08.098555Z"
+}

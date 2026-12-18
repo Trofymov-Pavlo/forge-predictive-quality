@@ -1,0 +1,317 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "created_at": "2026-12-15T20:13:14.750137+00:00",
+  "git_commit": "2f47c6a6fcd7c33b1a4bdc0632a75d62c87367d4",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "seed": 0,
+  "data_sha256": "37945a2a7e2775aac20df5814224e67638f71283b87480f4d334c31b44556038",
+  "simulator_version": "1.0.0",
+  "raw_sha256": "6a9fb76b19a3d2587de81d54f6e3fa029cf506a9b40bfb4cd520177d0d0b714d",
+  "partitions": {
+    "train": {
+      "first_day": 0,
+      "days": 5,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-23T22:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 5,
+      "days": 2,
+      "start_local": "2026-10-24",
+      "start_utc": "2026-10-23T22:00:00+00:00",
+      "end_utc": "2026-10-25T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 7,
+      "days": 1,
+      "start_local": "2026-10-26",
+      "start_utc": "2026-10-25T23:00:00+00:00",
+      "end_utc": "2026-10-26T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 8,
+      "days": 2,
+      "start_local": "2026-10-27",
+      "start_utc": "2026-10-26T23:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    }
+  },
+  "decision_report": "decision_demo.json",
+  "decision_report_sha256": "01bee8ef7df0400265179eabc2272446b2f14942fe7422b549833fc58abcfaa2",
+  "config": {
+    "scenario": {
+      "name": "demo",
+      "seed": 42,
+      "calendar": {
+        "timezone": "Europe/Paris",
+        "start_date": "2026-10-19",
+        "days": 10,
+        "working_weekdays": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "shifts": [
+          {
+            "name": "matin",
+            "start": "06:00:00",
+            "end": "14:00:00"
+          },
+          {
+            "name": "apres-midi",
+            "start": "14:00:00",
+            "end": "22:00:00"
+          }
+        ],
+        "pauses": [
+          {
+            "start": "10:00:00",
+            "end": "10:20:00"
+          },
+          {
+            "start": "18:00:00",
+            "end": "18:20:00"
+          }
+        ]
+      },
+      "machines": [
+        {
+          "machine_id": "M1",
+          "program_id": "BAGUE-A",
+          "spindle_speed_rpm": 2000.0,
+          "feed_mm_rev": 0.1,
+          "cycle_time_s": 45.0
+        },
+        {
+          "machine_id": "M2",
+          "program_id": "BAGUE-A",
+          "spindle_speed_rpm": 2000.0,
+          "feed_mm_rev": 0.1,
+          "cycle_time_s": 45.0
+        },
+        {
+          "machine_id": "M3",
+          "program_id": "BAGUE-B",
+          "spindle_speed_rpm": 1800.0,
+          "feed_mm_rev": 0.12,
+          "cycle_time_s": 50.0
+        }
+      ],
+      "quality": {
+        "bore_tolerance_um": 8.0,
+        "roundness_max_um": 4.0,
+        "ra_max_um": 0.8
+      },
+      "physics": {
+        "wear": {
+          "rate_mm_per_cycle": 0.00075,
+          "rate_cv": 0.2,
+          "hardness_sensitivity": 0.05,
+          "bore_um_per_mm": -20.0,
+          "vb_limit_mm": 0.3
+        },
+        "thermal": {
+          "amplitude_um": 5.0,
+          "warmup_tau_min": 30.0,
+          "cooldown_tau_min": 60.0
+        },
+        "material": {
+          "hrc_mean": 60.0,
+          "hrc_sd": 1.0,
+          "cert_noise_sd": 0.5,
+          "lot_size_parts": 200
+        },
+        "insert_change": {
+          "position_sd_um": 2.0
+        },
+        "chatter": {
+          "vb_threshold_mm": 0.25,
+          "hrc_threshold": 62.5,
+          "frequency_hz": 300.0,
+          "roundness_gain_um": 3.0
+        },
+        "chipping": {
+          "probability_per_cycle": 0.0001,
+          "wear_jump_mm": 0.15
+        },
+        "sensors": {
+          "power_rate_hz": 250.0,
+          "vibration_rate_hz": 1000.0,
+          "dropout_probability": 0.002,
+          "frozen_probability": 0.001,
+          "spike_probability": 0.003
+        },
+        "operator": {
+          "window_parts": 3,
+          "correction_threshold_um": 4.0,
+          "tool_life_parts": 350
+        }
+      },
+      "faults": [],
+      "control": {
+        "station_id": "G1",
+        "sample_every_n": 10,
+        "delay_min_mean": 20.0,
+        "delay_min_sd": 5.0,
+        "gauge_noise_um": 0.8
+      },
+      "splits": {
+        "train_days": 5,
+        "validation_days": 2,
+        "calibration_days": 1,
+        "test_days": 2
+      }
+    },
+    "tabular": {
+      "data": "data/sim/demo",
+      "seed": 0,
+      "n_boot": 1000,
+      "time_budget_s": 120.0,
+      "quantiles": [
+        0.05,
+        0.5,
+        0.95
+      ],
+      "grid": {
+        "ridge": {
+          "alpha": [
+            0.1,
+            1.0,
+            10.0,
+            100.0
+          ]
+        },
+        "hgb": {
+          "learning_rate": [
+            0.03,
+            0.1
+          ],
+          "max_leaf_nodes": [
+            7,
+            15
+          ],
+          "min_samples_leaf": [
+            20,
+            50
+          ],
+          "max_iter": [
+            150,
+            400
+          ]
+        },
+        "classifier": {
+          "learning_rate": [
+            0.03,
+            0.1
+          ],
+          "max_leaf_nodes": [
+            7,
+            15
+          ],
+          "min_samples_leaf": [
+            20
+          ],
+          "max_iter": [
+            100
+          ]
+        }
+      },
+      "optimism_seeds": 5,
+      "label_shuffle_tolerance_um": 0.25
+    },
+    "decision": {
+      "inspect_risk": 0.005,
+      "change_risk": 0.1,
+      "risk_window": 5,
+      "correction_threshold_um": 2.0,
+      "correction_min_parts": 5,
+      "horizon_parts": 0,
+      "anomaly_persist": 2,
+      "anomaly_window": 5,
+      "strong_anomaly_factor": 2.0,
+      "max_tool_life": 350,
+      "stop_minutes": 15.0
+    },
+    "drift": {
+      "monitored": [
+        "power_mean_w",
+        "power_std_w",
+        "power_rms_w",
+        "power_peak_w",
+        "power_energy_kj",
+        "vib_mean_g",
+        "vib_std_g",
+        "vib_rms_g",
+        "vib_peak_g",
+        "vib_crest_factor",
+        "vib_kurtosis",
+        "vib_skewness",
+        "vib_dominant_hz",
+        "vib_centroid_hz",
+        "vib_band_rotation",
+        "vib_band_mid",
+        "vib_band_chatter",
+        "vib_band_high",
+        "coolant_temp_c",
+        "cycle_time_s"
+      ],
+      "window": 300,
+      "stride": 25,
+      "bins": 10,
+      "domain_window": 400,
+      "domain_stride": 100,
+      "reference_sample": 400,
+      "persist": 2,
+      "threshold_quantile": 0.99,
+      "threshold_margin": 1.25,
+      "ewma_limit_min": 4.0,
+      "cusum_limit_min": 9.0,
+      "quality_window": 100,
+      "quality_floor": 0.05,
+      "coverage": 0.9,
+      "coverage_window": 50,
+      "coverage_z": 3.5,
+      "min_reference": 50,
+      "min_residuals": 10,
+      "pending_limit": 2000,
+      "seed": 0
+    }
+  },
+  "metrics": {
+    "regressor": "ridge",
+    "score_source": "classifier",
+    "anomaly_method": "rms_spc",
+    "conformal_quantiles_um": {
+      "M1": 3.0911747004685033,
+      "M2": 4.946992116153016,
+      "M3": 3.174450506648951
+    },
+    "validation_mae_um": 1.1272768871201997,
+    "calibration_parts": 268,
+    "target_coverage": 0.9,
+    "anomaly_threshold": 2.4602493658466837
+  },
+  "files": {
+    "MODEL.md": "fb86ec773f11d097b6c56739f8143b1e1a79c1fe07be034e846b4ad1ad102490",
+    "models.joblib": "aa8e60262507e30a128c9f7a86fcb9acfb8ecfb05f4d18619f5e12c57f9d615b"
+  },
+  "bundle_id": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336"
+}

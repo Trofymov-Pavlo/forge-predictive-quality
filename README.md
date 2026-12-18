@@ -9,13 +9,13 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 **En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui :
 
 - **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole d'évaluation anti-fuite ;
-- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn, intervalles conformes, surveillance de la dérive ;
+- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn et 1D-CNN PyTorch, intervalles conformes, surveillance de la dérive ;
 - **SIM** : décision sous coûts hypothétiques, évaluée en boucle fermée contre la pratique actuelle ;
 - **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage.
 
 Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts.
 
-Pas encore là : 1D-CNN, usure NASA, explications, service temps réel, tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+Les travaux prévus incluent l'usure NASA, les explications et le tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
 
 ## Démarrage
 
@@ -37,6 +37,62 @@ uv run forge baselines evaluate --data data/sim/demo --out artifacts/reports/bas
 uv run forge train tabular --config configs/train/tabular.yaml --out artifacts/reports/tabular_demo.json --figures artifacts/figures
 uv run forge report table artifacts/reports/tabular_demo.json   # tableau généré depuis le rapport
 ```
+
+Après l'ingestion de `demo`, comparer les modèles tabulaires et le 1D-CNN sur les mêmes cycles de test. Le comparatif inclut la variante signaux seuls, les intervalles bootstrap et la latence CPU. [Résultats SIM](docs/evidence/C11/cnn_demo.md)
+
+```sh
+uv run forge train cnn --config configs/train/cnn.yaml --out artifacts/reports/cnn_demo.json --figures artifacts/figures
+uv run forge report table artifacts/reports/cnn_demo.json
+```
+
+## Entraîner et activer un modèle local
+
+Le pipeline SIM génère les exports de `demo` à la première exécution, puis vérifie leurs empreintes à chaque entraînement. Il réunit le prédicteur tabulaire de C16, les intervalles conformes, les détecteurs et les paramètres de décision dans un paquet identifié par SHA-256. [Fiche du modèle de démonstration](docs/evidence/C18/MODEL.md)
+
+```sh
+uv run forge train --config configs/train/demo.yaml
+uv run forge registry list
+```
+
+Pour activer le paquet choisi, remplacer `ID` par son identifiant complet. Utiliser uniquement des paquets locaux de confiance car le chargement repose sur Joblib.
+
+```sh
+uv run forge registry show ID
+uv run forge registry promote ID
+uv run forge registry verify current
+```
+
+## Tester le service local
+
+Après activation du paquet de démonstration, lancer un seul processus Uvicorn. Cette API de démonstration sans authentification est destinée à la boucle locale.
+
+```sh
+uv run uvicorn forge.serving.api:app --host 127.0.0.1 --port 8000
+```
+
+Dans un autre terminal, depuis le même dossier, lancer le scénario de charge sur une session neuve.
+
+```sh
+uv run python scripts/load_test.py --url http://127.0.0.1:8000 --out artifacts/reports/latency.json
+```
+
+Le service garde l’état des machines en mémoire jusqu’au redémarrage. SQLite conserve le journal des requêtes, décisions et réponses opérateur dans `artifacts/audit.sqlite`. [Contrat HTTP](docs/API.md) · [Latence sur données simulées](docs/evidence/C19/latency.json)
+
+## Rejouer la production simulée
+
+Lancer le service local dans une session neuve, puis exécuter dans un second terminal depuis le même dossier.
+
+```sh
+uv run forge replay --scenario configs/scenarios/test.yaml --api http://127.0.0.1:8000 --speed 12000x --mode closed --out artifacts/reports/closed.json
+```
+
+En mode `closed`, le simulateur applique les décisions de Forge. Avec `--wait-ack`, il attend la réponse de l’opérateur pour chaque intervention proposée. Un refus annule les actions de cette décision. Pour comparer à la pratique actuelle, redémarrer Uvicorn et relancer la commande avec `--mode open --out artifacts/reports/open.json`. Garder le même scénario pour conserver la graine.
+
+La vitesse porte sur le calendrier simulé, pauses et nuits comprises. Le débit HTTP peut limiter l’accélération. Le bilan compte les pièces non conformes livrées, les rebuts, les contrôles, les changements de plaquette et les arrêts. [Rejeu fermé sous dérive](docs/evidence/C21/drift_closed.json) · [Pratique actuelle sous dérive](docs/evidence/C21/drift_open.json)
+
+En cas de coupure, garder le client en marche et relancer Uvicorn avec le même paquet et le même journal SQLite. Le serveur reconstruit l’état à partir des messages déjà traités. Ctrl+C interrompt le client. Une nouvelle commande démarre un nouveau rejeu.
+
+## Données externes et options
 
 Données réelles Bosch (environ 1 Go, CC-BY-4.0) et détection d'anomalies, quelques minutes après le téléchargement :
 
