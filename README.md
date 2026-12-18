@@ -6,17 +6,15 @@ Projet personnel préparé pour une candidature en IA industrielle. **Aucune aff
 
 ## État
 
-**En développement.** La conception est terminée ; le code est construit carte par carte, chacune avec ses preuves dans `docs/evidence/`. Exécutable aujourd'hui :
+**Version 1.0.0** : les cartes P0 et les extensions P1 et P2 de développement sont terminées, chacune avec ses preuves dans `docs/evidence/` et son entrée dans le [journal de vérification](docs/VERIFICATION.md). Démonstration en une commande (Docker) et [script de 5 minutes](docs/DEMO.md) ; [liste de recette](docs/RELEASE_CHECKLIST.md) ; [rapport technique](docs/REPORT.md) et [résumé anglais](docs/REPORT_EN.md).
 
-- **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole d'évaluation anti-fuite ;
-- **SIM** : baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn et 1D-CNN PyTorch, intervalles conformes, surveillance de la dérive ;
-- **SIM** : décision sous coûts hypothétiques, évaluée en boucle fermée contre la pratique actuelle ;
-- **NASA (données réelles)** : usure VB du fraisage, régression par cas laissé de côté ; le CNN (MAE 0,078 mm) devance la baseline rang+conditions (0,142 mm) sur un jeu de 16 cas, une graine ([rapport](docs/evidence/C15/wear_nasa.md)) ;
-- **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage.
+Ce qui est exécutable :
 
-Ce qui ne marche pas encore bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts.
+- **SIM** : simulateur de ligne de tournage dur, ingestion d'exports hétérogènes vers Parquet/DuckDB avec rapport qualité, variables « as-of », protocole anti-fuite, baselines métier (SPC, pratique actuelle), métrologie virtuelle Scikit-learn et 1D-CNN PyTorch (portage Keras comparé), intervalles conformes, surveillance de la dérive, décision sous coûts hypothétiques évaluée en boucle fermée, API FastAPI à état avec audit SQLite, export ONNX, rejeu de production, passerelle OPC UA locale, tableau de bord Streamlit ;
+- **NASA (données réelles)** : usure VB du fraisage, validation en laissant un cas de côté ; le CNN (MAE 0,078 mm) devance la baseline rang + conditions (0,142 mm) sur 16 cas et une graine ([rapport](docs/evidence/C15/wear_nasa.md)) ;
+- **BOSCH (données réelles)** : téléchargement vérifié et détection d'anomalies sur les vibrations de fraisage, transfert inter-machines.
 
-Les travaux prévus incluent l'usure NASA, les explications et le tableau de bord. Voir [l'état réel des vérifications](docs/VERIFICATION.md).
+Ce qui ne marche pas bien, et les rapports le disent : les seuils d'anomalie appris en 2019 donnent beaucoup trop de fausses alertes en 2020-2021 et sur une autre machine ([rapport](docs/evidence/C13/anomaly_bosch_table.md)) ; la surveillance de dérive alerte trop souvent hors dérive ([rapport](docs/evidence/C14/drift_demo_false_alarm_table.md)) ; la politique de décision coûte moins que toutes les références sans dérive ([rapport](docs/evidence/C16/decision_demo.md)) mais **plus que toutes avec dérive** ([rapport](docs/evidence/C16/decision_drift.md)) : elle ne doit pas piloter une machine en l'état. Gains et pertes sont simulés sous hypothèses de coûts. Limites de la recette : image Docker mesurée sur arm64 uniquement, démonstration non chronométrée à voix haute.
 
 ## Démarrage
 
