@@ -48,6 +48,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C26 | 2026-12-18, macOS arm64 | Portage Keras, tests des entrées et masques (code 0) | Extra tf indisponible (DNS). Tests TensorFlow en échec, aucune mesure Keras. | [Preuves](evidence/C26/) |
 | C06 | 2026-12-18, macOS arm64 | `forge datasets nasa download` réel (repli data.nasa.gov, SHA-256 épinglé vérifié), `pytest tests/datasets/test_nasa_milling.py` (8 tests) puis `-m external` (1 test) | 0 : 16 cas, 167 runs, 146 avec VB | [Rapport](evidence/C06/runs_summary.json) · [JUnit](evidence/C06/junit.xml) · [JUnit external](evidence/C06/junit_external.xml) |
 | C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
+| C23 | 2026-12-18, macOS arm64, Docker 29.5.3 | `docker compose build`, `up`, `scripts/smoke_test.sh` depuis un clone vierge ; `pytest tests/demo` ; suite rapide | 0 : image 2,54 Go, tableau de bord en 37 s à froid (entraînement inclus), 9 s sans ; job CI défini, exécution distante non faite | [Fumée](evidence/C23/smoke.txt) |
 
 ### C01 — détails
 

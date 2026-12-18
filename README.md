@@ -45,6 +45,15 @@ uv run forge train cnn --config configs/train/cnn.yaml --out artifacts/reports/c
 uv run forge report table artifacts/reports/cnn_demo.json
 ```
 
+## Démonstration en une commande (Docker)
+
+```sh
+docker compose up --build        # entraîne le paquet SIM à froid, puis API, tableau de bord et rejeu
+bash scripts/smoke_test.sh       # santé, tableau de bord, cycles scorés
+```
+
+Ouvrir http://localhost:8501. Sans Docker : `uv run forge demo`. Données simulées, aucune donnée NTN. [Mesures](docs/evidence/C23/smoke.txt)
+
 ## Entraîner et activer un modèle local
 
 Le pipeline SIM génère les exports de `demo` à la première exécution, puis vérifie leurs empreintes à chaque entraînement. Il réunit le prédicteur tabulaire de C16, les intervalles conformes, les détecteurs et les paramètres de décision dans un paquet identifié par SHA-256. [Fiche du modèle de démonstration](docs/evidence/C18/MODEL.md)

@@ -38,6 +38,7 @@ REGISTRARS: list[str] = [
     "forge.decision.evaluate",
     "forge.registry.cli",
     "forge.replay.cli",
+    "forge.demo.cli",
 ]
 
 

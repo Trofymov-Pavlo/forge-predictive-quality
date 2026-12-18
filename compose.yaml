@@ -1,0 +1,35 @@
+# Forge : démonstration SIM (données simulées, aucune donnée NTN).
+x-forge: &forge
+  build: .
+  image: forge-demo
+  volumes: [./data:/app/data, ./artifacts:/app/artifacts]
+
+services:
+  prepare:
+    <<: *forge
+    command: ["demo", "--prepare-only"]
+  api:
+    <<: *forge
+    entrypoint: ["uvicorn", "forge.serving.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: []
+    ports: ["8000:8000"]
+    depends_on: {prepare: {condition: service_completed_successfully}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 5s
+      retries: 30
+  dashboard:
+    <<: *forge
+    entrypoint: ["streamlit", "run", "dashboard/app.py", "--server.headless", "true", "--server.address", "0.0.0.0", "--server.port", "8501"]
+    command: []
+    ports: ["8501:8501"]
+    environment: {FORGE_API: "http://api:8000"}
+    depends_on: {api: {condition: service_healthy}}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8501/_stcore/health')"]
+      interval: 5s
+      retries: 30
+  replay:
+    <<: *forge
+    command: ["replay", "--scenario", "configs/scenarios/demo.yaml", "--api", "http://api:8000", "--mode", "closed", "--speed", "600x"]
+    depends_on: {dashboard: {condition: service_healthy}}

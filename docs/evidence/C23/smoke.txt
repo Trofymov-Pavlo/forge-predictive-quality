@@ -1,0 +1,6 @@
+# Test de fumée C23 · 2026-12-18 · macOS arm64, Docker 29.5.3, clone vierge de card/C23
+Image forge-demo : 2,54 Go (torch CPU, arm64) · démarrage à froid avec entraînement du paquet : 37 s jusqu'au tableau de bord ; sans entraînement : 9 s (build exclu)
+{"status":"ok","bundle_id":"47aefe56089249e439e68f888dcecad3872fa4f8f7a8aa06cfe9479532f60e20"}
+ok
+cycles scorés : 181
+code retour : 0
