@@ -2,7 +2,7 @@
 x-forge: &forge
   build: .
   image: forge-demo
-  volumes: [./data:/app/data, ./artifacts:/app/artifacts]
+  volumes: [data:/app/data, artifacts:/app/artifacts]
 
 services:
   prepare:
@@ -33,3 +33,7 @@ services:
     <<: *forge
     command: ["replay", "--scenario", "configs/scenarios/demo.yaml", "--api", "http://api:8000", "--mode", "closed", "--speed", "600x"]
     depends_on: {dashboard: {condition: service_healthy}}
+
+volumes:
+  data:
+  artifacts:

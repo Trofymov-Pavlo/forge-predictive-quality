@@ -143,6 +143,10 @@ def test_studies_keep_sources_and_reported_values(monkeypatch, tmp_path):
         expected = json.loads((evidence / filename).read_text())["metrics"]["table"]
         assert app.dataframe[idx].value.to_dict("records") == expected
     transfer = json.loads((evidence / "C29/transfer.json").read_text())
-    assert app.dataframe[-1].value["PR-AUC"].tolist() == [
-        r["ap"]["estimate"] for r in transfer["metrics"]["results"]
-    ]
+    tables = [d.value for d in app.dataframe]
+    expected = [r["ap"]["estimate"] for r in transfer["metrics"]["results"]]
+    assert any("PR-AUC" in t.columns and t["PR-AUC"].tolist() == expected for t in tables)
+    wear = json.loads((evidence / "C15/wear_nasa.json").read_text())["metrics"]["table"]
+    shown = next(t for t in tables if "mae_mm" in t.columns)
+    assert shown["model"].tolist() == [r["model"] for r in wear]
+    assert shown["mae_mm"].tolist() == [r["mae_mm"] for r in wear]
