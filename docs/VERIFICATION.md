@@ -46,7 +46,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C28 | 2026-12-18, macOS arm64 | Boucle fermée SIM sous dérive, correction Ridge conditionnée au gain mesuré, tests de promotion, garde JUnit, Ruff et cartes | 0 sur les contrôles ciblés | [Preuves](evidence/C28/) |
 | C27 | 2026-12-18, macOS arm64 | Passerelle SIM et test HTTP en mémoire avec audit (code 0) | Test OPC UA en échec (port local interdit), installation industrial bloquée par DNS. | [Preuves](evidence/C27/) |
 | C26 | 2026-12-18, macOS arm64 | Portage Keras, tests des entrées et masques (code 0) | Extra tf indisponible (DNS). Tests TensorFlow en échec, aucune mesure Keras. | [Preuves](evidence/C26/) |
-| C06 | 2026-12-18, macOS arm64 | Tests MATLAB locaux, intégrité des archives et garde JUnit (code 0) | Téléchargement NASA et test external en échec (code 1, résolution DNS indisponible). Readme.pdf et comptes réels à vérifier. | [Preuves](evidence/C06/) |
+| C06 | 2026-12-18, macOS arm64 | `forge datasets nasa download` réel (repli data.nasa.gov, SHA-256 épinglé vérifié), `pytest tests/datasets/test_nasa_milling.py` (8 tests) puis `-m external` (1 test) | 0 : 16 cas, 167 runs, 146 avec VB | [Rapport](evidence/C06/runs_summary.json) · [JUnit](evidence/C06/junit.xml) · [JUnit external](evidence/C06/junit_external.xml) |
 | C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
 
 ### C01 — détails
