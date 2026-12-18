@@ -16,6 +16,7 @@ COPY --from=build /app/.venv /app/.venv
 COPY --chown=forge src ./src
 COPY --chown=forge configs ./configs
 COPY --chown=forge dashboard ./dashboard
+COPY --chown=forge docs/evidence ./docs/evidence
 COPY --chown=forge .streamlit ./.streamlit
 RUN mkdir -p data artifacts && chown forge data artifacts
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 OMP_NUM_THREADS=1
