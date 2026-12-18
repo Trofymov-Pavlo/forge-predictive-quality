@@ -137,3 +137,7 @@ uv run pytest -q -m external tests/anomaly/test_transfer.py --junitxml=docs/evid
 Retour 0 pour les commandes ci-dessus, les gardes JUnit ciblées, la synchronisation verrouillée, doctor, Ruff et le contrôle des cartes. Le rapport indique un arbre modifié pendant le calcul, car les tests et la documentation étaient en cours de rédaction. Le calcul correspond au commit 730eece. Seul le dessin des courbes a ensuite changé pour distinguer recalage et ajustement fin. La figure a été régénérée depuis le JSON sans réévaluer les modèles.
 
 Le faible avantage apparent de l’entraînement depuis zéro aux budgets les plus élevés reste compatible avec une absence de gain. Le nombre d’anomalies et le tirage unique ne permettent pas de recommander un budget minimal. La suite rapide et sa garde JUnit retournent 1 à cause des tests de reprise et de boucle ouverte C21, bloqués sur socket.bind.
+
+### Revue C22 du 18 décembre 2026
+
+Les vues Atelier et Décisions reprennent les motifs C17 avec leurs valeurs au moment du cycle. Études présente les comparaisons SIM sous dérive et ONNX, puis les données BOSCH de transfert. [Tests AppTest et rejeu](evidence/C22/review.xml) et garde JUnit réussis. Le [script de captures](../tests/dashboard/capture.py) est compilé mais non exécuté. Le lancement local de Streamlit échoue sur socket.bind et Chromium refuse de démarrer dans cet environnement. C22 reste bloquée.
