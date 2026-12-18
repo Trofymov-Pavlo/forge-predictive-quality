@@ -98,7 +98,7 @@ La commande complète de démonstration a duré 22,9 s au premier essai avec gé
 
 ### CI distante
 
-- 2026-12-18, `main` : les exécutions des fusions C15, C26 et C27 ont échoué (test du tableau de bord après publication de l'étude NASA, et job Docker sur des volumes montés non inscriptibles) ; corrigés au commit `d4d8dfb` (jobs Docker et Python 3.12 réussis, voir ci-dessous pour 3.13).
+- 2026-12-18, `main` : les exécutions des fusions C15, C26 et C27 ont échoué (test du tableau de bord après publication de l'étude NASA, et job Docker sur des volumes montés non inscriptibles) ; corrigés au commit `d4d8dfb` (jobs Docker et Python 3.12 réussis, Python 3.13 aussi : exécution `50309571941` réussie).
 
 - 2026-12-10, GitHub Actions `ubuntu-latest`, commit `73cb9b2` : jobs Python 3.12 et 3.13 réussis ; `torch==2.15.0+cpu` installé ; 23 tests, aucun saut. Exécution `48627804979`.
 - Exécution précédente `48627634668` en échec : `astral-sh/setup-uv@v10` introuvable (l'action ne publie pas d'étiquette majeure), corrigé par épinglage sur `v10.4.2`.
