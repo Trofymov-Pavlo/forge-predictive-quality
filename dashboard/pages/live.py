@@ -10,6 +10,9 @@ import httpx
 import plotly.graph_objects as go
 import streamlit as st
 
+from forge.decision.explain import explain
+from forge.decision.policy import DecisionContext, DecisionRecord
+
 ACTIONS = {
     "accepter": "Accepter",
     "controler": "Contrôler",
@@ -19,19 +22,17 @@ ACTIONS = {
 }
 
 
-REASONS = {
-    "mode_degrade_signal": "Signal absent ou dégradé",
-    "intervalle_incertain": "Intervalle à cheval sur la limite de tolérance",
-    "non_conforme_probable": "Non-conformité probable",
-    "risque_eleve": "Risque élevé sur la pièce",
-    "rugosite_ou_circularite_mesuree_hors_spec": "Rugosité ou circularité mesurée hors tolérance",
-    "risque_recent_eleve": "Risque élevé sur les dernières pièces",
-    "anomalie_vibration_ou_puissance": "Anomalie de vibration ou de puissance",
-    "tendance_hors_tolerance": "Tendance hors tolérance",
-    "fin_de_vie_plaquette": "Fin de vie de la plaquette",
-    "anomalie_forte_et_derive_en_alerte": "Anomalie forte et alerte de dérive",
-    "derive_de_centrage": "Dérive du centrage",
-}
+def reasons(row):
+    """Reconstruct only the decision inputs recorded at cycle end."""
+    record = DecisionRecord.model_validate(row["trace"]["decision"])
+    context = DecisionContext(
+        cycle_id=record.cycle_id,
+        machine_id=record.machine_id,
+        part_id=record.part_id,
+        end_ts=record.decided_at,
+        **record.inputs,
+    )
+    return [reason.text for reason in explain(record, context)]
 
 
 def history():
@@ -169,12 +170,8 @@ def atelier(rows):
             chart(group[-100:], True)
             st.caption(f"Dérive · {r['drift_state']}　 Signal · {r['signal_status']}")
             st.write("**" + action(r) + "**")
-            if r["offset_delta_um"] is not None:
-                st.write(f"Correction proposée · {r['offset_delta_um']:+.2f} µm")
-            if r["stop_minutes"] is not None:
-                st.write(f"Arrêt proposé · {r['stop_minutes']:g} min")
-            if r["reasons"]:
-                st.write(" · ".join(REASONS.get(code, code) for code in r["reasons"]))
+            for text in reasons(r):
+                st.write(text)
             if r["ack"]:
                 st.write("Acquitté" if r["ack"]["accepted"] else "Refusé")
             elif required:
@@ -245,4 +242,6 @@ def decisions(rows):
         height=250,
     )
     row = matches[st.selectbox("Trace du cycle", list(matches))]
+    for text in reasons(row):
+        st.write(text)
     st.json({**row["trace"], "acquittement": row["ack"]}, expanded=2)

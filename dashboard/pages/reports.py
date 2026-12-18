@@ -36,6 +36,24 @@ def report(source, title, relative):
             st.dataframe(
                 [{"Charge": name, **row} for name, row in metrics.items()], hide_index=True
             )
+        elif relative.startswith("C29/"):
+            st.dataframe(
+                [
+                    {
+                        "Méthode": r["method"],
+                        "Fichiers utilisés": r["k"],
+                        "PR-AUC": r["ap"]["estimate"],
+                        "Écart au réseau source": r["delta"]["estimate"],
+                        "Borne basse de l’écart": r["delta"]["low"],
+                        "Borne haute de l’écart": r["delta"]["high"],
+                    }
+                    for r in metrics["results"]
+                ],
+                hide_index=True,
+            )
+            st.caption(
+                f"Test sur M03 · {doc['partitions']['test_bad']} anomalies sur {doc['partitions']['test']} fichiers"
+            )
         elif metrics.get("table"):
             st.dataframe(metrics["table"], hide_index=True)
         else:
@@ -50,9 +68,13 @@ def report(source, title, relative):
 
 
 def studies():
+    st.caption("Rapports publiés · résultats indépendants du rejeu en cours")
+    report("SIM", "Décisions sous dérive · comparaison expérimentale", "C28/retrain.json")
     report("SIM", "Latence HTTP", "C19/latency.json")
+    report("SIM", "CNN en observation · PyTorch et ONNX", "C20/onnx_parity.json")
     report("SIM", "Métrologie virtuelle", "C10/tabular_demo.json")
     report("BOSCH", "Anomalies vibratoires", "C13/anomaly_bosch.json")
+    report("BOSCH", "Transfert vers M03", "C29/transfer.json")
     report("NASA", "Usure de l’outil", "C15/wear_nasa.json")
 
 

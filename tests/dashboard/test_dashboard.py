@@ -54,6 +54,13 @@ def test_replay(bundle_path, tmp_path, monkeypatch):
                     ).raise_for_status()
                     return response
                 app = view("Atelier")
+                assert any(
+                    "µm" in element.value
+                    or "Score" in element.value
+                    or "plaquette" in element.value
+                    or "Signal" in element.value
+                    for element in app.markdown
+                )
                 app.text_input[0].set_value("test").run()
                 accepted = not seen
                 key = ("Acquitter" if accepted else "Refuser") + prediction["decision_id"]
@@ -126,3 +133,16 @@ def test_report(page, filename, metrics, column, tmp_path, monkeypatch):
     path.write_text(json.dumps(report | {"source": "NASA"}))
     app.run()
     assert app.error and not app.dataframe
+
+
+def test_studies_keep_sources_and_reported_values(monkeypatch, tmp_path):
+    monkeypatch.setenv("FORGE_AUDIT", str(tmp_path / "absent"))
+    app = view("Études")
+    evidence = Path("docs/evidence")
+    for idx, filename in [(0, "C28/retrain.json"), (2, "C20/onnx_parity.json")]:
+        expected = json.loads((evidence / filename).read_text())["metrics"]["table"]
+        assert app.dataframe[idx].value.to_dict("records") == expected
+    transfer = json.loads((evidence / "C29/transfer.json").read_text())
+    assert app.dataframe[-1].value["PR-AUC"].tolist() == [
+        r["ap"]["estimate"] for r in transfer["metrics"]["results"]
+    ]
