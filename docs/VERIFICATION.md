@@ -48,6 +48,7 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C26 | 2026-12-18, macOS arm64 | Portage Keras, tests des entrées et masques (code 0) | Extra tf indisponible (DNS). Tests TensorFlow en échec, aucune mesure Keras. | [Preuves](evidence/C26/) |
 | C06 | 2026-12-18, macOS arm64 | Tests MATLAB locaux, intégrité des archives et garde JUnit (code 0) | Téléchargement NASA et test external en échec (code 1, résolution DNS indisponible). Readme.pdf et comptes réels à vérifier. | [Preuves](evidence/C06/) |
 | C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
+| C23 | 2026-12-18, macOS arm64, Docker 29.5.3 | `docker compose build`, `up`, `scripts/smoke_test.sh` depuis un clone vierge ; `pytest tests/demo` ; suite rapide | 0 : image 2,54 Go, tableau de bord en 37 s à froid (entraînement inclus), 9 s sans ; job CI défini, exécution distante non faite | [Fumée](evidence/C23/smoke.txt) |
 
 ### C01 — détails
 
