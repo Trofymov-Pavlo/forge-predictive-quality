@@ -1,8 +1,8 @@
 """``forge datasets <dataset> <action>``: each dataset module adds its own sub-parser."""
 
-from forge.datasets import bosch
+from forge.datasets import bosch, nasa_milling
 
-DATASETS = (bosch,)
+DATASETS = (bosch, nasa_milling)
 
 
 def register(subparsers):

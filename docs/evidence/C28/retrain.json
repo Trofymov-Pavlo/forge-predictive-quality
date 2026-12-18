@@ -1,0 +1,198 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "65b015201ca23d3a743253fa0acfd03f36b9ec2de47b706b2f88199a4f6ca703",
+  "seed": 2001,
+  "git_commit": "c78170e9637c28de1971ba916c380814a557419c",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "scenario": "drift",
+    "bundle": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336",
+    "reference": "81e59a2a8424216a343d506ab140f240ea30af36357cfb5178afb23a653bc116",
+    "costs": {
+      "label": "Coûts hypothétiques de démonstration",
+      "currency": "EUR",
+      "escaped_nonconforming": 500.0,
+      "scrap": 40.0,
+      "inspection": 5.0,
+      "tool_change": 30.0,
+      "stop_per_min": 10.0,
+      "offset_correction": 2.0
+    },
+    "train": 64,
+    "holdout": 32,
+    "ridge_alpha": 1.0
+  },
+  "partitions": {
+    "seeds": [
+      2001,
+      2002,
+      2003,
+      2004
+    ],
+    "protocol": "Mesures reçues par machine, validation sur les cycles prédits après ajustement."
+  },
+  "metrics": {
+    "table": [
+      {
+        "politique": "P0 pratique actuelle",
+        "coût /1000 pièces": 17047,
+        "IC 95 %": "[16514 ; 17580]",
+        "coût total": 820508,
+        "pièces": 48132,
+        "NC produites /1000": 36.65,
+        "NC livrées /1000": 33.63,
+        "rebuts /1000": 3.26,
+        "contrôles ajoutés /1000": 0.0,
+        "plaquettes": 141.8,
+        "corrections": 300.5,
+        "arrêts": 0.0,
+        "arrêt (min)": 0
+      },
+      {
+        "politique": "P1 SPC (EWMA)",
+        "coût /1000 pièces": 15552,
+        "IC 95 %": "[14918 ; 16487]",
+        "coût total": 748504,
+        "pièces": 48130,
+        "NC produites /1000": 33.41,
+        "NC livrées /1000": 30.67,
+        "rebuts /1000": 2.99,
+        "contrôles ajoutés /1000": 0.0,
+        "plaquettes": 142.2,
+        "corrections": 175.5,
+        "arrêts": 0.0,
+        "arrêt (min)": 0
+      },
+      {
+        "politique": "P2 Forge",
+        "coût /1000 pièces": 21961,
+        "IC 95 %": "[21439 ; 22309]",
+        "coût total": 1055480,
+        "pièces": 48062,
+        "NC produites /1000": 51.81,
+        "NC livrées /1000": 42.17,
+        "rebuts /1000": 10.35,
+        "contrôles ajoutés /1000": 65.2,
+        "plaquettes": 159.8,
+        "corrections": 587.5,
+        "arrêts": 3.0,
+        "arrêt (min)": 45
+      },
+      {
+        "politique": "Forge avec correction réentraînée",
+        "coût /1000 pièces": 10744,
+        "IC 95 %": "[9341 ; 12365]",
+        "coût total": 516329,
+        "pièces": 48062,
+        "NC produites /1000": 28.77,
+        "NC livrées /1000": 19.72,
+        "rebuts /1000": 9.91,
+        "contrôles ajoutés /1000": 69.6,
+        "plaquettes": 158.0,
+        "corrections": 721.5,
+        "arrêts": 3.2,
+        "arrêt (min)": 49
+      }
+    ],
+    "delta_cost_per_1000": {
+      "estimate": -11217.048859225404,
+      "low": -12699.569956399102,
+      "high": -9565.6040842154,
+      "level": 0.95,
+      "n_boot": 1000,
+      "blocks": 4,
+      "seed": 2001
+    },
+    "runs": [
+      {
+        "policy": "Forge avec correction réentraînée",
+        "seed": 2001,
+        "parts": 48029,
+        "nonconforming_produced": 1612,
+        "nonconforming_delivered": 966,
+        "scrapped": 695,
+        "conforming_scrapped": 49,
+        "inspections_routine": 4802,
+        "inspections_extra": 3210,
+        "tool_changes": 165,
+        "offset_corrections": 782,
+        "stops": 5,
+        "stop_minutes": 75.0,
+        "trials": 118,
+        "promotions": 45
+      },
+      {
+        "policy": "Forge avec correction réentraînée",
+        "seed": 2002,
+        "parts": 48077,
+        "nonconforming_produced": 1329,
+        "nonconforming_delivered": 911,
+        "scrapped": 449,
+        "conforming_scrapped": 31,
+        "inspections_routine": 4807,
+        "inspections_extra": 3320,
+        "tool_changes": 160,
+        "offset_corrections": 673,
+        "stops": 2,
+        "stop_minutes": 30.0,
+        "trials": 124,
+        "promotions": 60
+      },
+      {
+        "policy": "Forge avec correction réentraînée",
+        "seed": 2003,
+        "parts": 48110,
+        "nonconforming_produced": 1046,
+        "nonconforming_delivered": 772,
+        "scrapped": 321,
+        "conforming_scrapped": 47,
+        "inspections_routine": 4809,
+        "inspections_extra": 3226,
+        "tool_changes": 151,
+        "offset_corrections": 675,
+        "stops": 0,
+        "stop_minutes": 0.0,
+        "trials": 120,
+        "promotions": 49
+      },
+      {
+        "policy": "Forge avec correction réentraînée",
+        "seed": 2004,
+        "parts": 48032,
+        "nonconforming_produced": 1544,
+        "nonconforming_delivered": 1142,
+        "scrapped": 440,
+        "conforming_scrapped": 38,
+        "inspections_routine": 4801,
+        "inspections_extra": 3631,
+        "tool_changes": 156,
+        "offset_corrections": 756,
+        "stops": 6,
+        "stop_minutes": 90.0,
+        "trials": 128,
+        "promotions": 60
+      }
+    ]
+  },
+  "limitations": [
+    "SIM, gains ou pertes simulés sous hypothèses de coûts. Références C16 figées sur les mêmes graines.",
+    "Seule la correction de cote est réentraînée sur l’écart prédit et l’âge de plaquette. Le classifieur reste figé. La largeur des intervalles est conservée sans garantie de couverture.",
+    "Promotion locale en mémoire sur baisse stricte de MAE mesurée, sans garantie de gain économique. Le registre actif reste inchangé.",
+    "Bootstrap par exécution, peu de graines. Les décisions influencent les pièces contrôlées."
+  ],
+  "created_at": "2026-12-18T12:43:30.201216Z"
+}

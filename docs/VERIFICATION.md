@@ -34,11 +34,20 @@ Non exécutés à cette date : tout le reste. `uv.lock` n'existait pas encore (c
 | C05 | 2026-12-12, macOS arm64 | `forge datasets bosch download` (réel, 1 702 fichiers) ; `verify` ; `summary` ; `pytest tests/datasets` puis `-m external` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` | 0 partout (11 tests C05 dont 1 `external` sur les vraies données ; 277 tests rapides au total, 0 saut) ; `doctor --external` : 1 (données NASA absentes, carte C06) | `docs/evidence/C05/`, `docs/data/BOSCH.md` |
 | C13 | 2026-12-12, macOS arm64 | `pytest tests/anomaly` puis `-m external` ; `forge train anomaly` BOSCH (deux passages, tableaux identiques) et SIM ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (12 tests C13, 1 `external` ; 288 tests rapides au total, 0 saut) | `docs/evidence/C13/` (rapports, tableaux, figures) |
 | C16 | 2026-12-14, macOS arm64 | `pytest tests/decision` ; `forge decide evaluate` drift puis demo (`--params`), 20 graines ; `forge report table` ; suite rapide + garde JUnit ; ruff ; doctor ; `contracts doc --check` ; `features doc --check` ; check_cards | 0 partout (35 tests C16 ; 323 tests rapides au total, 0 saut ; 6 tests `slow`/`external` des autres cartes non relancés) | `docs/evidence/C16/` (rapports JSON, tableaux, figures) |
+| C17 | 2026-12-18, macOS arm64 | Reprise des commits d14779b et 83490be du dépôt initial. Tests des motifs et contributions, garde JUnit, Ruff et cartes | 0. Mesures SIM du rapport initial conservées sans nouveau chronométrage | [Rapport](evidence/C17/README.md) · [Revue](evidence/C17/review.xml) |
 | C11 | 2026-12-15, macOS 26.6.2 arm64 | `forge train cnn --config configs/train/cnn.yaml` sur demo, génération des tableaux et courbes, `pytest tests/models/test_cnn.py`, suite rapide et gardes JUnit, ruff, doctor, docs des contrats et variables, tableau local | 0 partout (5 tests C11, 328 tests rapides, 0 saut ; 6 tests slow/external des autres cartes non relancés) | `docs/evidence/C11/` |
 | C18 | 2026-12-15, macOS arm64 | `forge train --config configs/train/demo.yaml`, `registry list/show/promote/verify`, tests du registre, suite rapide, gardes JUnit, Ruff, doctor, contrôles des contrats, variables et cartes locales | 0 partout (6 tests du registre, 334 tests rapides, 0 saut, 6 tests slow/external exclus) | [Manifeste](evidence/C18/manifest.json), [fiche](evidence/C18/MODEL.md), [JUnit](evidence/C18/junit.xml) |
 | C19 | 2026-12-15, macOS arm64 | `pytest tests/serving`, Uvicorn et `scripts/load_test.py`, suite rapide avec `OMP_NUM_THREADS=1`, gardes JUnit, Ruff, doctor, contrats, variables et cartes locales | 0 partout, 7 tests API, 341 tests rapides réussis, 6 slow/external exclus, avertissement de dépréciation de httpx dans TestClient | [JUnit](evidence/C19/junit.xml), [latence](evidence/C19/latency.json), [API](API.md) |
 | C21 | 2026-12-15, macOS arm64 | `pytest tests/replay`, rejeux HTTP `drift`, référence hors ligne C16, suite rapide, gardes JUnit, Ruff, doctor et cartes | 0 sur les deux rejeux complets et les validations, 5 tests C21, 346 tests rapides réussis, 6 slow/external exclus, avertissement TestClient sur httpx | [JUnit](evidence/C21/junit.xml), [ouvert](evidence/C21/drift_open.json), [fermé](evidence/C21/drift_closed.json) |
 | C17 | 2026-12-17, macOS arm64 | `pytest -q tests/decision/test_explain.py` (20 tests), rejeu SIM via `evaluate` avec modèles et historique en cache, suite rapide (343 tests, aucun saut, 6 slow/external exclus), garde JUnit, Ruff, doctor et check_cards | 0 partout | [Explications, latence et concordance](evidence/C17/README.md) |
+| C22 | 2026-12-17, macOS arm64 | Streamlit AppTest et rejeu SIM en mémoire | 0 sur C22, 1 sur la suite rapide et le démarrage Streamlit, captures en attente | [JUnit](evidence/C22/junit.xml) · [Rejeu](evidence/C22/replay.json) |
+| C24 | 2026-12-17, macOS arm64 | Génération, contrôle et tests ciblés | 0 sur C24, 1 sur la suite rapide (ports locaux) | [JUnit](evidence/C24/junit.xml) · [Cohérence](evidence/C24/coherence.md) |
+| C29 | 2026-12-18, macOS arm64 | Transfert BOSCH et tests ciblés dont external | 0 sur C29, 1 sur la suite rapide (ports locaux) | [Rapport](evidence/C29/transfer.json) · [Figure](evidence/C29/transfer.png) · [JUnit](evidence/C29/junit.xml) · [External](evidence/C29/junit_external.xml) |
+| C28 | 2026-12-18, macOS arm64 | Boucle fermée SIM sous dérive, correction Ridge conditionnée au gain mesuré, tests de promotion, garde JUnit, Ruff et cartes | 0 sur les contrôles ciblés | [Preuves](evidence/C28/) |
+| C27 | 2026-12-18, macOS arm64 | Passerelle SIM et test HTTP en mémoire avec audit (code 0) | Test OPC UA en échec (port local interdit), installation industrial bloquée par DNS. | [Preuves](evidence/C27/) |
+| C26 | 2026-12-18, macOS arm64 | Portage Keras, tests des entrées et masques (code 0) | Extra tf indisponible (DNS). Tests TensorFlow en échec, aucune mesure Keras. | [Preuves](evidence/C26/) |
+| C06 | 2026-12-18, macOS arm64 | Tests MATLAB locaux, intégrité des archives et garde JUnit (code 0) | Téléchargement NASA et test external en échec (code 1, résolution DNS indisponible). Readme.pdf et comptes réels à vérifier. | [Preuves](evidence/C06/) |
+| C20 | 2026-12-18, macOS arm64 | Export ONNX sur le test SIM complet, garde JUnit, service en observation via TestClient et Ruff | 0 sur les contrôles ciblés | [Preuves](evidence/C20/) |
 
 ### C01 — détails
 
@@ -88,3 +97,48 @@ La commande complète de démonstration a duré 22,9 s au premier essai avec gé
 
 - 2026-12-10, GitHub Actions `ubuntu-latest`, commit `73cb9b2` : jobs Python 3.12 et 3.13 réussis ; `torch==2.15.0+cpu` installé ; 23 tests, aucun saut. Exécution `48627804979`.
 - Exécution précédente `48627634668` en échec : `astral-sh/setup-uv@v10` introuvable (l'action ne publie pas d'étiquette majeure), corrigé par épinglage sur `v10.4.2`.
+
+### C22 — Tableau de bord
+
+Code local sur `card/C22` depuis C21 (`ea9baf1`). Le dépôt principal interdit l’écriture des références Git et son main local précède Forge. Le clone conserve les cartes hors versionnement conformément au .gitignore.
+
+- Code 0 pour la synchronisation verrouillée avec extra dev, doctor, Ruff (analyse et format), check_cards et les tests C22 avec leur garde JUnit.
+- Suite rapide hors slow et external, code 1 pour pytest et check_junit. Les deux tests C21 de reprise et de boucle ouverte échouent sur sock.bind, opération interdite sur 127.0.0.1. Après cette campagne, le test C22 a été renforcé en mode attente opérateur et rejoué séparément.
+- Streamlit et Uvicorn ne peuvent pas ouvrir le port local (code 1). Inspection visuelle sur petit écran et captures navigateur non réalisées. Le [guide local](../dashboard/README.md) décrit le lancement.
+- Les commandes suivantes régénèrent les preuves SIM avec le paquet de test. Le client FastAPI en mémoire utilise le vrai journal SQLite. Les pages sont examinées pendant le rejeu. Les tests de rapports vérifient aussi le refus d’une source incohérente.
+
+```sh
+FORGE_DASHBOARD_REPORT=docs/evidence/C22/replay.json uv run pytest -q tests/dashboard --junitxml=docs/evidence/C22/junit.xml
+uv run python scripts/check_junit.py docs/evidence/C22/junit.xml
+```
+
+### C24 — Publication technique
+
+Développement sur `card/C24` à partir de la copie locale C22, afin de comparer les limites présentées par le tableau de bord. Le main du dépôt initial est antérieur à Forge. La sous-commande est enregistrée dans le groupe `report` existant de `forge.evaluation.cli`.
+
+- Retour 0 pour `uv sync --locked --extra dev`, doctor, Ruff (analyse et format), `uv run forge report build` et `uv run forge report build --check`. Les documents régénérés ont aussi été comparés octet par octet au commit `b8cea0a`.
+- Retour 0 pour `uv run pytest -q tests/evaluation/test_report_build.py --junitxml=docs/evidence/C24/junit.xml` et la garde JUnit ciblée. [Tests](evidence/C24/junit.xml) et [contrôle des limites](evidence/C24/coherence.md).
+- [Rapport technique](REPORT.md), [résumé anglais](REPORT_EN.md), [fiche du paquet SIM](MODEL_CARD.md). Le générateur utilise les preuves versionnées et ne charge aucun modèle sérialisé. Les études NASA et ONNX ne sont pas encore disponibles.
+- Suite rapide hors slow et external sur la version finale, retour 1 pour pytest et la garde globale. Seuls les tests C21 de reprise et de boucle ouverte échouent sur l’ouverture du port local (`PermissionError`). Le contrôle des cartes réussit.
+
+### C29 — Transfert des vibrations BOSCH vers M03
+
+Travail dans le clone local Forge depuis C24. Le main initial précède Forge. Le répertoire BOSCH local provient de la copie de travail public. Le chargeur vérifie les empreintes des fichiers contre le manifeste du dépôt. Aucune substitution par SIM.
+
+L’autoencodeur de C13 apprend sur les processus normaux de M01 et M02. La validation source détermine l’agrégation des erreurs par fichier. Les variantes utilisent les mêmes préfixes d’un tirage de processus normaux de M03. Le test commun est strictement postérieur à l’année d’adaptation. La comparaison SPC utilise les amplitudes RMS de C13. Le [rapport](evidence/C29/transfer.json) documente les paramètres, le tirage et les limites. La [figure](evidence/C29/transfer.png) montre les scores absolus et leurs écarts appariés par rapport au réseau source.
+
+Depuis la racine du dépôt avec les données BOSCH de C05 disponibles localement, régénérer les preuves avec ces commandes.
+
+```sh
+uv run python -m forge.anomaly.transfer --out docs/evidence/C29
+uv run pytest -q tests/anomaly/test_transfer.py --junitxml=docs/evidence/C29/junit.xml
+uv run pytest -q -m external tests/anomaly/test_transfer.py --junitxml=docs/evidence/C29/junit_external.xml
+```
+
+Retour 0 pour les commandes ci-dessus, les gardes JUnit ciblées, la synchronisation verrouillée, doctor, Ruff et le contrôle des cartes. Le rapport indique un arbre modifié pendant le calcul, car les tests et la documentation étaient en cours de rédaction. Le calcul correspond au commit 730eece. Seul le dessin des courbes a ensuite changé pour distinguer recalage et ajustement fin. La figure a été régénérée depuis le JSON sans réévaluer les modèles.
+
+Le faible avantage apparent de l’entraînement depuis zéro aux budgets les plus élevés reste compatible avec une absence de gain. Le nombre d’anomalies et le tirage unique ne permettent pas de recommander un budget minimal. La suite rapide et sa garde JUnit retournent 1 à cause des tests de reprise et de boucle ouverte C21, bloqués sur socket.bind.
+
+### Revue C22 du 18 décembre 2026
+
+Les vues Atelier et Décisions reprennent les motifs C17 avec leurs valeurs au moment du cycle. Études présente les comparaisons SIM sous dérive et ONNX, puis les données BOSCH de transfert. [Tests AppTest et rejeu](evidence/C22/review.xml) et garde JUnit réussis. Le [script de captures](../tests/dashboard/capture.py) est compilé mais non exécuté. Le lancement local de Streamlit échoue sur socket.bind et Chromium refuse de démarrer dans cet environnement. C22 reste bloquée.

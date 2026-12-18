@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "source": "SIM",
+  "data_sha256": "efdc12636bc5960a1ef7c49ccfd9d5c93ee23e707e85cbd014993ad4559dc47f",
+  "seed": 0,
+  "git_commit": "1515cec59000a06d5331552c27597198514f4c88",
+  "versions": {
+    "python": "3.12.13",
+    "forge": "0.3.0",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "pyarrow": "26.0.1",
+    "duckdb": "2.0.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "torch": "2.15.0",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "pydantic": "2.14.4"
+  },
+  "config": {
+    "bundle_id": "0606519af0f1da23319b056acc668c2d2c53a3771513a097fb9228c472cf2336",
+    "opset": 18,
+    "sha256": {
+      "cnn.pt": "b876a502e44e80a994c95a1a2bdf2dc7d649bf1e9b895b2fe3d32dd833d7ec86",
+      "cnn.onnx": "888dac18b3f4bf589fb98eb0c23876aab528a50a79e240eae9a704f911b8c7a9"
+    },
+    "batch": "dynamic",
+    "limit": 0.0001,
+    "cpu": "arm",
+    "threads": 1
+  },
+  "partitions": {
+    "train": {
+      "first_day": 0,
+      "days": 5,
+      "start_local": "2026-10-19",
+      "start_utc": "2026-10-18T22:00:00+00:00",
+      "end_utc": "2026-10-23T22:00:00+00:00"
+    },
+    "validation": {
+      "first_day": 5,
+      "days": 2,
+      "start_local": "2026-10-24",
+      "start_utc": "2026-10-23T22:00:00+00:00",
+      "end_utc": "2026-10-25T23:00:00+00:00"
+    },
+    "calibration": {
+      "first_day": 7,
+      "days": 1,
+      "start_local": "2026-10-26",
+      "start_utc": "2026-10-25T23:00:00+00:00",
+      "end_utc": "2026-10-26T23:00:00+00:00"
+    },
+    "test": {
+      "first_day": 8,
+      "days": 2,
+      "start_local": "2026-10-27",
+      "start_utc": "2026-10-26T23:00:00+00:00",
+      "end_utc": "2026-10-28T23:00:00+00:00"
+    }
+  },
+  "metrics": {
+    "table": [
+      {
+        "backend": "torch",
+        "octets": 20073,
+        "p50_ms": 1.4025,
+        "p95_ms": 2.2158639499999997,
+        "écart cote max (µm)": 0,
+        "écart score max": 0
+      },
+      {
+        "backend": "onnxruntime",
+        "octets": 17617,
+        "p50_ms": 0.77275,
+        "p95_ms": 1.9509625,
+        "écart cote max (µm)": 2.2649765014648438e-6,
+        "écart score max": 4.76837158203125e-7
+      }
+    ],
+    "test_cycles": 5341,
+    "latency_cycles": 200
+  },
+  "limitations": [
+    "SIM uniquement. CNN en observation, sans modification de la décision tabulaire. Le score reste non calibré.",
+    "Latence CPU un cycle à la fois, normalisation et sortie incluses, hors calcul des variables, SQLite et HTTP.",
+    "Le checkpoint PyTorch contient aussi les statistiques et l’historique. La taille ONNX ne comprend que le graphe et les poids.",
+    "Le GBM reste sous scikit-learn. Une conversion avec skl2onnx demanderait une étude de parité distincte."
+  ],
+  "created_at": "2026-12-18T12:37:35.832885Z"
+}

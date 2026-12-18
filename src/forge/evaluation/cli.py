@@ -4,6 +4,8 @@ import sys
 
 from pydantic import ValidationError
 
+from forge.evaluation import report_build
+
 
 def _table(args) -> int:
     from forge.evaluation.reports import read_report, report_table
@@ -24,3 +26,4 @@ def register(subparsers):
     table.add_argument("report", help="fichier JSON ReportEnvelope")
     table.add_argument("--key", default="table", help="clé de metrics contenant les lignes")
     table.set_defaults(func=_table)
+    report_build.register(commands)
