@@ -1,6 +1,12 @@
 # NASA · Milling Data Set
 
-**État de validation** — Le connecteur est testé sur des structures MATLAB de test. L’archive réelle n’a pas pu être téléchargée dans cet environnement. Les effectifs, les unités, la fréquence d’échantillonnage et les anomalies du fichier source restent à vérifier dans Readme.pdf. Aucun résultat expérimental NASA n’est publié.
+**État de validation** — Archive réelle téléchargée et vérifiée le 18 décembre 2026. L’URL S3 de la carte répond 403 depuis cette date ; `forge datasets nasa download` bascule alors, en le signalant sur stderr, sur la copie `https://data.nasa.gov/docs/legacy/mill.zip`, acceptée seulement si son SHA-256 est celui épinglé de `mill.zip` (`de9c8685…e35d27`, vérifié). Les effectifs ci-dessous sont générés depuis [le rapport](../evidence/C06/runs_summary.json) et contrôlés par un test `external`.
+
+## Contenu relevé dans Readme.pdf et dans le fichier
+
+- Structure MATLAB `mill` de 1×167 entrées, 16 cas ; champs `case, run, VB, time, DOC, feed, material, smcAC, smcDC, vib_table, vib_spindle, AE_table, AE_spindle`. Générés : **16 cas, 167 runs, 146 runs avec VB mesuré** (21 sans mesure : `Readme.pdf` indique que VB n’a pas été mesuré après chaque run ; ils restent nuls, jamais imputés).
+- Fraiseuse Matsuura MC-510V, plaquettes KC710, vitesse de coupe 200 m/min (826 tr/min), profondeur de passe 1,5 ou 0,75 mm, avance 0,5 ou 0,25 mm/tr, fonte ou acier. Huit réglages, répétés avec un second jeu de plaquettes : les cas 9 à 16 répètent les cas 1 à 8. Les conditions varient d’un cas à l’autre : les modèles doivent valider par cas.
+- Capteurs : émission acoustique et vibrations (table et broche), courants de broche AC et DC. Acquisition à 100 kHz au maximum selon le Readme ; la fréquence réelle par run n’est pas un champ du fichier et n’est pas supposée ici.
 
 ## Provenance et usage
 

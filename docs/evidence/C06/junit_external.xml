@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="0.850" timestamp="2026-12-18T14:26:06.516577+01:00" hostname="Host-003.lan"><testcase classname="tests.datasets.test_nasa_milling" name="test_external_counts" time="0.077" /></testsuite></testsuites>

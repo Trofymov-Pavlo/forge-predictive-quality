@@ -16,6 +16,7 @@ from scipy.io import loadmat
 from forge.contracts import ReportEnvelope, Source, collect_versions, current_git_commit
 
 URL = "https://phm-datasets.s3.amazonaws.com/NASA/3.+Milling.zip"
+MIRROR = "https://data.nasa.gov/docs/legacy/mill.zip"  # même mill.zip, hébergé par data.nasa.gov
 MANIFEST = Path(__file__).parent / "manifests/nasa_milling.sha256"
 DEFAULT = Path("data/external/nasa_milling")
 CHANNELS = ("smcAC", "smcDC", "vib_table", "vib_spindle", "AE_table", "AE_spindle")
@@ -49,17 +50,28 @@ def _verified_files(payload):
         name: sha
         for sha, name in (line.split(maxsplit=1) for line in MANIFEST.read_text().splitlines())
     }
-    for name in ("3. Milling.zip", "mill.zip"):
-        if hashlib.sha256(payload).hexdigest() != pins[name]:
-            raise ValueError(f"SHA-256 incorrect : {name}")
-        if name != "mill.zip":
-            payload = _member(payload, "mill.zip")
+    digest = hashlib.sha256(payload).hexdigest()
+    if digest != pins["mill.zip"]:
+        if digest != pins["3. Milling.zip"]:
+            raise ValueError("SHA-256 incorrect : archive NASA")
+        payload = _member(payload, "mill.zip")
+        if hashlib.sha256(payload).hexdigest() != pins["mill.zip"]:
+            raise ValueError("SHA-256 incorrect : mill.zip")
     return {name: _member(payload, name) for name in ("mill.mat", "Readme.pdf")}
+
+
+def _fetch():
+    """Primary S3 URL first; on HTTP failure the data.nasa.gov copy, accepted only if hash-pinned."""
+    try:
+        return httpx.get(URL, timeout=90, follow_redirects=True).raise_for_status().content
+    except httpx.HTTPError as error:
+        print(f"NASA Milling : {URL} indisponible ({error}) ; essai de {MIRROR}", file=sys.stderr)
+        return httpx.get(MIRROR, timeout=180, follow_redirects=True).raise_for_status().content
 
 
 def download_nasa(dest, archive=None):
     if archive is None:
-        payload = httpx.get(URL, timeout=90, follow_redirects=True).raise_for_status().content
+        payload = _fetch()
     else:
         payload = Path(archive).read_bytes()
     files = _verified_files(payload)

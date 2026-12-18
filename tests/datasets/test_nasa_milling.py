@@ -69,3 +69,19 @@ def test_external_counts():
     assert report.source == nasa.Source.NASA
     assert report.metrics == saved.metrics and report.data_sha256 == saved.data_sha256
     assert 0 < report.metrics["measured"] < report.metrics["runs"]
+
+
+def test_mirror_used_only_after_http_failure_and_announced(monkeypatch, capsys):
+    calls = []
+
+    def get(url, **kwargs):
+        calls.append(url)
+        request = nasa.httpx.Request("GET", url)
+        if url == nasa.URL:
+            return nasa.httpx.Response(403, request=request)
+        return nasa.httpx.Response(200, content=b"payload", request=request)
+
+    monkeypatch.setattr(nasa.httpx, "get", get)
+    assert nasa._fetch() == b"payload"
+    assert calls == [nasa.URL, nasa.MIRROR]
+    assert nasa.MIRROR in capsys.readouterr().err
